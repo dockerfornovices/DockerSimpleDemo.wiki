@@ -1,46 +1,21 @@
 You can find up to date versions of this workbook and supporting material
 at https://github.com/alecthegeek/DockerSimpleDemo
 
-## Setup
+You should have a working Docker environment.
+Follow the instructions in the [[SetUp]] section.
 
-* Linux: Install Docker CE for your Linux distribution  from https://store.docker.com/search?offering=community&operating_system=linux&q=&type=edition (NOTE: don't use default pkg)
-
-* macOS: Install Docker for Mac from https://store.docker.com/editions/community/docker-ce-desktop-mac or use `brew cask install docker`
-
-* Windows 10 Pro/Enterprise: Install Docker for Windows from https://store.docker.com/editions/community/docker-ce-desktop-windows
-* Windows 7/8/10 Home: Install Docker Toolbox from https://docs.docker.com/toolbox/toolbox_install_windows
-    Note for Windows users: Set to "Linux Containers" in system tray icon
-
-
-Helpful videos here https://www.bretfisher.com/installdocker/
-
-If you have problems prior to the workshop ping me on twitter as @alecthegeek, at least one day before the workshop please.
-
-These setup instruction are adapted from https://velocityconf18.bretfisher.com/intro-fullday.yml.html#2. More details from https://velocityconf18.bretfisher.com/intro-fullday.yml.html#18.
-
-Thanks to @bretfisher and @jpetazzo for writing these setup instructions and saving me a lot of time.
-
-__Note: Some of the following commands need to an active network connection to connect to the Docker registry__
-
-
-__NOTE__: These examples do no document all the options dand the explaoination are not exhustive. You should have
-the Docker documetation handy. For example https://docs.docker.com/engine/reference/commandline/container/ and 
+__NOTE__: These examples do no document all the options and the explanations are not exhaustive. You should have
+the Docker documentation handy as you try to understand the material. For example https://docs.docker.com/engine/reference/commandline/container/ and 
 https://docs.docker.com/engine/reference/commandline/image/
 
-## Test your setup
-
-From the command prompt run the following commands
-
-* `docker version`
-* `docker run hello-world`
-
-If you get errors ask your partner or the workshop facilotors for help
-
-## Pulling an image from the Docker Hub regestry
+## Pulling an image from the Docker Hub registry
 
 * `docker image pull alpine`
 
-This will download the official image for Alpine Linux, it will default to the version tagged with the string "latest"
+This will download the official image for Alpine Linux, it will default to the version tagged with the string "latest".
+
+Note: [Docker Hub](https://hub.docker.com/) is a public repository of many many images you can download and use.
+Docker Hub is 
 
 ## Running the image we pulled from Hub
 
@@ -52,13 +27,15 @@ This will download the official image for Alpine Linux, it will default to the v
 * Now try and run the image again `docker run -it --name myAlpine alpine`
 
 If the image is not in our local cache then it will get automatically downloaded.
-So we in simple dev environments we might not often use `docker image pull ...`
+So in simple developement environments we don't often use `docker image pull ...`
 
 ## What's in an image?
 
 * `docker image inspect alpine|less`
 
-Lots of information so it can be confusing, but look for the values for `Cmd` and `Env`.
+Lots of information, so it can be confusing, but look for the values for `Cmd` and `Env`.
+
+(In case you forgot the search command in `less` is the `\` character)
 
 Note: Passing value via the Environment is one of the ways we pass config information
 into a container at startup.
@@ -82,7 +59,7 @@ It's tedious to keep typing `docker container ...` and `docker image ...`. Let's
 * `alias doci="docker image"`
 * `alias docc="docker container"`
 
-The rest of these examples assume you have created these aliases defined.
+The rest of these examples assume you have created these aliases.
 
 ## Reading container logs
 
@@ -124,7 +101,7 @@ Why hasn't the container dissappered? We can now do some diagnotics on the conta
 Now let's really close the container
 
 * `docc rm myApline`
-* Now `ls -a` and `inspect` show the container really has gone. __This includes any changes the container made to the file system__.
+* Now `ls -a` and `inspect` show the container really has gone. __This includes any changes the container made to the file system__, because container file systems are not persistant.
 
 TIP: One we are happy we don't need to access to the container after it's stopped we can pass the `--rm` option to `docc run ...`.
 
@@ -132,5 +109,98 @@ TIP: One we are happy we don't need to access to the container after it's stoppe
 
 Thwe container has no command to run so it should exit emmeduielyt and the container removed. You can verify this with the `inspect` and `ls -a` commands
 
-TIP: After stopping a conainer with `docc stop ...` you can use `docc start ...` to make it active again.
+TIP: After stopping a container with `docc stop ...` you can use `docc start ...` to make it active again.
 
+
+## Building Images and Passing environment values to our container
+
+There are lots and lots of Docker images around the Internet. But sometimes you need something
+different. Let's build an image
+
+Suppose we want a small Lua development environment. We can create one by building
+our own image
+
+1. Create a dockerfile, you can use a default name but I'll use the name `lua.dockerfile`
+(using the `.dockerfile` suffix convention is always recommended) with the following contents
+```
+FROM alpine:latest
+
+LABEL maintainer  "Alec Clews <alecclews@gmail.com>"
+LABEL description "Linux with Lua"
+
+# Use the --update flag to refresh tha package index
+RUN apk add --update lua
+
+CMD ["/bin/sh"]
+```
+
+2. Create a new empty directory that contains **only** the files needed to build your container e.e. `mkdir luadevContext`
+3. Copy the file over you need `cp lua.dockerfile luadevContext`
+4. Now build docker image build -f lua.dockerfile  --tag luadev luadevContext`
+5. Use the `docker image inspect ...` to verify the value of the lables `maintainer` and `description`
+6. Test the image with `docker container run --rm -it --name myLuadev luadev lua -v`
+
+
+So you created a custom Docker image for your specific requirements which you can run whenever you need it.
+
+There are a few things that are not optimal wih this build
+
+1. It uses the Lua version supplied in the Alpine package repo, which is probably not the one we need
+2. We will need to add some additional Lua libraries to do any useful work
+3. Everything is done under the root account
+
+We'll look at fixing some of these issues later.
+
+## Images and Docker files on Docker Hub
+
+Browse [Docker Hub](https://hub.docker.com/) were you can find lots of pre-build images ready for you to use.
+
+You can search for images that have Lua and look at the Dockerfile used to create the image.
+For example this [Dockerfile](https://hub.docker.com/r/abaez/lua/~/dockerfile/)
+by [Alejandro Baez](https://github.com/abaez) will build Lua
+from source, which is a common pattern when creating images.
+
+## Using Bind Mounts to preserve file system changes
+
+So let's create a slightly more useful Lua development environment and start coding.
+
+1. Start with more sophisticated Docker file
+```
+FROM alpine:latest
+
+LABEL maintainer  "Alec Clews <alecclews@gmail.com>"
+LABEL description "Linux with Lua"
+
+
+ENV LUA_MAJOR_VERSION 5.1
+ENV LUA_MINOR_VERSION 5
+ENV LUA_VERSION ${LUA_MAJOR_VERSION}.${LUA_MINOR_VERSION}
+
+# Dependencies
+RUN apk add --update make tar unzip gcc openssl-dev readline-dev curl libc-dev  ncurses-dev
+
+
+RUN curl -L http://www.lua.org/ftp/lua-${LUA_VERSION}.tar.gz | tar xzf -
+WORKDIR /lua-$LUA_VERSION
+
+RUN (echo password; echo password) | adduser -h code developer
+
+USER developer
+
+WORKDIR /code
+
+CMD ["/bin/sh"]
+```
+2.  On your work station operating system create a development directory, e.f. `mkdir myCode`
+3. Copy some Lua code into your new directory
+4. Start your development container with the `-v` paramater
+```
+docker container run --rm -it -v $PWD/myCode:/code --name myLuadev luadev2
+```
+
+
+
+
+#TODO Network Port Mapping
+
+#TODO Work out what is next, if anything.
