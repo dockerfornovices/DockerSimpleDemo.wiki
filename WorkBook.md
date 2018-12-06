@@ -198,9 +198,42 @@ CMD ["/bin/sh"]
 docker container run --rm -it -v $PWD/myCode:/code --name myLuadev luadev2
 ```
 
+#Network Port Mapping
+
+During this workshop we don't have time to cover Docker networking, but
+it's important to have a basic understanding on how to use port mapping.
+
+The idea is that we can access a network service in our container by exposing
+the correct IP port on the Docker container. An example should help make this clear
+
+I've created a simple Docker image that runs a Go API server.
+
+The API server responds to API calls on port 80. So normally we could
+get an intresting result by running the API server on our local
+workstation and then running and HTML get on the correct URL. For example
+
+```
+curl -v http://localhost/people/
+```
+
+You can also test the API with a browser on the same URL.
+
+But as the Go API server is running inside the container
+we need to expose port 80 on the container to some port
+on our host. We do this with the `-p` option to `docker container run ...`.
+
+For example:
+
+```
+docker container run -it --rm -p 8089:80 alecthegeek/dockersimpledemodock:0.1
+```
+Now you can hit the server with the URL `http://0.0.0.0:8089/people`. For example
+
+```
+curl -v http://0.0.0.0:8089/people
+```
 
 
 
-#TODO Network Port Mapping
 
 #TODO Work out what is next, if anything.
