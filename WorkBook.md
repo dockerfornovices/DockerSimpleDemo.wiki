@@ -225,7 +225,7 @@ on our host. We do this with the `-p` option to `docker container run ...`.
 For example:
 
 ```
-docker container run -it --rm -p 8089:80 alecthegeek/dockersimpledemodock:0.1
+docker container run -it --rm -p 8089:80 alecthegeek/dockersimpledemodock
 ```
 Now you can hit the server with the URL `http://0.0.0.0:8089/people`. For example
 
