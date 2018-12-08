@@ -1,67 +1,96 @@
+# Docker Simple Demo Workbook
+
 You can find up to date versions of this workbook and supporting material
 at https://github.com/alecthegeek/DockerSimpleDemo
 
-You should have a working Docker environment.
-Follow the instructions in the [[SetUp]] section.
+A copy of this workbook is also avlibale on Google Drive for you
+to take a copy and add your own notes.
 
-__NOTE__: These examples do no document all the options and the explanations are not exhaustive. You should have
-the Docker documentation handy as you try to understand the material. For example https://docs.docker.com/engine/reference/commandline/container/ and 
+https://docs.google.com/document/d/1jY1Ve2zL0boCcBAWNrt8wN0nusc7jwg5afwg9lka2Ng/edit?usp=sharing
+
+
+You should have a working Docker environment.
+Follow the instructions in the SetUp section.
+
+__NOTE__: These examples do not document all the options and the explanations are not exhaustive.
+You should have the Docker documentation handy as you try to understand the what is happening.
+For example https://docs.docker.com/engine/reference/commandline/container/ and 
 https://docs.docker.com/engine/reference/commandline/image/
 
-## Pulling an image from the Docker Hub registry
+All these examples use the Docker command line interface and you will need to open a terminal
+with access to the `docker` command.
 
-* `docker image pull alpine`
+## Introduction
 
-This will download the official image for Alpine Linux, it will default to the version tagged with the string "latest".
+This workbook is written for the people who are attending the related "Docker for Novices" workshop.
+It can also be used as a standalone resource.
 
-Note: [Docker Hub](https://hub.docker.com/) is a public repository of many many images you can download and use.
-Docker Hub is 
+## Activity 1. Pulling an image from the Docker Hub registry
 
-## Running the image we pulled from Hub
+* `docker image pull alpine:latest`
 
-* `docker run -it --name myAlpine alpine`
+This will download the official image for Alpine Linux from Docker Hub, specifically the version tagged with the string "latest".
 
-### Bonus: What happens when we run an image we have not pulled into out local cache?
+Notes:
+
+* [Docker Hub](https://hub.docker.com/) is a public registry of many, many, images you can download and use.
+
+* It's an anti pattern not supply the image tag.
+It is an optional field, and wil default to `latest`, but you should always supply an explicit tag.
+
+* The tag `latest` is not guaranteed to be the latest version. It's just the default tag,
+and by convention is should be the latest production version of a container image.
+
+## Activity 2. Running the image we pulled from Hub
+
+* `docker run -it --name myAlpine alpine`  (then type exit to return to the workstation prompt)
+
+The `-it` options connects the container to your terminal session.
+Refer to the
+[documentation](https://docs.docker.com/v17.09/edge/engine/reference/commandline/container_run/#options)
+for more details
+
+### Activity 3.1. Bonus: What happens when we run an image we have not pulled into out local cache?
 
 * Delete the image we downloaded `docker image rm -f alpine`
 * Now try and run the image again `docker run -it --name myAlpine alpine`
 
-If the image is not in our local cache then it will get automatically downloaded.
-So in simple developement environments we don't often use `docker image pull ...`
+If the image is not in our local cache then it will get automatically downloaded,
+in simple development environments we don't often use `docker image pull ...`
 
-## What's in an image?
+## Activity 4. What's in a Docker image?
 
 * `docker image inspect alpine|less`
 
-Lots of information, so it can be confusing, but look for the values for `Cmd` and `Env`.
+Lots of information, so it can be confusing, but look for the values for `Cmd` and `Env` metadata .
 
 (In case you forgot the search command in `less` is the `\` character)
 
 Note: Passing value via the Environment is one of the ways we pass config information
 into a container at startup.
 
-Some handy versions of the inpect command
+Some handy versions of the inspect command
 
 * `docker image inspect alpine --format '{{.ContainerConfig.Cmd}}'`
 * `docker image inspect alpine --format '{{.ContainerConfig.Env}}'`
 
-## Let's start a container and look inside
+## Activity 5. Let's start a container and look inside
 
-* Make sure the container does not exist with `docker container rm -f myAlpine`
-* Run the a container in deamon mode `docker container run -d --name myAlpine alpine`
+* Make sure the container does not exist with ``
+* Run the a container in daemon mode `docker container run -d --name myAlpine alpine`
 * What is the state of our running container? `docker container ls`. Oops -- no container!
-* Try the `-a` (all) flag `docker container ls -a`. Our container existed as soon as it started because it was in deamon mode and bash exited with no terminal input
-* Let's connect to the container with `docker container attach myAlpine`
+* Try the `-a` (all) flag, as follows `docker container ls -a`. Our container exited as soon as it started because it started in daemon mode and bash exited with no terminal input
+* Let's connect to the same container with `docker container attach myAlpine`
 * Now let's inspect the running container with `docker container inspect myAlpine|less`
 
-It's tedious to keep typing `docker container ...` and `docker image ...`. Let's create some alises to make life easier
+It's tedious to keep typing `docker container ...` and `docker image ...`. Let's create some aliases to make life easier
 
 * `alias doci="docker image"`
 * `alias docc="docker container"`
 
 The rest of these examples assume you have created these aliases.
 
-## Reading container logs
+## Activity 6. Reading container logs
 
 * Tidy up from last exercise `docc rm -f myApline`
 * Start an image
@@ -75,7 +104,7 @@ We can see the log ouput with the `docker container logs` command, .e.g.
 
 NOTE: Docker expects containers to write log messages to stdout or stderr. It's common pattern for the last command in a process startup script (started by the CMD or ENTRYPOINT entries) is to tail the application log to stdout after starting the main container process.
 
-## So what is the lifecycle of a container?
+## Activity 7. So what is the lifecycle of a container?
 
 * Tidy up from last exercise `docc rm -f myApline`
 * Let's see what's running `docc ls -a`, should be an empty list
@@ -112,7 +141,7 @@ Thwe container has no command to run so it should exit emmeduielyt and the conta
 TIP: After stopping a container with `docc stop ...` you can use `docc start ...` to make it active again.
 
 
-## Building Images and Passing environment values to our container
+## Activity 8. Building Images and Passing environment values to our container
 
 There are lots and lots of Docker images around the Internet. But sometimes you need something
 different. Let's build an image
@@ -151,7 +180,7 @@ There are a few things that are not optimal wih this build
 
 We'll look at fixing some of these issues later.
 
-## Images and Docker files on Docker Hub
+## Activity 9. Images and Docker files on Docker Hub
 
 Browse [Docker Hub](https://hub.docker.com/) were you can find lots of pre-build images ready for you to use.
 
@@ -160,7 +189,7 @@ For example this [Dockerfile](https://hub.docker.com/r/abaez/lua/~/dockerfile/)
 by [Alejandro Baez](https://github.com/abaez) will build Lua
 from source, which is a common pattern when creating images.
 
-## Using Bind Mounts to preserve file system changes
+## Activity 10. Using Bind Mounts to preserve file system changes
 
 So let's create a slightly more useful Lua development environment and start coding.
 
@@ -198,7 +227,7 @@ CMD ["/bin/sh"]
 docker container run --rm -it -v $PWD/myCode:/code --name myLuadev luadev2
 ```
 
-#Network Port Mapping
+# Activity 11. Network Port Mapping
 
 During this workshop we don't have time to cover Docker networking, but
 it's important to have a basic understanding on how to use port mapping.
@@ -227,13 +256,13 @@ For example:
 ```
 docker container run -it --rm -p 8089:80 alecthegeek/dockersimpledemodock
 ```
+
 Now you can hit the server with the URL `http://0.0.0.0:8089/people`. For example
 
 ```
 curl -v http://0.0.0.0:8089/people
 ```
 
+# Activity 12. Passing Environment Values on Container Startup
 
-
-
-#TODO Work out what is next, if anything.
+#TODO
