@@ -6,8 +6,7 @@ at https://github.com/alecthegeek/DockerSimpleDemo
 A copy of this workbook is also available on Google Drive.
 Feel free to make a copy and add your own notes.
 
-https://docs.google.com/document/d/1jY1Ve2zL0boCcBAWNrt8wN0nusc7jwg5afwg9lka2Ng/edit?usp=sharing
-
+https://docs.google.com/document/d/11iyiWYhJMXtPJ_pydMUQWUNrEyUpxR34QJxrjovKs6A/edit?usp=sharing
 
 ## Introduction
 
