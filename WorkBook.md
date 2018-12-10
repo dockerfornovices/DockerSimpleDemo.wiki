@@ -42,47 +42,53 @@ It is an optional field, and wil default to `latest`, but you should always supp
 * The tag `latest` is not guaranteed to be the latest version. It's just the default tag,
 and by convention is should be the latest production version of a container image.
 
-## Activity 2. Running the image we pulled from Hub
-
-* `docker run -it --name myAlpine alpine`  (then type exit to return to the workstation prompt)
-
-The `-it` options connects the container to your terminal session.
-Refer to the
-[documentation](https://docs.docker.com/v17.09/edge/engine/reference/commandline/container_run/#options)
-for more details
-
-### Activity 2.1. Bonus: What happens when we run an image we have not pulled into out local cache?
-
-* Delete the image we downloaded `docker image rm -f alpine`
-* Now try and run the image again `docker run -it --name myAlpine alpine`
-
-If the image is not in our local cache then it will get automatically downloaded,
-in simple development environments we don't often use `docker image pull ...`
-
-## Activity 3. What's in a Docker image?
+## Activity 2. What's in a Docker image?
 
 * `docker image inspect alpine|less`
 
 Lots of information, so it can be confusing, but look for the values for `Cmd` and `Env` metadata .
 
-(In case you forgot the search command in `less` is the `\` character)
+(In case you forgot the search command in `less` is the `/` character)
 
-Note: Passing value via the Environment is one of the ways we pass config information
-into a container at startup.
+Note: Passing value via the Environment (Env metadata) is one of the ways we pass config information
+into a container at startup. There are multiple values for Cmd and Env because
+of the way that images are build up from layers. The commands below resolve this ambiguity.
 
 Some handy versions of the inspect command
 
 * `docker image inspect alpine --format '{{.ContainerConfig.Cmd}}'`
 * `docker image inspect alpine --format '{{.ContainerConfig.Env}}'`
 
+## Activity 3. Running the image we pulled from Hub
+
+* `docker run -it --name myAlpine alpine`
+
+The `-it` options connects the container to your terminal session.
+Refer to the
+[documentation](https://docs.docker.com/v17.09/edge/engine/reference/commandline/container_run/#options)
+for more details
+
+You can know type Linux shell commands at the container shell prompt.
+
+Type `exit` to stop the container and then type `docker container rm myAlpine` to remove the container.
+
+### Activity 3.1. Bonus: What happens when we run an image we have not pulled into out local cache?
+
+* Delete the image we downloaded `docker image rm -f Alpine` (the `-f` forces the image to be removed, which means any related containers are shut down first if needed)
+* Now try and run the image again `docker run -it --name myAlpine alpine`
+
+If the image is not in our local cache then it will get automatically downloaded,
+in simple development environments we don't often use `docker image pull ...`
+
 ## Activity 4. Let's start a container and look inside
 
-* Make sure the container does not exist with ``
-* Run the a container in daemon mode `docker container run -d --name myAlpine alpine`
-* What is the state of our running container? `docker container ls`. Oops -- no container!
-* Try the `-a` (all) flag, as follows `docker container ls -a`. Our container exited as soon as it started because it started in daemon mode and bash exited with no terminal input
-* Let's connect to the same container with `docker container attach myAlpine`
-* Now let's inspect the running container with `docker container inspect myAlpine|less`
+* Make sure the container does not exist with `docker container rm -f myAlpine` (assuming you started the container oriinally with the option `--name myAlpine`)
+* Run the a container in interactive mode `docker container run -it --name myAlpine alpine`
+* At the container shell prompt type `exit`
+* What is the state of our container? `docker container ls`. Apparently no container, except that is not true
+* Try the `-a` (all) flag, as follows `docker container ls -a`. Our container exited as soon as we typed `exit` at the shell prompt
+* Let's move to container to the run state with `docker container start -ia  myAlpine`
+* Now inspect the running container with `docker container inspect myAlpine|less` in another terminal
 
 It's tedious to keep typing `docker container ...` and `docker image ...`. Let's create some aliases to make life easier
 
@@ -103,7 +109,9 @@ We can see the log ouput with the `docker container logs` command, .e.g.
 
 * `docc logs --follow myAlpine`
 
-NOTE: Docker expects containers to write log messages to stdout or stderr. It's common pattern for the last command in a process startup script (started by the CMD or ENTRYPOINT entries) is to tail the application log to stdout after starting the main container process.
+NOTE: Docker expects containers to write log messages to stdout or stderr.
+It's a common pattern for the last command in a process startup script (started by the CMD or ENTRYPOINT entries)
+to tail the application log to stdout after starting the main container process.
 
 ## Activity 6. So what is the lifecycle of a container?
 
@@ -119,121 +127,33 @@ NOTE: Docker expects containers to write log messages to stdout or stderr. It's 
 
     In both cases the state should be `run`
 
-* Stop the cotnainer with `docc stop myAlpine`
+* Stop the container with `docc stop myAlpine`
 * What is the state? Run the two commands we ran previosuly. We get different results
-* Try the `-a` option on `ls`. `docc ls -a` and we can see the stopped container. So generally you want to `... ls -a`
+* Try the `-a` option on `ls`. `docc ls -a` and we can see the stopped container. So generally you want to use `... ls -a`
 
 Why hasn't the container dissappered? We can now do some diagnotics on the container file system because the cotainer still exists.
 
-* Attach to the stpped container and have a look around. `docc attach myAlpine bash` (exit the container shell when finised)
 * Look at the logs `docc logs myAlpine`
+
+* Restart the container with `docc start myAlpine`
+* Attach to the container and see the terminal output. `docc attach myAlpine` (hit Ctrl-C when finished)
 
 Now let's really close the container
 
-* `docc rm myApline`
+* `docc rm myAlpine`
 * Now `ls -a` and `inspect` show the container really has gone. __This includes any changes the container made to the file system__, because container file systems are not persistant.
 
 TIP: One we are happy we don't need to access to the container after it's stopped we can pass the `--rm` option to `docc run ...`.
 
 * `docc run -d --rm --name myAlpine alpine`
 
-Thwe container has no command to run so it should exit emmeduielyt and the container removed. You can verify this with the `inspect` and `ls -a` commands
+The container has no command to run so it should exit emmeduielyt and the container removed. You can verify this with the `inspect` and `ls -a` commands
 
 TIP: After stopping a container with `docc stop ...` you can use `docc start ...` to make it active again.
 
 
-## Activity 7. Building Images and Passing environment values to our container
 
-There are lots and lots of Docker images around the Internet. But sometimes you need something
-different. Let's build an image
-
-Suppose we want a small Lua development environment. We can create one by building
-our own image
-
-1. Create a dockerfile, you could use the default name (`Dockerfile`), but I'll use the name `lua.dockerfile`
-(using the `.dockerfile` suffix convention is always recommended) with the following contents
-```
-FROM alpine:latest
-
-# Build this image with "docker image build -f lua.dockerfile  --tag luadev <context>"
-# then run with "docker container run --rm -it --name myLuadev luadev"
-
-# Add some meta data -- these are expected minimum
-LABEL maintainer  "Alec Clews <alecclews@gmail.com>"
-LABEL description "Linux with Lua"
-
-# Add content to the base Alpine image
-RUN apk add --no-cache lua
-
-# Add a default startup command
-CMD "/bin/sh"
-```
-
-2. Create a new empty directory that contains **only** the files needed to build your container e.e. `mkdir luadevContext`
-3. This example is so simple that no additional content is required to the context stays empty
-4. Now build docker image build -f lua.dockerfile  --tag luadev luadevContext`
-5. Use the `docker image inspect ...` to verify the value of the lables `maintainer` and `description`
-6. Test the image with `docker container run --rm -it --name myLuadev luadev lua -v`
-
-
-So you created a custom Docker image for your specific requirements which you can run whenever you need it.
-
-There are a few things that are not optimal wih this build
-
-1. It uses the Lua version supplied in the Alpine package repo, which is probably not the one we need
-2. We will need to add some additional Lua libraries to do any useful work
-3. Everything is done under the root account
-
-We'll look at fixing some of these issues later.
-
-## Activity 8. Images and Docker files on Docker Hub
-
-Browse [Docker Hub](https://hub.docker.com/) were you can find lots of pre-build images ready for you to use.
-
-You can search for images that have Lua and look at the Dockerfile used to create the image.
-For example this [Dockerfile](https://hub.docker.com/r/abaez/lua/~/dockerfile/)
-by [Alejandro Baez](https://github.com/abaez) will build Lua
-from source, which is a common pattern when creating images.
-
-## Activity 9. Using Bind Mounts to preserve file system changes
-
-So let's create a slightly more useful Lua development environment and start coding.
-
-1. Start with more sophisticated Docker file
-```
-FROM alpine:latest
-
-LABEL maintainer  "Alec Clews <alecclews@gmail.com>"
-LABEL description "Linux with Lua"
-
-
-ENV LUA_MAJOR_VERSION 5.1
-ENV LUA_MINOR_VERSION 5
-ENV LUA_VERSION ${LUA_MAJOR_VERSION}.${LUA_MINOR_VERSION}
-
-# Dependencies
-RUN apk add --update make tar unzip gcc openssl-dev readline-dev curl libc-dev  ncurses-dev
-
-
-RUN curl -L http://www.lua.org/ftp/lua-${LUA_VERSION}.tar.gz | tar xzf -
-WORKDIR /lua-$LUA_VERSION
-
-RUN (echo password; echo password) | adduser -h code developer
-
-USER developer
-
-WORKDIR /code
-
-CMD "/bin/sh"
-```
-2.  On your work station operating system create a development directory, e.f. `mkdir myCode`
-3. Copy some Lua code into your new directory
-4. Start your development container with the `-v` paramater
-```
-docker container run --rm -it -v $PWD/myCode:/code --name myLuadev luadev2
-```
-
-# Activity 10. Network Port Mapping
+# Activity 7. Network Port Mapping
 
 During this workshop we don't have time to cover Docker networking, but
 it's important to have a basic understanding on how to use port mapping.
@@ -267,6 +187,70 @@ curl -v http://0.0.0.0:8089/people
 
 You can also test the API with a browser on the same URL.
 
+
+## Activity 8. Using Bind Mounts to preserve file system changes
+
+So let's create a very simple Lua development environment and start coding.
+
+1. On your work station operating system create a development directory, e.f. `mkdir  luaCode`
+2. Copy some Lua code into your new directory (this has already been done in the supplied examples)
+3. Start your development container with the `-v` paramater using the simple Lua development I created
+```
+docker container run --rm -it -v $PWD/luaCode:/code --name myLuadev alecthegeek/lua-dev:latest
+```
+4. On your workstation (not in your container) start up your favourite code editor so you edit the Lua code
+5. Run the the Lua code on the container (`./example1.lua`) and fix the bug in your editor, save and retest.
+
+## Activity 9. Building Images and Passing environment values to our container
+
+There are lots and lots of Docker images around the Internet. But sometimes you need something
+different. Let's build an image
+
+Suppose we want a small Lua development environment, similiar to one I provided but with access
+to the last three major versions of Lua. We can create one by building
+our own image and then select the Lua version we need when we start the container.
+
+1. Create a dockerfile, you could use the default name (`Dockerfile`), but I'll use the name `lua.dockerfile`
+(using the `.dockerfile` suffix convention is always recommended) with the following contents
+```
+FROM alpine:latest
+
+# Build this image with "docker image build -f luaV2.dockerfile  --tag luadev ."
+# then run with "docker container run --rm -it --name myLuadev luadev"
+
+LABEL maintainer  "Alec Clews <alecclews@gmail.com>"
+LABEL description "Linux with Lua"
+
+RUN apk add --no-cache lua5.1 lua5.2 lua5.3
+
+COPY lua.profile /root/.profile
+
+CMD "/bin/sh", "-l"
+```
+2. Create a new empty directory that contains **only** the files needed to build your container e.g. `mkdir luaV2`
+3. At run time we want a .profile file that will set up the correct lua version depening on the environement varaible `$LUA_VERSION`. That file needs to be in the luav2
+
+4. Now build docker image build -f lua.dockerfile  --tag luadev luadevContext`
+5. Use the `docker image inspect ...` to verify the value of the lables `maintainer` and `description`
+6. Test the image with `docker container run --rm -it --name myLuadev luadev lua -v`
+
+
+So you created a custom Docker image for your specific requirements which you can run whenever you need it.
+
+There are a few things that are not optimal wih this build
+
+1. It uses the Lua version supplied in the Alpine package repo, which is probably not the one we need
+2. We will need to add some additional Lua libraries to do any useful work
+3. Everything is done under the root account
+
+## Activity 10. Images and Docker files on Docker Hub
+
+Browse [Docker Hub](https://hub.docker.com/) were you can find lots of pre-build images ready for you to use.
+
+You can search for images that have Lua and look at the Dockerfile used to create the image.
+For example this [Dockerfile](https://hub.docker.com/r/abaez/lua/~/dockerfile/)
+by [Alejandro Baez](https://github.com/abaez) will build Lua
+from source, which is a common pattern when creating images.
 
 
 #TODO
