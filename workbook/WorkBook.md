@@ -8,7 +8,7 @@ Feel free to make a copy and add your own notes.
 
 https://docs.google.com/document/d/11iyiWYhJMXtPJ_pydMUQWUNrEyUpxR34QJxrjovKs6A/edit?usp=sharing
 
-## Introduction
+# Introduction
 
 You should have a working Docker environment.
 Follow the instructions in the [[SetUp]] section.
@@ -24,6 +24,8 @@ with access to the `docker` command.
 
 This workbook is written for the people who are attending the related "Docker for Novices" workshop.
 It can also be used as a standalone resource.
+
+# What is the lifecycle of a container?
 
 ## Activity 1. Pulling an image from the Docker Hub registry
 
@@ -60,7 +62,7 @@ Some handy versions of the inspect command
 
 ## Activity 3. Running the image we pulled from Hub
 
-* `docker run -it --name myAlpine alpine`
+* `docker container run -it --name myAlpine alpine`
 
 The `-it` options connects the container to your terminal session.
 Refer to the
@@ -73,7 +75,7 @@ Type `exit` to stop the container and then type `docker container rm myAlpine` t
 
 ### Activity 3.1. Bonus: What happens when we run an image we have not pulled into out local cache?
 
-* Delete the image we downloaded `docker image rm -f Alpine` (the `-f` forces the image to be removed, which means any related containers are shut down first if needed)
+* Delete the image we downloaded `docker image rm -f alpine` (the `-f` forces the image to be removed, which means any related containers are shut down first if needed)
 * Now try and run the image again `docker run -it --name myAlpine alpine`
 
 If the image is not in our local cache then it will get automatically downloaded,
@@ -121,7 +123,7 @@ to tail the application log to stdout after starting the main container process.
 `docc run -d --name myAlpine alpine /bin/sh -c 'while echo $(( i += 1)) ; do sleep 5 ; done'`
 
 * What is the state of the container?
-    * `docc inspect {{.State.Status}} myAlpine`
+    * `docc inspect --format {{.State.Status}} myAlpine`
     * `docc ls`
 
     In both cases the state should be `run`
@@ -150,9 +152,13 @@ The container has no command to run so it should exit emmeduielyt and the contai
 
 TIP: After stopping a container with `docc stop ...` you can use `docc start ...` to make it active again.
 
+# Making Containers communicate with the outside world
 
+* Publishing Network Ports
+* Using Bind Mounts
+* Passing environment values at when starting a container
 
-# Activity 7. Network Port Mapping
+## Activity 7. Publishing Network Ports
 
 During this workshop we don't have time to cover Docker networking, but
 it's important to have a basic understanding on how to use port mapping.
@@ -191,9 +197,9 @@ You can also test the API with a browser on the same URL.
 
 So let's create a very simple Lua development environment and start coding.
 
-1. On your work station operating system create a development directory, e.f. `mkdir  luaCode`
+1. On your work station operating system create a development directory, e.g. `mkdir  luaCode`
 2. Copy some Lua code into your new directory (this has already been done in the supplied examples)
-3. Start your development container with the `-v` paramater using the simple Lua development I created
+3. Start your development container with the `-v` paramater using the simple Lua development environment I created
 ```
 docker container run --rm -it -v $PWD/luaCode:/code --name myLuadev alecthegeek/lua-dev:latest
 ```
@@ -226,23 +232,25 @@ COPY lua.profile /root/.profile
 
 CMD "/bin/sh", "-l"
 ```
-2. Create a new empty directory that contains **only** the files needed to build your container e.g. `mkdir luaV2`
-3. At run time we want a .profile file that will set up the correct lua version depening on the environement varaible `$LUA_VERSION`. That file needs to be in the luav2
-
-4. Now build docker image build -f lua.dockerfile  --tag luadev luadevContext`
+2. Create a new empty directory that will contain **only** the files needed to build your container e.g. `mkdir luaV2`
+3. At run time we want a .profile file that will set up the correct lua version depening on the environement variable `$LUA_VERSION`.
+That file needs to be in the `luav2` directory
+4. Now build `docker image build -f luaV2.dockerfile  --tag luadev:0.1 luadevContext`
 5. Use the `docker image inspect ...` to verify the value of the lables `maintainer` and `description`
-6. Test the image with `docker container run --rm -it --name myLuadev luadev lua -v`
+6. Test the image with `docker container run --rm -it -v $PWD/luaCode:/code -e "LUA_VERSION=5.2" --name myLuaDev luadev:0.1 `
 
 
 So you created a custom Docker image for your specific requirements which you can run whenever you need it.
 
 There are a few things that are not optimal wih this build
 
-1. It uses the Lua version supplied in the Alpine package repo, which is probably not the one we need
+1. It uses the Lua versions supplied in the Alpine package repo, which is probably not the one we need
 2. We will need to add some additional Lua libraries to do any useful work
 3. Everything is done under the root account
 
 ## Activity 10. Images and Docker files on Docker Hub
+
+
 
 Browse [Docker Hub](https://hub.docker.com/) were you can find lots of pre-build images ready for you to use.
 
@@ -251,5 +259,13 @@ For example this [Dockerfile](https://hub.docker.com/r/abaez/lua/~/dockerfile/)
 by [Alejandro Baez](https://github.com/abaez) will build Lua
 from source, which is a common pattern when creating images.
 
+
+## Activity 11. Taking your Docker images to the next level
+
+#TODO Discuss ARG and ENV. 
+
+
+
+## Activity 12. Tying it all together with Docker Compose
 
 #TODO
