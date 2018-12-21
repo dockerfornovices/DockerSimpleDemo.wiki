@@ -1,6 +1,6 @@
 # Further Reading
 
-I learned a lot from this [Udemy](https://www.udemy.com/docker-mastery/?couponCode=2018DOCKERMASTERY301) course. Note that I don't get anything from this link,
+I learned a lot from this [Udemy](http://dockermastery.com/) course. Note that I don't get anything from this link,
 I'm just a happy student.
 
 More about the container commands at  https://docs.docker.com/engine/reference/commandline/container/
@@ -13,17 +13,22 @@ Examples used in the demos can be found here
 https://github.com/PaperCutSoftware/DockerSimpleDemo
 Example shell aliases and functions at https://gist.github.com/f3l1x/4c3bb59397d976ac83f0 and https://github.com/tcnksm/docker-alias
 
+
+Dockerfile Best Practices  https://docs.docker.com/develop/develop-images/dockerfile_best-practices/
 Multistage builds https://docs.docker.com/develop/develop-images/multistage-build/, and advanced
-Dockefile technique used to create the API demo image and
+All about CMD and ENTRYPOINT in your Dockerfile  https://container.training/intro-selfpaced.yml.html#181
+
+
+
 
 [5 Patterns for Success for Application Transformation](https://dockercon.docker.com/watch/w1gCK5PSt3JuGBLLELH9WG) Some good tips on running legacy applications in Docker
-
-All about CMD and ENTRYPOINT in your Dockerfile  https://container.training/intro-selfpaced.yml.html#181
 
 
 Adding health checks to containers  https://howchoo.com/g/zwjhogrkywe/how-to-add-a-health-check-to-your-docker-container
 
+Docking logging https://docs.docker.com/config/containers/logging/
 
 https://docs.docker.com/compose/startup-order/
 
 
+https://12factor.net/

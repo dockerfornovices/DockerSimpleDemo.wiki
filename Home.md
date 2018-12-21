@@ -11,5 +11,9 @@ Along the way  attendees will learn how to build images, run containers, map por
 * Activity [[Workbook]]
 * [[Further Reading]]
 
+The slides can be downloaded from [here](https://raw.githubusercontent.com/wiki/alecthegeek/DockerSimpleDemo/novicesguidetodocker.odp)
+
+Note: This material is draft and will be substantially updated before Feb 2019
+
 You should install Docker for Windows, Docker for Mac or package installed Docker and Docker Compose on Linux by following the setup instructions.
 Then work through the activities in the workbook.

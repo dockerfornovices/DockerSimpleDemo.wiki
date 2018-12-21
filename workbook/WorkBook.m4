@@ -1,8 +1,7 @@
 m4_changequote([, ])m4_dnl
 m4_define([m4_counter],[0])m4_dnl
 m4_define([m4_ExNumber],[m4_define([m4_counter],m4_eval(m4_counter+1))Activity m4_counter])m4_dnl
-m4_define([m4_ExNumberNoBump], Activity [m4_counter])m4_dnl
-[#] Docker Simple Demo Workbook
+m4_define([m4_ExNumberNoBump], Activity [m4_counter])m4_dnl[#] Docker Simple Demo Workbook
 
 You can find up to date versions of this workbook and supporting material
 at https://github.com/alecthegeek/DockerSimpleDemo
@@ -26,8 +25,15 @@ https://docs.docker.com/engine/reference/commandline/image/
 All these examples use the Docker command line interface and you will need to open a terminal
 with access to the `docker` command.
 
-This workbook is written for the people who are attending the related "Docker for Novices" workshop.
+This workbook is written for  people attending the related
+"Docker for Novices" workshop.
 It can also be used as a standalone resource.
+
+Before starting the workbook download the files from the companion
+[[Git repo]](https://github.com/alecthegeek/DockerSimpleDemo)
+(you can clone the repo or download a zip version).
+At the current time make sure you are using the `lca2019` branch.
+Note: The applicable The branch will change in the future.
 
 [#] What is the lifecycle of a container?
 
@@ -160,7 +166,7 @@ TIP: After stopping a container with `docc stop ...` you can use `docc start ...
 
 * Publishing Network Ports
 * Using Bind Mounts
-* Passing environment values at when starting a container
+* Passing environment values at when starting a container (part of the following section)
 
 [##] m4_ExNumber. Publishing Network Ports
 
@@ -210,13 +216,17 @@ docker container run --rm -it -v $PWD/luaCode:/code --name myLuadev alecthegeek/
 4. On your workstation (not in your container) start up your favourite code editor so you edit the Lua code
 5. Run the the Lua code on the container (`./example1.lua`) and fix the bug in your editor, save and retest.
 
-[##] m4_ExNumber. Building Images and Passing environment values to our container
+[#] Creating our own custom Docker images
 
 There are lots and lots of Docker images around the Internet. But sometimes you need something
-different. Let's build an image
+different. Let's build our own images
 
-Suppose we want a small Lua development environment, similiar to one I provided but with access
-to the last three major versions of Lua. We can create one by building
+[##] m4_ExNumber. Building Images and Passing environment values to our container
+
+Suppose we want a small Lua development environment,
+similiar to one I provided but with access
+to the last three major versions of Lua.
+We can create one by building
 our own image and then select the Lua version we need when we start the container.
 
 1. Create a dockerfile, you could use the default name (`Dockerfile`), but I'll use the name `lua.dockerfile`
@@ -228,11 +238,11 @@ FROM alpine:latest
 # then run with "docker container run --rm -it --name myLuadev luadev"
 
 LABEL maintainer  "Alec Clews <alecclews@gmail.com>"
-LABEL description "Linux with Lua"
+LABEL description "Linux with many versions of Lua"
 
 RUN apk add --no-cache lua5.1 lua5.2 lua5.3
 
-COPY lua.profile /root/.profile
+COPY lua.profile /root/.profile # .profile will configure Lua version at container startup
 
 CMD ["/bin/sh", "-l"]
 ```
@@ -253,7 +263,6 @@ There are a few things that are not optimal wih this build
 3. Everything is done under the root account
 
 [##] m4_ExNumber. Images and Docker files on Docker Hub
-
 
 
 Browse [[Docker Hub]](https://hub.docker.com/) were you can find lots of pre-build images ready for you to use.
