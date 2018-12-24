@@ -267,58 +267,63 @@ coding.
 2.  Copy some Lua code into your new directory (this has already been
     done in the supplied examples)
 3.  Start your development container with the `-v` paramater using the
-    simple Lua development environment I created \`\`\` docker container
-    run –rm -it -v $PWD/luaCode:/code –name myLuadev
-    alecthegeek/lua-dev:latest
+    simple Lua development environment I
+    created  
 
 <!-- end list -->
 
-``` \
-4. On your workstation (not in your container) start up your favourite code editor so you edit the Lua code
-5. Run the the Lua code on the container (`./example1.lua`) and fix the bug in your editor, save and retest.
+    docker container run --rm -it -v $PWD/luaCode:/code --name myLuadev alecthegeek/lua-dev:latest
+
+  
+4\. On your workstation (not in your container) start up your favourite
+code editor so you edit the Lua code 5. Run the the Lua code on the
+container (`./example1.lua`) and fix the bug in your editor, save and
+retest.
 
 # Creating our own custom Docker images
 
-There are lots and lots of Docker images around the Internet. But sometimes you need something
-different. Let's build our own images
+There are lots and lots of Docker images around the Internet. But
+sometimes you need something different. Let’s build our own
+images
 
 ## Activity 11. Building Images and Passing environment values to our container
 
-Suppose we want a small Lua development environment,
-similiar to one I provided but with access
-to the last three major versions of Lua.
-We can create one by building
-our own image and then select the Lua version we need when we start the container.
+Suppose we want a small Lua development environment, similiar to one I
+provided but with access to the last three major versions of Lua. We can
+create one by building our own image and then select the Lua version we
+need when we start the container.
 
-1. Create a dockerfile, you could use the default name (`Dockerfile`), but I'll use the name `lua.dockerfile`
-(using the `.dockerfile` suffix convention is always recommended) with the following contents
-```
+1.  Create a dockerfile, you could use the default name (`Dockerfile`),
+    but I’ll use the name `lua.dockerfile` (using the `.dockerfile`
+    suffix convention is always recommended) with the following contents
 
-FROM
-alpine:latest
+<!-- end list -->
 
-# Build this image with “docker image build -f luaV2.dockerfile –tag luadev .”
+    FROM alpine:latest
+    
+    # Build this image with "docker image build -f luaV2.dockerfile  --tag luadev ."
+    # then run with "docker container run --rm -it --name myLuadev luadev"
+    
+    LABEL maintainer  "Alec Clews <alecclews@gmail.com>"
+    LABEL description "Linux with many versions of Lua"
+    
+    RUN apk add --no-cache lua5.1 lua5.2 lua5.3
+    
+    COPY lua.profile /root/.profile # .profile will configure Lua version at container startup
+    
+    CMD "/bin/sh", "-l"
 
-# then run with “docker container run –rm -it –name myLuadev luadev”
-
-LABEL maintainer “Alec Clews <alecclews@gmail.com>” LABEL description
-“Linux with many versions of Lua”
-
-RUN apk add –no-cache lua5.1 lua5.2 lua5.3
-
-COPY lua.profile /root/.profile \# .profile will configure Lua version
-at container startup
-
-CMD “/bin/sh”, “-l” \`\``2. Create a new empty directory that will
-contain **only** the files needed to build your container e.g.`mkdir
-luaV2`3. At run time we want a .profile file that will set up the
-correct lua version depening on the environement
-variable`$LUA\_VERSION`. That file needs to be in the`luav2`directory 4.
-Now build`docker image build -f luaV2.dockerfile –tag luadev:0.1
-luadevContext`5. Use the`docker image inspect …`to verify the value of
-the lables`maintainer`and`description`6. Test the image with`docker
-container run –rm -it -v $PWD/luaCode:/code -e “LUA\_VERSION=5.2” –name
-myLuaDev luadev:0.1 \`
+2.  Create a new empty directory that will contain **only** the files
+    needed to build your container e.g. `mkdir luaV2`
+3.  At run time we want a .profile file that will set up the correct lua
+    version depening on the environement variable `$LUA_VERSION`. That
+    file needs to be in the `luav2` directory
+4.  Now build `docker image build -f luaV2.dockerfile --tag luadev:0.1
+    luadevContext`
+5.  Use the `docker image inspect ...` to verify the value of the lables
+    `maintainer` and `description`
+6.  Test the image with `docker container run --rm -it -v
+    $PWD/luaCode:/code -e "LUA_VERSION=5.2" --name myLuaDev luadev:0.1`
 
 So you created a custom Docker image for your specific requirements
 which you can run whenever you need it.
