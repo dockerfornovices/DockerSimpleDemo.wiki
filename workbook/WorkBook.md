@@ -62,7 +62,7 @@ Activity 2. What's in a Docker image?
 Lots of information, so it can be confusing, but look for the values for
 `Cmd` and `Env` metadata .
 
-(In case you forgot the search command in `less` is the `/` character)
+(In case you forgot the search command in `less` it's the `/` character)
 
 Note: Passing value via the Environment (Env metadata) is one of the
 ways we pass config information into a container at startup. There are
@@ -84,7 +84,7 @@ to the
 [documentation](https://docs.docker.com/v17.09/edge/engine/reference/commandline/container_run/#options)
 for more details
 
-You can know type Linux shell commands at the container shell prompt.
+You can now type Linux shell commands at the container shell prompt.
 
 Type `exit` to stop the container and then type
 `docker container rm myAlpine` to remove the container.
