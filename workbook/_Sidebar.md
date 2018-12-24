@@ -4,7 +4,7 @@ Table of Contents
 
    * [Introduction](#introduction)
    * [Basic operations and container lifecycle](#basic-operations-and-container-lifecycle)
-      * [Activity 1. Pulling an image from the Docker Hub registry](#activity-1-pulling-an-image-from-the-docker-hub-registry)
+      * [Activity 1. Pull an image from the Docker Hub registry](#activity-1-pull-an-image-from-the-docker-hub-registry)
       * [Activity 2. What's in a Docker image?](#activity-2-whats-in-a-docker-image)
       * [Activity 3. Run a container pulled from Docker Hub](#activity-3-run-a-container-pulled-from-docker-hub)
          * [Activity 3.1. Run an image not pulled into the local cache?](#activity-31-run-an-image-not-pulled-into-the-local-cache)

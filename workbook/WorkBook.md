@@ -10,7 +10,7 @@ Introduction
 ============
 
 You should have a working Docker environment. Follow the instructions in
-the \[\[SetUp\]\] section.
+the \[\[SetUp\|Setup\]\] section.
 
 **NOTE**: These examples do not document all the options and the
 explanations are not exhaustive. You should have the Docker
@@ -33,8 +33,8 @@ change in the future.
 Basic operations and container lifecycle
 ========================================
 
-Activity 1. Pulling an image from the Docker Hub registry
----------------------------------------------------------
+Activity 1. Pull an image from the Docker Hub registry
+------------------------------------------------------
 
 -   `docker image pull alpine:latest`
 
@@ -46,9 +46,9 @@ Notes:
 -   [Docker Hub](https://hub.docker.com/) is a public registry of many,
     many, images you can download and use.
 
--   It's an anti pattern not supply the image tag. It is an optional
-    field, and wil default to `latest`, but you should always supply an
-    explicit tag.
+-   It's an anti pattern not supply the image tag (version ). It is an
+    optional field, and wil default to `latest`, but you should always
+    supply an explicit tag.
 
 -   The tag `latest` is not guaranteed to be the latest version. It's
     just the default tag, and by convention is should be the latest
