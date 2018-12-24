@@ -262,11 +262,15 @@ You can also test the API with a browser on the same URL.
 So let’s create a very simple Lua development environment and start
 coding.
 
-    1. On your work station operating system create a development directory, e.g. `mkdir  luaCode`
-    2. Copy some Lua code into your new directory (this has already been done in the supplied examples)
-    3. Start your development container with the `-v` paramater using the simple Lua development environment I created
+1.  On your work station operating system create a development
+    directory, e.g. `mkdir luaCode`
+2.  Copy some Lua code into your new directory (this has already been
+    done in the supplied examples)
+3.  Start your development container with the `-v` paramater using the
+    simple Lua development environment I
+    created  
 
-  
+<!-- end list -->
 
     docker container run --rm -it -v $PWD/luaCode:/code --name myLuadev alecthegeek/lua-dev:latest
 
