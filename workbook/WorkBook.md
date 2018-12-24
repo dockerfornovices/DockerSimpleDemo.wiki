@@ -16,7 +16,8 @@ https://docs.google.com/document/d/11iyiWYhJMXtPJ\_pydMUQWUNrEyUpxR34QJxrjovKs6A
 # Introduction
 
 You should have a working Docker environment. Follow the instructions in
-the SetUp(Setup) section.
+the SetUp(https://github.com/alecthegeek/DockerSimpleDemo/wiki/SetUp)
+section.
 
 **NOTE**: These examples do not document all the options and the
 explanations are not exhaustive. You should have the Docker
