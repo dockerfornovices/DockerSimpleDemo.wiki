@@ -120,9 +120,9 @@ downloaded, in simple development environments we don’t often use
   - Try the `-a` (all) flag, as follows `docker container ls -a`. Our
     container exited as soon as we typed `exit` at the shell prompt
   - Let’s move to container to the run state with `docker container
-    start -ia myAlpine`
-  - Now inspect the running container with `docker container inspect
-    myAlpine|less` in another terminal
+    start -it myAlpine`
+  - Now, in another terminal session, inspect the running container with
+    `docker container inspect myAlpine|less`
 
 It’s tedious to keep typing `docker container ...` and `docker image
 ...` so let’s make life easier with some aliases.
@@ -148,7 +148,7 @@ ouput with the `docker container logs` command, .e.g.
 
 NOTE: Docker expects containers to write log messages to stdout or
 stderr. It’s a common pattern for the last command in a process startup
-script (started by the CMD or ENTRYPOINT entries) to tail the
+script (started by the CMD or ENTRYPOINT entries) to connect the
 application log to stdout after starting the main container process.
 
 # Container lifecycle
@@ -229,7 +229,7 @@ help make this clear
 I’ve created a simple Docker image that runs a Go API server.
 
 (Side Note: the Dockefile for this shows how to use the Builder pattern
-to substantially reduce the final image)
+to substantially reduce the final image size)
 
 The API server responds to API calls on port 80. So normally we could
 get an intresting result by running the API server on our local
@@ -267,62 +267,59 @@ coding.
 2.  Copy some Lua code into your new directory (this has already been
     done in the supplied examples)
 3.  Start your development container with the `-v` paramater using the
-    simple Lua development environment I
-    created
+    simple Lua development environment I created  
+    \`\`\` docker container run –rm -it -v $PWD/luaCode:/code –name
+    myLuadev
+alecthegeek/lua-dev:latest
 
 <!-- end list -->
 
-    docker container run --rm -it -v $PWD/luaCode:/code --name myLuadev alecthegeek/lua-dev:latest
-
-4.  On your workstation (not in your container) start up your favourite
-    code editor so you edit the Lua code
-5.  Run the the Lua code on the container (`./example1.lua`) and fix the
-    bug in your editor, save and retest.
+``` \
+4. On your workstation (not in your container) start up your favourite code editor so you edit the Lua code
+5. Run the the Lua code on the container (`./example1.lua`) and fix the bug in your editor, save and retest.
 
 # Creating our own custom Docker images
 
-There are lots and lots of Docker images around the Internet. But
-sometimes you need something different. Let’s build our own
-images
+There are lots and lots of Docker images around the Internet. But sometimes you need something
+different. Let's build our own images
 
 ## Activity 11. Building Images and Passing environment values to our container
 
-Suppose we want a small Lua development environment, similiar to one I
-provided but with access to the last three major versions of Lua. We can
-create one by building our own image and then select the Lua version we
-need when we start the container.
+Suppose we want a small Lua development environment,
+similiar to one I provided but with access
+to the last three major versions of Lua.
+We can create one by building
+our own image and then select the Lua version we need when we start the container.
 
-1.  Create a dockerfile, you could use the default name (`Dockerfile`),
-    but I’ll use the name `lua.dockerfile` (using the `.dockerfile`
-    suffix convention is always recommended) with the following contents
+1. Create a dockerfile, you could use the default name (`Dockerfile`), but I'll use the name `lua.dockerfile`
+(using the `.dockerfile` suffix convention is always recommended) with the following contents
+```
 
-<!-- end list -->
+FROM
+alpine:latest
 
-    FROM alpine:latest
-    
-    # Build this image with "docker image build -f luaV2.dockerfile  --tag luadev ."
-    # then run with "docker container run --rm -it --name myLuadev luadev"
-    
-    LABEL maintainer  "Alec Clews <alecclews@gmail.com>"
-    LABEL description "Linux with many versions of Lua"
-    
-    RUN apk add --no-cache lua5.1 lua5.2 lua5.3
-    
-    COPY lua.profile /root/.profile # .profile will configure Lua version at container startup
-    
-    CMD "/bin/sh", "-l"
+# Build this image with “docker image build -f luaV2.dockerfile –tag luadev .”
 
-2.  Create a new empty directory that will contain **only** the files
-    needed to build your container e.g. `mkdir luaV2`
-3.  At run time we want a .profile file that will set up the correct lua
-    version depening on the environement variable `$LUA_VERSION`. That
-    file needs to be in the `luav2` directory
-4.  Now build `docker image build -f luaV2.dockerfile --tag luadev:0.1
-    luadevContext`
-5.  Use the `docker image inspect ...` to verify the value of the lables
-    `maintainer` and `description`
-6.  Test the image with `docker container run --rm -it -v
-    $PWD/luaCode:/code -e "LUA_VERSION=5.2" --name myLuaDev luadev:0.1`
+# then run with “docker container run –rm -it –name myLuadev luadev”
+
+LABEL maintainer “Alec Clews <alecclews@gmail.com>” LABEL description
+“Linux with many versions of Lua”
+
+RUN apk add –no-cache lua5.1 lua5.2 lua5.3
+
+COPY lua.profile /root/.profile \# .profile will configure Lua version
+at container startup
+
+CMD “/bin/sh”, “-l” \`\``2. Create a new empty directory that will
+contain **only** the files needed to build your container e.g.`mkdir
+luaV2`3. At run time we want a .profile file that will set up the
+correct lua version depening on the environement
+variable`$LUA\_VERSION`. That file needs to be in the`luav2`directory 4.
+Now build`docker image build -f luaV2.dockerfile –tag luadev:0.1
+luadevContext`5. Use the`docker image inspect …`to verify the value of
+the lables`maintainer`and`description`6. Test the image with`docker
+container run –rm -it -v $PWD/luaCode:/code -e “LUA\_VERSION=5.2” –name
+myLuaDev luadev:0.1 \`
 
 So you created a custom Docker image for your specific requirements
 which you can run whenever you need it.
