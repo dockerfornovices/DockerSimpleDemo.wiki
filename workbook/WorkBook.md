@@ -2,6 +2,8 @@
 
 
 
+\[\#\] Docker Simple Demo Workbook
+
 You can find up to date versions of this workbook and supporting
 material at https://github.com/alecthegeek/DockerSimpleDemo
 
@@ -14,7 +16,7 @@ https://docs.google.com/document/d/11iyiWYhJMXtPJ\_pydMUQWUNrEyUpxR34QJxrjovKs6A
 # Introduction
 
 You should have a working Docker environment. Follow the instructions in
-the SetUp|Setup section.
+the \[\[SetUp|Setup\]\] section.
 
 **NOTE**: These examples do not document all the options and the
 explanations are not exhaustive. You should have the Docker
@@ -28,15 +30,15 @@ need to open a terminal with access to the `docker` command.
 This workbook is written for people attending the related “Docker for
 Novices” workshop. It can also be used as a standalone resource.
 
-Before starting the workbook download the files from the companion [Git
-repo](https://github.com/alecthegeek/DockerSimpleDemo) (you can clone
-the repo or download a zip version). At the current time make sure you
-are using the `lca2019` branch. Note: The applicable The branch will
+Before starting the workbook download the files from the companion
+[\[Git repo\]](https://github.com/alecthegeek/DockerSimpleDemo) (you can
+clone the repo or download a zip version). At the current time make sure
+you are using the `lca2019` branch. Note: The applicable The branch will
 change in the future.
 
-# Basic operations and container lifecycle
+\[\#\] Basic operations and container lifecycle
 
-## Activity 1. Pull an image from the Docker Hub registry
+\[\#\#\] m4\_ExNumber. Pull an image from the Docker Hub registry
 
   - `docker image pull alpine:latest`
 
@@ -45,8 +47,8 @@ specifically the version tagged with the string “latest”.
 
 Notes:
 
-  - [Docker Hub](https://hub.docker.com/) is a public registry of many,
-    many, images you can download and use.
+  - [\[Docker Hub\]](https://hub.docker.com/) is a public registry of
+    many, many, images you can download and use.
 
   - It’s an anti pattern not supply the image tag (version ). It is an
     optional field, and wil default to `latest`, but you should always
@@ -56,7 +58,7 @@ Notes:
     just the default tag, and by convention is should be the latest
     production version of a container image.
 
-## Activity 2. What’s in a Docker image?
+\[\#\#\] m4\_ExNumber. What’s in a Docker image?
 
   - `docker image inspect alpine|less`
 
@@ -72,16 +74,16 @@ up from layers. The commands below resolve this ambiguity.
 
 Some handy versions of the inspect command
 
-  - `docker image inspect alpine --format '{{.ContainerConfig.Cmd}}'`
-  - `docker image inspect alpine --format '{{.ContainerConfig.Env}}'`
+  - `docker image inspect alpine --format '{.ContainerConfig.Cmd}'`
+  - `docker image inspect alpine --format '{.ContainerConfig.Env}'`
 
-## Activity 3. Run a container pulled from Docker Hub
+\[\#\#\] m4\_ExNumber. Run a container pulled from Docker Hub
 
   - `docker container run -it --name myAlpine alpine`
 
 The `-it` options connects the container to your terminal session. Refer
 to the
-[documentation](https://docs.docker.com/v17.09/edge/engine/reference/commandline/container_run/#options)
+[\[documentation\]](https://docs.docker.com/v17.09/edge/engine/reference/commandline/container_run/#options)
 for more details
 
 You can now type Linux shell commands at the container shell prompt.
@@ -89,7 +91,8 @@ You can now type Linux shell commands at the container shell prompt.
 Type `exit` to stop the container and then type `docker container rm
 myAlpine` to remove the container.
 
-### Activity 3.1. Run an image not pulled into the local cache?
+\[\#\#\#\] m4\_ExNumberNoBump.1. Run an image not pulled into the local
+cache?
 
   - Delete the image we downloaded `docker image rm -f alpine` (the `-f`
     forces the image to be removed, which means any related containers
@@ -101,7 +104,7 @@ If the image is not in our local cache then it will get automatically
 downloaded, in simple development environments we don’t often use
 `docker image pull ...`
 
-## Activity 4. Start a container and look inside
+\[\#\#\] m4\_ExNumber. Start a container and look inside
 
   - Make sure the container does not exist with `docker container rm -f
     myAlpine` (assuming you started the container oriinally with the
@@ -126,7 +129,7 @@ It’s tedious to keep typing `docker container ...` and `docker image
 
 The rest of these examples assume you have created these aliases.
 
-## Activity 5. Reading container logs
+\[\#\#\] m4\_ExNumber. Reading container logs
 
   - Tidy up from last exercise `docc rm -f myApline`
   - Start an image
@@ -145,7 +148,7 @@ stderr. It’s a common pattern for the last command in a process startup
 script (started by the CMD or ENTRYPOINT entries) to tail the
 application log to stdout after starting the main container process.
 
-## Activity 6. Container lifecycle?
+\[\#\#\] m4\_ExNumber. Container lifecycle?
 
   - Tidy up from last exercise `docc rm -f myApline`
   - Let’s see what’s running `docc ls -a`, should be an empty list (more
@@ -157,7 +160,7 @@ application log to stdout after starting the main container process.
 
   - What is the state of the container?
     
-      - `docc inspect --format {{.State.Status}} myAlpine`
+      - `docc inspect --format {.State.Status} myAlpine`
       - `docc ls`
     
     In both cases the state should be `run`
@@ -202,14 +205,14 @@ the container removed. You can verify this with the `inspect` and `ls
 TIP: After stopping a container with `docc stop ...` you can use `docc
 start ...` to make it active again.
 
-# Containers communicating with the outside world
+\[\#\] Containers communicating with the outside world
 
   - Publishing Network Ports
   - Using Bind Mounts
   - Passing environment values at when starting a container (part of the
     following section)
 
-## Activity 7. Publishing Network Ports
+\[\#\#\] m4\_ExNumber. Publishing Network Ports
 
 During this workshop we don’t have time to cover Docker networking, but
 it’s important to have a basic understanding on how to use port mapping.
@@ -249,7 +252,7 @@ Note: Depending on your Docker environement you may need to use
 
 You can also test the API with a browser on the same URL.
 
-## Activity 8. Using Bind Mounts to preserve file system changes
+\[\#\#\] m4\_ExNumber. Using Bind Mounts to preserve file system changes
 
 So let’s create a very simple Lua development environment and start
 coding.
@@ -271,13 +274,13 @@ coding.
 5.  Run the the Lua code on the container (`./example1.lua`) and fix the
     bug in your editor, save and retest.
 
-# Creating our own custom Docker images
+\[\#\] Creating our own custom Docker images
 
 There are lots and lots of Docker images around the Internet. But
-sometimes you need something different. Let’s build our own
-images
+sometimes you need something different. Let’s build our own images
 
-## Activity 9. Building Images and Passing environment values to our container
+\[\#\#\] m4\_ExNumber. Building Images and Passing environment values to
+our container
 
 Suppose we want a small Lua development environment, similiar to one I
 provided but with access to the last three major versions of Lua. We can
@@ -302,7 +305,7 @@ need when we start the container.
     
     COPY lua.profile /root/.profile # .profile will configure Lua version at container startup
     
-    CMD "/bin/sh", "-l"
+    CMD ["/bin/sh", "-l"]
 
 2.  Create a new empty directory that will contain **only** the files
     needed to build your container e.g. `mkdir luaV2`
@@ -327,21 +330,21 @@ There are a few things that are not optimal wih this build
     work
 3.  Everything is done under the root account
 
-## Activity 10. Images and Docker files on Docker Hub
+\[\#\#\] m4\_ExNumber. Images and Docker files on Docker Hub
 
-Browse [Docker Hub](https://hub.docker.com/) were you can find lots of
-pre-build images ready for you to use.
+Browse [\[Docker Hub\]](https://hub.docker.com/) were you can find lots
+of pre-build images ready for you to use.
 
 You can search for images that have Lua and look at the Dockerfile used
 to create the image. For example this
-[Dockerfile](https://hub.docker.com/r/abaez/lua/~/dockerfile/) by
-[Alejandro Baez](https://github.com/abaez) will build Lua from source,
-which is a common pattern when creating images.
+[\[Dockerfile\]](https://hub.docker.com/r/abaez/lua/~/dockerfile/) by
+[\[Alejandro Baez\]](https://github.com/abaez) will build Lua from
+source, which is a common pattern when creating images.
 
-## Activity 11. Taking your Docker images to the next level
+\[\#\#\] m4\_ExNumber. Taking your Docker images to the next level
 
 \#TODO Discuss ARG and ENV.
 
-## Activity 12. Tying it all together with Docker Compose
+\[\#\#\] m4\_ExNumber. Tying it all together with Docker Compose
 
 \#TODO
