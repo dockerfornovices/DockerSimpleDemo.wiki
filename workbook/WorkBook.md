@@ -2,7 +2,10 @@
 
 
 
-# Docker Simple Demo Workbook
+# Docker Workbook
+
+This workbook provides a set of easy to follow activities to supporting
+@alecthegeek’s “Docker for Novices” workshop.
 
 You can find up to date versions of this workbook and supporting
 material at https://github.com/alecthegeek/DockerSimpleDemo
@@ -37,7 +40,7 @@ the repo or download a zip version). At the current time make sure you
 are using the `lca2019` branch. Note: The applicable The branch will
 change in the future.
 
-# Basic operations and container lifecycle
+# Basic operations
 
 ## Activity 1. Pull an image from the Docker Hub registry
 
@@ -148,7 +151,9 @@ stderr. It’s a common pattern for the last command in a process startup
 script (started by the CMD or ENTRYPOINT entries) to tail the
 application log to stdout after starting the main container process.
 
-## Activity 6. Container lifecycle?
+# Container lifecycle
+
+## Activity 6. State is run
 
   - Tidy up from last exercise `docc rm -f myApline`
   - Let’s see what’s running `docc ls -a`, should be an empty list (more
@@ -159,17 +164,15 @@ application log to stdout after starting the main container process.
 ; do sleep 5 ; done'`
 
   - What is the state of the container?
-    
       - `docc inspect --format {{.State.Status}} myAlpine`
       - `docc ls`
-    
     In both cases the state should be `run`
 
-  - Stop the container with `docc stop myAlpine`
+## Activity 7. State is exited
 
+  - Stop the container with `docc stop myAlpine`
   - What is the state? Run the two commands we ran previosuly. We get
     different results
-
   - Try the `-a` option on `docc ls`, i.e. `docc ls -a` and we can see
     the stopped container. So generally you want to use `docc ls -a`
 
@@ -185,6 +188,8 @@ useful things we can do with a stopped container:
 
   - Attach to the container and see the terminal output. `docc attach
     myAlpine` (hit Ctrl-C when finished)
+
+## Activity 8. Remove the container
 
 Now let’s really close the container
 
@@ -212,7 +217,7 @@ start ...` to make it active again.
   - Passing environment values at when starting a container (part of the
     following section)
 
-## Activity 7. Publishing Network Ports
+## Activity 9. Publishing Network Ports
 
 During this workshop we don’t have time to cover Docker networking, but
 it’s important to have a basic understanding on how to use port mapping.
@@ -252,7 +257,7 @@ Note: Depending on your Docker environement you may need to use
 
 You can also test the API with a browser on the same URL.
 
-## Activity 8. Using Bind Mounts to preserve file system changes
+## Activity 10. Using Bind Mounts to preserve file system changes
 
 So let’s create a very simple Lua development environment and start
 coding.
@@ -280,7 +285,7 @@ There are lots and lots of Docker images around the Internet. But
 sometimes you need something different. Let’s build our own
 images
 
-## Activity 9. Building Images and Passing environment values to our container
+## Activity 11. Building Images and Passing environment values to our container
 
 Suppose we want a small Lua development environment, similiar to one I
 provided but with access to the last three major versions of Lua. We can
@@ -330,7 +335,7 @@ There are a few things that are not optimal wih this build
     work
 3.  Everything is done under the root account
 
-## Activity 10. Images and Docker files on Docker Hub
+## Activity 12. Images and Docker files on Docker Hub
 
 Browse [Docker Hub](https://hub.docker.com/) were you can find lots of
 pre-build images ready for you to use.
@@ -341,10 +346,10 @@ to create the image. For example this
 [Alejandro Baez](https://github.com/abaez) will build Lua from source,
 which is a common pattern when creating images.
 
-## Activity 11. Taking your Docker images to the next level
+## Activity 13. Taking your Docker images to the next level
 
 \#TODO Discuss ARG and ENV.
 
-## Activity 12. Tying it all together with Docker Compose
+## Activity 14. Tying it all together with Docker Compose
 
 \#TODO
