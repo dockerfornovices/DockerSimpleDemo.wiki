@@ -275,10 +275,11 @@ coding.
     docker container run --rm -it -v $PWD/luaCode:/code --name myLuadev alecthegeek/lua-dev:latest
 
   
-4\. On your workstation (not in your container) start up your favourite
-code editor so you edit the Lua code 5. Run the the Lua code on the
-container (`./example1.lua`) and fix the bug in your editor, save and
-retest.
+
+4.  On your workstation (not in your container) start up your favourite
+    code editor so you edit the Lua code
+5.  Run the the Lua code on the container (`./example1.lua`) and fix the
+    bug in your editor, save and retest.
 
 # Creating our own custom Docker images
 
