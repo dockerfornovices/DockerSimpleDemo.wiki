@@ -30,8 +30,8 @@ the repo or download a zip version). At the current time make sure you
 are using the `lca2019` branch. Note: The applicable The branch will
 change in the future.
 
-What is the lifecycle of a container?
-=====================================
+Basic operations and container lifecycle
+========================================
 
 Activity 1. Pulling an image from the Docker Hub registry
 ---------------------------------------------------------
@@ -74,8 +74,8 @@ Some handy versions of the inspect command
 -   `docker image inspect alpine --format '{{.ContainerConfig.Cmd}}'`
 -   `docker image inspect alpine --format '{{.ContainerConfig.Env}}'`
 
-Activity 3. Run a container using the image we pulled from Docker Hub
----------------------------------------------------------------------
+Activity 3. Run a container pulled from Docker Hub
+--------------------------------------------------
 
 -   `docker container run -it --name myAlpine alpine`
 
@@ -89,7 +89,7 @@ You can now type Linux shell commands at the container shell prompt.
 Type `exit` to stop the container and then type
 `docker container rm myAlpine` to remove the container.
 
-### Activity 3.1. Bonus: What happens when we run an image we have not pulled into out local cache?
+### Activity 3.1. Run an image not pulled into the local cache?
 
 -   Delete the image we downloaded `docker image rm -f alpine` (the `-f`
     forces the image to be removed, which means any related containers
@@ -101,8 +101,8 @@ If the image is not in our local cache then it will get automatically
 downloaded, in simple development environments we don't often use
 `docker image pull ...`
 
-Activity 4. Let's start a container and look inside
----------------------------------------------------
+Activity 4. Start a container and look inside
+---------------------------------------------
 
 -   Make sure the container does not exist with
     `docker container rm -f myAlpine` (assuming you started the
@@ -146,8 +146,8 @@ stderr. It's a common pattern for the last command in a process startup
 script (started by the CMD or ENTRYPOINT entries) to tail the
 application log to stdout after starting the main container process.
 
-Activity 6. So what is the lifecycle of a container?
-----------------------------------------------------
+Activity 6. Container lifecycle?
+--------------------------------
 
 -   Tidy up from last exercise `docc rm -f myApline`
 -   Let's see what's running `docc ls -a`, should be an empty list (more
@@ -199,8 +199,8 @@ the container removed. You can verify this with the `inspect` and
 TIP: After stopping a container with `docc stop ...` you can use
 `docc start ...` to make it active again.
 
-Making Containers communicate with the outside world
-====================================================
+Containers communicating with the outside world
+===============================================
 
 -   Publishing Network Ports
 -   Using Bind Mounts
@@ -240,6 +240,10 @@ Test with by running curl or your browser against the url
 `http://0.0.0.0:8089/people`. For exmaple with curl
 
     curl -v http://0.0.0.0:8089/people
+
+Note: Depending on your Docker environement you may need to use
+
+    curl -v http://127.0.0.1:8089/people
 
 You can also test the API with a browser on the same URL.
 
