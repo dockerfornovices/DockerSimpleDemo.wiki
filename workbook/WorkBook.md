@@ -267,10 +267,9 @@ coding.
 2.  Copy some Lua code into your new directory (this has already been
     done in the supplied examples)
 3.  Start your development container with the `-v` paramater using the
-    simple Lua development environment I created  
-    \`\`\` docker container run –rm -it -v $PWD/luaCode:/code –name
-    myLuadev
-alecthegeek/lua-dev:latest
+    simple Lua development environment I created \`\`\` docker container
+    run –rm -it -v $PWD/luaCode:/code –name myLuadev
+    alecthegeek/lua-dev:latest
 
 <!-- end list -->
 
