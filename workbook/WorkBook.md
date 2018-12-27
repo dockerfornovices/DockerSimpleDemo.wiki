@@ -267,7 +267,7 @@ coding.
 
 2.  Copy some Lua code into your new directory (this has already been
     done in the supplied examples. If you are in the root of the project
-    repo these commands should work as is)
+    repo the following commands should work “as is”)
 
 3.  Start your development container with the `-v` paramater using the
     simple Lua development environment provided for
