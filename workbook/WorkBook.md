@@ -264,19 +264,20 @@ coding.
 
 1.  On your work station operating system create a development
     directory, e.g. `mkdir luaCode`
+
 2.  Copy some Lua code into your new directory (this has already been
     done in the supplied examples. If you are in the root of the project
     repo these commands should work as is)
+
 3.  Start your development container with the `-v` paramater using the
     simple Lua development environment provided for
-    you
-
-<!-- end list -->
-
-    docker container run --rm -it -v $PWD/BindMountsToPreserveFileSystemChanges/luaCode:/code --name myLuadev alecthegeek/lua-dev:latest
+        you
+    
+        docker container run --rm -it -v $PWD/BindMountsToPreserveFileSystemChanges/luaCode:/code --name myLuadev alecthegeek/lua-dev:latest
 
 4.  On your workstation (not in your container) start up your favourite
     code editor so you edit the Lua code
+
 5.  Run the the Lua code on the container (`./example1.lua`) and fix the
     bug in your editor, save and retest.
 
