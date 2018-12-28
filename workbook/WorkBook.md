@@ -24,7 +24,7 @@ section.
 
 **NOTE**: These examples do not document all the options and the
 explanations are not exhaustive. You should have the Docker
-documentation handy as you try to understand the what is happening. For
+documentation handy as you try to understand what is happening. For
 example https://docs.docker.com/engine/reference/commandline/container/
 and https://docs.docker.com/engine/reference/commandline/image/
 
@@ -54,9 +54,10 @@ Notes:
   - [Docker Hub](https://hub.docker.com/) is a public registry of many,
     many, images you can download and use.
 
-  - It’s an anti pattern not supply the image tag (version ). It is an
-    optional field, and wil default to `latest`, but you should always
-    supply an explicit tag.
+  - Note: When pulling images from the command line, it’s common to omit
+    the tag and assume the default `latest`. However when specifiying
+    images for deployment (e.g. in a Docker file) then the version tag
+    should always be present.
 
   - The tag `latest` is not guaranteed to be the latest version. It’s
     just the default tag, and by convention is should be the latest
@@ -67,7 +68,7 @@ Notes:
   - `docker image inspect alpine|less`
 
 Lots of information, so it can be confusing, but look for the values for
-`Cmd` and `Env` metadata .
+`Cmd` and `Env` metadata.
 
 (In case you forgot the search command in `less` it’s the `/` character)
 
@@ -85,8 +86,8 @@ Some handy versions of the inspect command
 
   - `docker container run -it --name myAlpine alpine`
 
-The `-it` options connects the container to your terminal session. Refer
-to the
+The `-it` options (interactive and terminal) connect the container to
+your terminal session. Refer to the
 [documentation](https://docs.docker.com/v17.09/edge/engine/reference/commandline/container_run/#options)
 for more details
 
@@ -110,16 +111,16 @@ downloaded, in simple development environments we don’t often use
 ## Activity 4. Start a container and look inside
 
   - Make sure the container does not exist with `docker container rm -f
-    myAlpine` (assuming you started the container oriinally with the
-    option `--name myAlpine`)
-  - Run the a container in interactive mode `docker container run -it
+    myAlpine` (assuming you started the container with the option
+    `--name myAlpine`)
+  - Run the container in interactive mode `docker container run -it
     --name myAlpine alpine`
   - At the container shell prompt type `exit`
-  - What is the state of our container? `docker container ls`.
-    Apparently no container, except that is not true
+  - What is the state of our container? Running the command`docker
+    container ls` apparently shows no container, except that is not true
   - Try the `-a` (all) flag, as follows `docker container ls -a`. Our
     container exited as soon as we typed `exit` at the shell prompt
-  - Let’s move to container to the run state with `docker container
+  - Let’s move the container to the run state with `docker container
     start -it myAlpine`
   - Now, in another terminal session, inspect the running container with
     `docker container inspect myAlpine|less`
@@ -132,28 +133,9 @@ It’s tedious to keep typing `docker container ...` and `docker image
 
 The rest of these examples assume you have created these aliases.
 
-## Activity 5. Reading container logs
-
-  - Tidy up from last exercise `docc rm -f myApline`
-  - Start an image
-
-`docc run -d --name myAlpine alpine /bin/sh -c 'while echo $(( i += 1))
-; do sleep 5 ; done'`
-
-This container will keep going “forever”, printing out integers every
-five seconds to the container standard out (stdout). We can see the log
-ouput with the `docker container logs` command, .e.g.
-
-  - `docc logs --follow myAlpine`
-
-NOTE: Docker expects containers to write log messages to stdout or
-stderr. It’s a common pattern for the last command in a process startup
-script (started by the CMD or ENTRYPOINT entries) to connect the
-application log to stdout after starting the main container process.
-
 # Container lifecycle
 
-## Activity 6. State is run
+## Activity 5. State is run
 
   - Tidy up from last exercise `docc rm -f myApline`
   - Let’s see what’s running `docc ls -a`, should be an empty list (more
@@ -168,15 +150,15 @@ application log to stdout after starting the main container process.
       - `docc ls`
     In both cases the state should be `run`
 
-## Activity 7. State is exited
+## Activity 6. State is exited
 
   - Stop the container with `docc stop myAlpine`
-  - What is the state? Run the two commands we ran previosuly. We get
+  - What is the state? Run the two commands we ran previously. We get
     different results
   - Try the `-a` option on `docc ls`, i.e. `docc ls -a` and we can see
     the stopped container. So generally you want to use `docc ls -a`
 
-Why dosne’t the container just vanish when we stop it? There are a few
+Why dosen’t the container just vanish when we stop it? There are a few
 useful things we can do with a stopped container:
 
   - Access the contents of the container’s modified file system. For
@@ -189,23 +171,23 @@ useful things we can do with a stopped container:
   - Attach to the container and see the terminal output. `docc attach
     myAlpine` (hit Ctrl-C when finished)
 
-## Activity 8. Remove the container
+## Activity 7. Remove the container
 
-Now let’s really close the container
+Now let’s really get rid of the container
 
   - `docc rm myAlpine`
   - Now `ls -a` and `inspect` show the container really has gone. **This
     includes any changes the container made to the file system**,
-    because container file systems are not persistant.
+    because container file systems are not persistent.
 
 TIP: One we are happy we don’t need to access to the container after
 it’s stopped we can pass the `--rm` option to `docc run ...`.
 
   - `docc run -d --rm --name myAlpine alpine`
 
-The container has no command to run so it should exit emmeduielyt and
-the container removed. You can verify this with the `inspect` and `ls
--a` commands
+The container has no command to run so it should exit emmedeitly and the
+container removed. You can verify this with the `inspect` and `ls -a`
+commands
 
 TIP: After stopping a container with `docc stop ...` you can use `docc
 start ...` to make it active again.
@@ -214,10 +196,17 @@ start ...` to make it active again.
 
   - Publishing Network Ports
   - Using Bind Mounts
-  - Passing environment values at when starting a container (part of the
-    following section)
+  - Passing environment values at when starting a container
+  - Saving information in the container log
 
-## Activity 9. Publishing Network Ports
+## Activity 8. Publishing Network Ports
+
+Note the files for this Activity are located in the subdirectory
+`FileSetA`.
+
+If you have downloaded or cloned the repo to your local machine then
+make \``FileSetA` your current working directory, these commands will
+then work without change.
 
 During this workshop we don’t have time to cover Docker networking, but
 it’s important to have a basic understanding on how to use port mapping.
@@ -231,10 +220,10 @@ I’ve created a simple Docker image that runs a Go API server.
 (Side Note: the Dockefile for this shows how to use the Builder pattern
 to substantially reduce the final image size)
 
-The API server responds to API calls on port 80. So normally we could
-get an intresting result by running the API server on our local
-workstation and then running and HTML get on the correct URL. For
-example
+The API server responds to API calls on port 80. So normally we can get
+an interesting result by running the API server on our local workstation
+and then hitting the server with HTML GET request on the correct URL.
+For example
 
 Pull and run the container as follows
 
@@ -247,7 +236,7 @@ The `-p` option maps the container port to port 8089 on the host
 interfaces (IP address 0.0.0.0)
 
 Test with by running curl or your browser against the url
-`http://0.0.0.0:8089/people`. For exmaple with curl
+`http://0.0.0.0:8089/people`. For example with curl
 
     curl -v http://0.0.0.0:8089/people
 
@@ -255,9 +244,35 @@ Note: Depending on your Docker environement you may need to use
 
     curl -v http://127.0.0.1:8089/people
 
-You can also test the API with a browser on the same URL.
+You can also test the API with a browser on the same
+URL.
 
-## Activity 10. Using Bind Mounts to preserve file system changes
+## Activity 9. Using Bind Mounts to share source code live with the container
+
+Bind Mounts and Volume Mounts are two very simialar features, but they
+serve a different purpose. Historically they both use the `-v` option
+and expose presistant information to the container so it can be
+confusing.
+
+  - Volume Mounts are used to provide persistant data storage for
+    containers. For example data files/databases, configuration files
+    etc. Any information that needs to survive across container
+    restarts. Volume mounts should now be configured with the `--mount`
+    option
+
+  - Bind Mounts allow the container to see files located on the host
+    file system. They are useful for giving containers access to source
+    code or other resources during development. Bin Mounts should
+    **not** be used in production systems.
+
+This activity focuses on Bind Mounts. Volume mounts are introduced next.
+
+Note the files for this Activity are located in the subdirectory
+`FileSetB`.
+
+If you have downloaded or cloned the repo to your local machine then
+make `FileSetB` your current working directory, these commands will then
+work without change.
 
 So let’s create a very simple Lua development environment and start
 coding.
@@ -281,13 +296,80 @@ coding.
 5.  Run the the Lua code on the container (`./example1.lua`) and fix the
     bug in your editor, save and retest.
 
+## Activity 10. Using Volumes to preserve data
+
+**NOTE**: Depending on time presssure consider completing this activity
+after the workshop is finished.
+
+Volumes are an important topic, but only the basic process is presented
+here. More information on volumes and how to manage them at
+https://docs.docker.com/storage/volumes/.
+
+Note the files for this Activity are located in the subdirectory
+`FileSetC`.
+
+If you have downloaded or cloned the repo to your local machine then
+make `FileSetC` your current working directory, these commands will then
+work without change.
+
+This activity used Docker Volumes to preserve a database file. For speed
+and convience we are using SQLite, however the principles are identical
+for all data storage technologies.
+
+The pre build image for this alreadt already has `/data` (inside the
+image) defined as a VOLUME (see the Coresponding Docker file) for the
+`VOLUME /data` stanza.
+
+It is then simply a matter of passing the correct `--mount` option to
+`docker container run
+    ...`
+
+    docker container run --rm -it --mount source=dbstore,target=/data   alecthegeek/sqlite:0.1
+
+## Activity 11. Passing environment values at when starting a container
+
+Next we are going to use a slightly more complicated image that will
+allow us to test our Lua code under different versions of the Lua
+intepreter.
+
+The image takes and “argument” in the form of a enviroment variable that
+configures the version we need when the container starts.
+
+We can see this quite simply by running the image as follows
+
+## Activity 12. Reading container logs
+
+  - Tidy up from previous actovities `docc rm -f myApline`
+  - Start an
+    image
+
+<!-- end list -->
+
+    docc run -d --name myAlpine alpine /bin/sh -c 'while echo $(( i += 1)) ; do sleep 5 ; done'
+
+This container will keep going “forever”, printing out integers every
+five seconds to the container standard out (`stdout`).
+
+But we started the container in detached mode (`-d` option), so we can’t
+see the logs.
+
+But we can see the log ouput with the `docker container logs` command,
+.e.g.
+
+  - `docc logs --follow myAlpine`
+
+NOTE: Docker expects containers to write log messages to stdout or
+stderr. It’s a common pattern for the last command in a Docker startup
+script (started by the CMD or ENTRYPOINT entries) to connect the
+application log to stdout after starting the main container process.
+
 # Creating our own custom Docker images
 
 There are lots and lots of Docker images around the Internet. But
 sometimes you need something different. Let’s build our own
 images
 
-## Activity 11. Building Images and Passing environment values to our container
+## Activity 13. Building Images and Passing environment values to our container
 
 Suppose we want a small Lua development environment, similiar to one I
 provided but with access to the last three major versions of Lua. We can
@@ -337,7 +419,7 @@ There are a few things that are not optimal wih this build
     work
 3.  Everything is done under the root account
 
-## Activity 12. Images and Docker files on Docker Hub
+## Activity 14. Images and Docker files on Docker Hub
 
 Browse [Docker Hub](https://hub.docker.com/) were you can find lots of
 pre-build images ready for you to use.
@@ -348,10 +430,10 @@ to create the image. For example this
 [Alejandro Baez](https://github.com/abaez) will build Lua from source,
 which is a common pattern when creating images.
 
-## Activity 13. Taking your Docker images to the next level
+## Activity 15. Taking your Docker images to the next level
 
 \#TODO Discuss ARG and ENV.
 
-## Activity 14. Tying it all together with Docker Compose
+## Activity 16. Tying it all together with Docker Compose
 
 \#TODO
