@@ -205,20 +205,20 @@ Note the files for this Activity are located in the subdirectory
 `FileSetA`.
 
 If you have downloaded or cloned the repo to your local machine then
-make \``FileSetA` your current working directory, these commands will
-then work without change.
+make `FileSetA` your current working directory, these commands will then
+work without change.
 
 During this workshop we don’t have time to cover Docker networking, but
-it’s important to have a basic understanding on how to use port mapping.
+it’s important to have a basic understanding of how to use port mapping.
 
-The idea is that we can access a network service in our container by
-exposing the correct IP port on the Docker container. An example should
-help make this clear
+Port Mapping allows a container to expose a network end point by
+exposing an IP port on the Docker container via a port on the Docker
+host. An example should help make this clear
 
 I’ve created a simple Docker image that runs a Go API server.
 
-(Side Note: the Dockefile for this shows how to use the Builder pattern
-to substantially reduce the final image size)
+(Side Note: the Dockefile for this example shows how to use the Builder
+pattern to substantially reduce the final image size)
 
 The API server responds to API calls on port 80. So normally we can get
 an interesting result by running the API server on our local workstation
