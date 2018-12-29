@@ -203,9 +203,9 @@ use `docc start ...` to make it active again.
 
 ### Task 8. Publishing Network Ports
 
-Note the files for this Activity are located in the subdirectory
-`FileSetA`. The files are not needed for this activity, but they are
-provided for later reference.
+Note the files for this task are located in the subdirectory `FileSetA`.
+The files are not needed to complete the task, but are provided for
+later reference.
 
 During this workshop we don’t have time to cover Docker networking, but
 it’s important to have a basic understanding of how to use port mapping.
@@ -274,8 +274,7 @@ examples.
 
 ### Task 9. Using Bind Mounts to share source code live with the container
 
-Note the files for this Activity are located in the subdirectory
-`FileSetB`.
+Note the files for this task are located in the subdirectory `FileSetB`.
 
 If you have downloaded or cloned the repo to your local machine then
 make `FileSetB` your current working directory, these commands will then
@@ -304,22 +303,21 @@ So let’s use a very simple Lua development environment and start coding.
 
 ### Task 10. Using Named Volumes to preserve data
 
-**NOTE**: Depending on time pressure consider completing this activity
-after the workshop is finished.
+**NOTE**: Depending on time pressure consider completing this task after
+the workshop is finished.
 
-Volumes are an important and potentially complex topic, this activity
-shows how to create and use Named Volumes only. More information on
-volumes and how to manage them at
-https://docs.docker.com/storage/volumes/.
+Volumes are an important and potentially complex topic, this task shows
+how to create and use Named Volumes only. More information on volumes
+and how to manage them at https://docs.docker.com/storage/volumes/.
 
-Note the files for this Activity are located in the subdirectory
-`FileSetC`. If you have downloaded or cloned the repo to your local
-machine then make `FileSetC` your current working directory, these
-commands will work without change.
+Note the files for this task are located in the subdirectory `FileSetC`.
+If you have downloaded or cloned the repo to your local machine then
+make `FileSetC` your current working directory, these commands will work
+without change.
 
-This activity used Docker Volumes to preserve a database file. For speed
-and convenience we are using SQLite, however the principles are
-identical for all data storage methods.
+This task uses Docker Volumes to preserve a database file. For speed and
+convenience we are using SQLite, however the principles are identical
+for all data storage methods.
 
 Note: With this approach we do not use the `VOLUME` command in the
 Dockerfile. It is simply a matter of passing the correct `--mount`
