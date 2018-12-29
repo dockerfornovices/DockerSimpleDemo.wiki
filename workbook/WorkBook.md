@@ -4,7 +4,7 @@
 
 # Docker Workbook
 
-Publication Date: 29-Dec-2018
+Publication Date: 30-Dec-2018
 
 This workbook provides a set of easy to follow activities to support
 @alecthegeek’s “Docker for Novices” workshop.
