@@ -4,7 +4,7 @@
 
 # Docker Workbook
 
-This workbook provides a set of easy to follow activities to supporting
+This workbook provides a set of easy to follow activities to support
 @alecthegeek’s “Docker for Novices” workshop.
 
 You can find up to date versions of this workbook and supporting
@@ -18,7 +18,7 @@ https://docs.google.com/document/d/11iyiWYhJMXtPJ\_pydMUQWUNrEyUpxR34QJxrjovKs6A
 
 # Introduction
 
-You should have a working Docker environment. Follow the instructions in
+You will need a working Docker environment. Follow the instructions in
 the [SetUp](https://github.com/alecthegeek/DockerSimpleDemo/wiki/SetUp)
 section.
 
@@ -37,8 +37,8 @@ Novices” workshop. It can also be used as a standalone resource.
 Before starting the workbook download the files from the companion [Git
 repo](https://github.com/alecthegeek/DockerSimpleDemo) (you can clone
 the repo or download a zip version). At the current time make sure you
-are using the `lca2019` branch. Note: The applicable The branch will
-change in the future.
+are using the `lca2019` branch. Note: The material will be merged to the
+master branch soon.
 
 # Basic operations
 
@@ -54,26 +54,26 @@ Notes:
   - [Docker Hub](https://hub.docker.com/) is a public registry of many,
     many, images you can download and use.
 
-  - Note: When pulling images from the command line, it’s common to omit
-    the tag and assume the default `latest`. However when specifiying
-    images for deployment (e.g. in a Docker file) then the version tag
-    should always be present.
+  - When pulling images from the command line, it’s common to omit the
+    tag and assume the default `latest`. However when specifiying images
+    for deployment (e.g. in a Docker file) then the version tag should
+    always be present.
 
   - The tag `latest` is not guaranteed to be the latest version. It’s
-    just the default tag, and by convention is should be the latest
-    production version of a container image.
+    just the default tag, and by convention it is usually the latest
+    production version of a container image. But this is not a garentee.
 
 ## Activity 2. What’s in a Docker image?
 
   - `docker image inspect alpine|less`
 
-Lots of information, so it can be confusing, but look for the values for
-`Cmd` and `Env` metadata.
+There is a lot of information, so it can be confusing, but as an example
+look for the values for `Cmd` and `Env` metadata.
 
-(In case you forgot the search command in `less` it’s the `/` character)
+Remember the search command in `less` is the `/` character.
 
 Note: Passing value via the Environment (Env metadata) is one of the
-ways we pass config information into a container at startup. There are
+ways we pass config information into a container at start-up. There are
 multiple values for Cmd and Env because of the way that images are build
 up from layers. The commands below resolve this ambiguity.
 
@@ -133,7 +133,7 @@ It’s tedious to keep typing `docker container ...` and `docker image
 
 The rest of these examples assume you have created these aliases.
 
-# Container lifecycle
+# Container life cycle
 
 ## Activity 5. State is run
 
@@ -158,7 +158,7 @@ The rest of these examples assume you have created these aliases.
   - Try the `-a` option on `docc ls`, i.e. `docc ls -a` and we can see
     the stopped container. So generally you want to use `docc ls -a`
 
-Why dosen’t the container just vanish when we stop it? There are a few
+Why doesn’t the container just vanish when we stop it? There are a few
 useful things we can do with a stopped container:
 
   - Access the contents of the container’s modified file system. For
@@ -185,12 +185,12 @@ it’s stopped we can pass the `--rm` option to `docc run ...`.
 
   - `docc run -d --rm --name myAlpine alpine`
 
-The container has no command to run so it should exit emmedeitly and the
-container removed. You can verify this with the `inspect` and `ls -a`
-commands
+The container has no command to run so it should exit immediately and
+the container removed. You can verify this with the `inspect` and `ls
+-a` commands
 
-TIP: After stopping a container with `docc stop ...` you can use `docc
-start ...` to make it active again.
+TIP: After stopping a container with `docc stop ...` you can (usually)
+use `docc start ...` to make it active again.
 
 # Containers communicating with the outside world
 
@@ -240,21 +240,20 @@ Test with by running curl or your browser against the url
 
     curl -v http://0.0.0.0:8089/people
 
-Note: Depending on your Docker environement you may need to use
+Note: Depending on your Docker environment you may need to use
 
     curl -v http://127.0.0.1:8089/people
 
-You can also test the API with a browser on the same
-URL.
+You can also test the API with a browser on the same URL.
 
-## Activity 9. Using Bind Mounts to share source code live with the container
+## A note about Bind Mounts and Volumes
 
-Bind Mounts and Volume Mounts are two very simialar features, but they
+Bind Mounts and Volume Mounts are two very similar features, but they
 serve a different purpose. Historically they both use the `-v` option
-and expose presistant information to the container so it can be
+and expose persistent information to the container so it can be
 confusing.
 
-  - Volume Mounts are used to provide persistant data storage for
+  - Volume Mounts are used to provide persistent data storage for
     containers. For example data files/databases, configuration files
     etc. Any information that needs to survive across container
     restarts. Volume mounts should now be configured with the `--mount`
@@ -265,7 +264,16 @@ confusing.
     code or other resources during development. Bin Mounts should
     **not** be used in production systems.
 
-This activity focuses on Bind Mounts. Volume mounts are introduced next.
+“Tip: New users should use the –mount syntax. Experienced users may be
+more familiar with the -v or –volume syntax, but are encouraged to use
+–mount, because research has shown it to be easier to use.” The Docker
+Docs
+website(https://docs.docker.com/storage/bind-mounts/\#choosing-the–v-or—mount-flag)
+
+We will use the `--mount` option in the following
+examples.
+
+## Activity 9. Using Bind Mounts to share source code live with the container
 
 Note the files for this Activity are located in the subdirectory
 `FileSetB`.
@@ -274,8 +282,7 @@ If you have downloaded or cloned the repo to your local machine then
 make `FileSetB` your current working directory, these commands will then
 work without change.
 
-So let’s create a very simple Lua development environment and start
-coding.
+So let’s use a very simple Lua development environment and start coding.
 
 1.  On your work station operating system create a development
     directory, e.g. `mkdir luaCode`
@@ -284,11 +291,11 @@ coding.
     done in the supplied examples. If you are in the root of the project
     repo the following commands should work “as is”)
 
-3.  Start your development container with the `-v` paramater using the
+3.  Start your development container with the `-v` parameter using the
     simple Lua development environment provided for
         you
     
-        docker container run --rm -it -v $PWD/BindMountsToPreserveFileSystemChanges/luaCode:/code --name myLuadev alecthegeek/lua-dev:latest
+        docker container run --rm -it --mount type=bin,source=$PWD/luaCode,destination=/code --name myLuadev alecthegeek/lua-dev:latest
 
 4.  On your workstation (not in your container) start up your favourite
     code editor so you edit the Lua code
@@ -296,35 +303,45 @@ coding.
 5.  Run the the Lua code on the container (`./example1.lua`) and fix the
     bug in your editor, save and retest.
 
-## Activity 10. Using Volumes to preserve data
+## Activity 10. Using Named Volumes to preserve data
 
-**NOTE**: Depending on time presssure consider completing this activity
+**NOTE**: Depending on time pressure consider completing this activity
 after the workshop is finished.
 
-Volumes are an important topic, but only the basic process is presented
-here. More information on volumes and how to manage them at
+Volumes are an important and potentially complex topic, this activity
+shows how to create and use Named Volumes only. More information on
+volumes and how to manage them at
 https://docs.docker.com/storage/volumes/.
 
 Note the files for this Activity are located in the subdirectory
-`FileSetC`.
-
-If you have downloaded or cloned the repo to your local machine then
-make `FileSetC` your current working directory, these commands will then
-work without change.
+`FileSetC`. If you have downloaded or cloned the repo to your local
+machine then make `FileSetC` your current working directory, these
+commands will work without change.
 
 This activity used Docker Volumes to preserve a database file. For speed
-and convience we are using SQLite, however the principles are identical
-for all data storage technologies.
+and convenience we are using SQLite, however the principles are
+identical for all data storage methods.
 
-The pre build image for this alreadt already has `/data` (inside the
-image) defined as a VOLUME (see the Coresponding Docker file) for the
-`VOLUME /data` stanza.
+Note: With this approach we do not use the `VOLUME` command in the
+Dockerfile. It is simply a matter of passing the correct `--mount`
+option to `docker container run ...`
 
-It is then simply a matter of passing the correct `--mount` option to
-`docker container run
-    ...`
+    docker container run --rm -it --name sqlite-demo \\
+    --mount type=volume,source=dbstore,destination=/data alecthegeek/sqlite:0.1
 
-    docker container run --rm -it --mount source=dbstore,target=/data   alecthegeek/sqlite:0.1
+Now to show volumes in action
+
+1.  The database is
+    empty
+
+<!-- end list -->
+
+    docker container run --rm -it --mount source=dbstore,target=/data   alecthegeek/sqlite:0.1 ls /data
+    docker container run --rm -it --mount source=dbstore,target=/data   alecthegeek/sqlite:0.1 sqlite3 /data/db.sqlite 
+
+create table t1 (c1 varchar(20));
+
+insert into t1 values (‘hello’);
 
 ## Activity 11. Passing environment values at when starting a container
 
