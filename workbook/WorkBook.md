@@ -44,7 +44,7 @@ master branch soon.
 
 ## Basic operations
 
-### Task 1. Pull an image from the Docker Hub registry
+### Task 1. Pull from Docker Hub
 
   - `docker image pull alpine:latest`
 
@@ -65,7 +65,7 @@ Notes:
     just the default tag, and by convention it is usually the latest
     production version of a container image. But this is not a garentee.
 
-### Task 2. What’s in a Docker image?
+### Task 2. Contents of a Docker image
 
   - `docker image inspect alpine|less`
 
@@ -84,7 +84,7 @@ Some handy versions of the inspect command
   - `docker image inspect alpine --format '{{.ContainerConfig.Cmd}}'`
   - `docker image inspect alpine --format '{{.ContainerConfig.Env}}'`
 
-### Task 3. Run a container pulled from Docker Hub
+### Task 3. Run a container
 
   - `docker container run -it --name myAlpine alpine`
 
@@ -110,7 +110,7 @@ If the image is not in our local cache then it will get automatically
 downloaded, in simple development environments we don’t often use
 `docker image pull ...`
 
-### Task 4. Start a container and look inside
+### Task 4. Start a container & look inside
 
   - Make sure the container does not exist with `docker container rm -f
     myAlpine` (assuming you started the container with the option
@@ -201,7 +201,7 @@ use `docc start ...` to make it active again.
   - Passing environment values at when starting a container
   - Saving information in the container log
 
-### Task 8. Publishing Network Ports
+### Task 8. Network Ports
 
 Note the files for this task are located in the subdirectory `FileSetA`.
 The files are not needed to complete the task, but are provided for
@@ -269,10 +269,9 @@ more familiar with the -v or –volume syntax, but are encouraged to use
 Docs
 website(https://docs.docker.com/storage/bind-mounts/\#choosing-the–v-or—mount-flag)
 
-We will use the `--mount` option in the following
-examples.
+We will use the `--mount` option in the following examples.
 
-### Task 9. Using Bind Mounts to share source code live with the container
+### Task 9. Bind Mounts
 
 Note the files for this task are located in the subdirectory `FileSetB`.
 
@@ -301,7 +300,7 @@ So let’s use a very simple Lua development environment and start coding.
 5.  Run the the Lua code on the container (`./example1.lua`) and fix the
     bug in your editor, save and retest.
 
-### Task 10. Using Named Volumes to preserve data
+### Task 10. Named Volumes
 
 **NOTE**: Depending on time pressure consider completing this task after
 the workshop is finished.
@@ -336,11 +335,11 @@ Now to show volumes in action
     docker container run --rm -it --mount source=dbstore,target=/data   alecthegeek/sqlite:0.1 ls /data
     docker container run --rm -it --mount source=dbstore,target=/data   alecthegeek/sqlite:0.1 sqlite3 /data/db.sqlite 
 
-create table t1 (c1 varchar(20));
+    create table t1  (c1 varchar(20));
+    
+    insert into t1 values ('hello');
 
-insert into t1 values (‘hello’);
-
-### Task 11. Passing environment values at when starting a container
+### Task 11. Environment Values
 
 Next we are going to use a slightly more complicated image that will
 allow us to test our Lua code under different versions of the Lua
@@ -351,9 +350,9 @@ configures the version we need when the container starts.
 
 We can see this quite simply by running the image as follows
 
-### Task 12. Reading container logs
+### Task 12. Container logs
 
-  - Tidy up from previous actovities `docc rm -f myApline`
+  - Tidy up from previous activities `docc rm -f myApline`
   - Start an
     image
 
@@ -380,10 +379,9 @@ application log to stdout after starting the main container process.
 ## Creating our own custom Docker images
 
 There are lots and lots of Docker images around the Internet. But
-sometimes you need something different. Let’s build our own
-images
+sometimes you need something different. Let’s build our own images
 
-### Task 13. Building Images and Passing environment values to our container
+### Task 13. Building Images
 
 Suppose we want a small Lua development environment, similiar to one I
 provided but with access to the last three major versions of Lua. We can
