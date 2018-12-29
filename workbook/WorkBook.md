@@ -202,11 +202,8 @@ use `docc start ...` to make it active again.
 ## Activity 8. Publishing Network Ports
 
 Note the files for this Activity are located in the subdirectory
-`FileSetA`.
-
-If you have downloaded or cloned the repo to your local machine then
-make `FileSetA` your current working directory, these commands will then
-work without change.
+`FileSetA`. The files are not needed for this activity, but they are
+provided for later reference.
 
 During this workshop we don’t have time to cover Docker networking, but
 it’s important to have a basic understanding of how to use port mapping.
