@@ -4,7 +4,7 @@
 
 # Docker Workbook
 
-Publication Date: 2018-12-29
+Publication Date: 29-Dec-2018
 
 This workbook provides a set of easy to follow activities to support
 @alecthegeek’s “Docker for Novices” workshop.
@@ -18,7 +18,7 @@ notes.
 
 https://docs.google.com/document/d/11iyiWYhJMXtPJ\_pydMUQWUNrEyUpxR34QJxrjovKs6A/edit?usp=sharing
 
-# Introduction
+## Introduction
 
 You will need a working Docker environment. Follow the instructions in
 the [SetUp](https://github.com/alecthegeek/DockerSimpleDemo/wiki/SetUp)
@@ -42,9 +42,9 @@ the repo or download a zip version). At the current time make sure you
 are using the `lca2019` branch. Note: The material will be merged to the
 master branch soon.
 
-# Basic operations
+## Basic operations
 
-## Activity 1. Pull an image from the Docker Hub registry
+### Activity 1. Pull an image from the Docker Hub registry
 
   - `docker image pull alpine:latest`
 
@@ -65,7 +65,7 @@ Notes:
     just the default tag, and by convention it is usually the latest
     production version of a container image. But this is not a garentee.
 
-## Activity 2. What’s in a Docker image?
+### Activity 2. What’s in a Docker image?
 
   - `docker image inspect alpine|less`
 
@@ -84,7 +84,7 @@ Some handy versions of the inspect command
   - `docker image inspect alpine --format '{{.ContainerConfig.Cmd}}'`
   - `docker image inspect alpine --format '{{.ContainerConfig.Env}}'`
 
-## Activity 3. Run a container pulled from Docker Hub
+### Activity 3. Run a container pulled from Docker Hub
 
   - `docker container run -it --name myAlpine alpine`
 
@@ -98,7 +98,7 @@ You can now type Linux shell commands at the container shell prompt.
 Type `exit` to stop the container and then type `docker container rm
 myAlpine` to remove the container.
 
-### Activity 3.1. Run an image not pulled into the local cache?
+#### Activity 3.1. Run an image not pulled into the local cache?
 
   - Delete the image we downloaded `docker image rm -f alpine` (the `-f`
     forces the image to be removed, which means any related containers
@@ -110,7 +110,7 @@ If the image is not in our local cache then it will get automatically
 downloaded, in simple development environments we don’t often use
 `docker image pull ...`
 
-## Activity 4. Start a container and look inside
+### Activity 4. Start a container and look inside
 
   - Make sure the container does not exist with `docker container rm -f
     myAlpine` (assuming you started the container with the option
@@ -135,9 +135,9 @@ It’s tedious to keep typing `docker container ...` and `docker image
 
 The rest of these examples assume you have created these aliases.
 
-# Container life cycle
+## Container life cycle
 
-## Activity 5. State is run
+### Activity 5. State is run
 
   - Tidy up from last exercise `docc rm -f myApline`
   - Let’s see what’s running `docc ls -a`, should be an empty list (more
@@ -152,7 +152,7 @@ The rest of these examples assume you have created these aliases.
       - `docc ls`
     In both cases the state should be `run`
 
-## Activity 6. State is exited
+### Activity 6. State is exited
 
   - Stop the container with `docc stop myAlpine`
   - What is the state? Run the two commands we ran previously. We get
@@ -173,7 +173,7 @@ useful things we can do with a stopped container:
   - Attach to the container and see the terminal output. `docc attach
     myAlpine` (hit Ctrl-C when finished)
 
-## Activity 7. Remove the container
+### Activity 7. Remove the container
 
 Now let’s really get rid of the container
 
@@ -194,14 +194,14 @@ the container removed. You can verify this with the `inspect` and `ls
 TIP: After stopping a container with `docc stop ...` you can (usually)
 use `docc start ...` to make it active again.
 
-# Containers communicating with the outside world
+## Containers communicating with the outside world
 
   - Publishing Network Ports
   - Using Bind Mounts
   - Passing environment values at when starting a container
   - Saving information in the container log
 
-## Activity 8. Publishing Network Ports
+### Activity 8. Publishing Network Ports
 
 Note the files for this Activity are located in the subdirectory
 `FileSetA`. The files are not needed for this activity, but they are
@@ -245,7 +245,7 @@ Note: Depending on your Docker environment you may need to use
 
 You can also test the API with a browser on the same URL.
 
-## A note about Bind Mounts and Volumes
+### A note about Bind Mounts and Volumes
 
 Bind Mounts and Volume Mounts are two very similar features, but they
 serve a different purpose. Historically they both use the `-v` option
@@ -272,7 +272,7 @@ website(https://docs.docker.com/storage/bind-mounts/\#choosing-the–v-or—moun
 We will use the `--mount` option in the following
 examples.
 
-## Activity 9. Using Bind Mounts to share source code live with the container
+### Activity 9. Using Bind Mounts to share source code live with the container
 
 Note the files for this Activity are located in the subdirectory
 `FileSetB`.
@@ -302,7 +302,7 @@ So let’s use a very simple Lua development environment and start coding.
 5.  Run the the Lua code on the container (`./example1.lua`) and fix the
     bug in your editor, save and retest.
 
-## Activity 10. Using Named Volumes to preserve data
+### Activity 10. Using Named Volumes to preserve data
 
 **NOTE**: Depending on time pressure consider completing this activity
 after the workshop is finished.
@@ -342,7 +342,7 @@ create table t1 (c1 varchar(20));
 
 insert into t1 values (‘hello’);
 
-## Activity 11. Passing environment values at when starting a container
+### Activity 11. Passing environment values at when starting a container
 
 Next we are going to use a slightly more complicated image that will
 allow us to test our Lua code under different versions of the Lua
@@ -353,7 +353,7 @@ configures the version we need when the container starts.
 
 We can see this quite simply by running the image as follows
 
-## Activity 12. Reading container logs
+### Activity 12. Reading container logs
 
   - Tidy up from previous actovities `docc rm -f myApline`
   - Start an
@@ -379,13 +379,13 @@ stderr. It’s a common pattern for the last command in a Docker startup
 script (started by the CMD or ENTRYPOINT entries) to connect the
 application log to stdout after starting the main container process.
 
-# Creating our own custom Docker images
+## Creating our own custom Docker images
 
 There are lots and lots of Docker images around the Internet. But
 sometimes you need something different. Let’s build our own
 images
 
-## Activity 13. Building Images and Passing environment values to our container
+### Activity 13. Building Images and Passing environment values to our container
 
 Suppose we want a small Lua development environment, similiar to one I
 provided but with access to the last three major versions of Lua. We can
@@ -435,7 +435,7 @@ There are a few things that are not optimal wih this build
     work
 3.  Everything is done under the root account
 
-## Activity 14. Images and Docker files on Docker Hub
+### Activity 14. Images and Docker files on Docker Hub
 
 Browse [Docker Hub](https://hub.docker.com/) were you can find lots of
 pre-build images ready for you to use.
@@ -446,10 +446,10 @@ to create the image. For example this
 [Alejandro Baez](https://github.com/abaez) will build Lua from source,
 which is a common pattern when creating images.
 
-## Activity 15. Taking your Docker images to the next level
+### Activity 15. Taking your Docker images to the next level
 
 \#TODO Discuss ARG and ENV.
 
-## Activity 16. Tying it all together with Docker Compose
+### Activity 16. Tying it all together with Docker Compose
 
 \#TODO

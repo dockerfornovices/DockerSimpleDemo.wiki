@@ -1,4 +1,3 @@
-- [Docker Workbook](#docker-workbook)
 - [Introduction](#introduction)
 - [Basic operations](#basic-operations)
   * [Activity 1. Pull an image from the Docker Hub registry](#activity-1-pull-an-image-from-the-docker-hub-registry)
