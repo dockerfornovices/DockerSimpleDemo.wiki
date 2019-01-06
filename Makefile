@@ -1,7 +1,16 @@
-PROJECT:=Workbook
-CURRENT_BRANCH=master
+PROJECT:=WorkBook
+CURRENT_BRANCH=lca2019
 IMAGE_DIR := images
 WIKI_URL := https://github.com/alecthegeek/DockerSimpleDemo/wiki
+
+
+PANDOC_FLAGS := --number-sections --standalone -f markdown+startnum+smart+yaml_metadata_block --filter pandoc-fignos
+PANDOC_MD_FLAGS := $(PANDOC_FLAGS) -t gfm --template=_template.markdown
+DOCUMENTCLASS := article
+PANDOC_PDF_FLAGS := $(PANDOC_FLAGS) -V documentclass=$(DOCUMENTCLASS) --toc --resource-path=$(IMAGE_DIR)
+PANDOC_WORD_FLAGS := $(PANDOC_FLAGS) -V documentclass=$(DOCUMENTCLASS) --resource-path=$(IMAGE_DIR)  --reference-doc=custom-reference.docx --toc
+PANDOC_WORD_FLAGS := $(PANDOC_FLAGS) -V documentclass=$(DOCUMENTCLASS) --resource-path=$(IMAGE_DIR) --toc
+
 
 .SUFFIXES:
 .PHONY: clean all wc pdf html plain pmd wiki preview publish
@@ -11,10 +20,8 @@ ifeq ("$(OS)","Windows_NT")  # from env
 else
   UNAME_O := ${shell uname -s}
   ifneq (,${findstring Linux,$(UNAME_O)})
-    GOLLUM:=[g]ollum
     OPEN:=/usr/bin/xdg-open
   else ifneq (,${findstring Darwin,$(UNAME_O)})
-    GOLLUM:=[p]uma  # Different name on macOS
     OPEN:=/usr/bin/open
   else
     ${error $(UNAME_O) not supported}
@@ -23,11 +30,15 @@ endif
 
 THISMAKEFILE := $(lastword $(MAKEFILE_LIST))
 
-all: pdf html
+all: pdf html md
 
-word: $(PROJECT).docx  $(THISMAKEFILE)
+word: workbook/$(PROJECT).docx  $(THISMAKEFILE)
 wiki: workbook/$(PROJECT).md workbook/_Sidebar.md
 publish: wiki
+
+workbook/WorkBook.md: workbook/WorkBook.pmd
+workbook/WorkBook.pmd: workbook/WorkBook.m4
+
 
 
 publish:
@@ -37,39 +48,42 @@ publish:
 clean:
 	@-rm -vf $(PROJECT).{pdf,html,pmd,docx} article/$(PROJECT).md images/toolsInUse2PDF.png images/toolsInUse2GitHub.png
 
-# Create a GitHub markdown file by running m4
-%.md: %.m4 $(THISMAKEFILE)
+# Create a Pandoc markdown file by running m4
+%.pmd: %.m4 $(THISMAKEFILE)
 	m4 -P $< > $@
+
+workbook/$(PROJECT).pmd: workbook/$(PROJECT).m4
 
 wc: workbook/$(PROJECT).md
 	@echo Word count: $$(pandoc $(PANDOC_FLAGS) -t plain  $< | wc -w)
 
-$(PROJECT).docx: $(PROJECT).pmd $(THISMAKEFILE)
-	pandoc $(PANDOC_WORD_FLAGS) $< -o $@
+plain: workbook/$(PROJECT).txt
 
-$(PROJECT).txt: $(PROJECT).pmd $(THISMAKEFILE)
+md: workbook/$(PROJECT).md
+
+workbook/$(PROJECT).txt: workbook/$(PROJECT).md
 	pandoc $(PANDOC_FLAGS) -t plain $< -o $@
 
+workbook/$(PROJECT).docx: workbook/$(PROJECT).pmd $(THISMAKEFILE)
+	pandoc $(PANDOC_WORD_FLAGS) $< -o $@
+
 # Create a PDF from Pandoc Markdown file
-$(PROJECT).pdf: $(PROJECT).pmd $(THISMAKEFILE) 
+workbook/$(PROJECT).pdf: workbook/$(PROJECT).pmd $(THISMAKEFILE) 
 	pandoc $(PANDOC_PDF_FLAGS) $< -o $@
 
 # Create a GitHub markdown file by running Pandoc
-$(PROJECT).md: $(PROJECT).pmd$(THISMAKEFILE)
+workbook/$(PROJECT).md: workbook/$(PROJECT).pmd $(THISMAKEFILE)
 	# Fix the image links
 	pandoc $(PANDOC_MD_FLAGS) -o $@ $<
 	git add $@
 
 # If main artcle updated regen the TOC
-_Sidebar.md: article/$(PROJECT).md
-	gh-md-toc $< > $@
+workbook/_Sidebar.md: workbook/$(PROJECT).md
+	../node_modules/.bin/markdown-toc --no-firsth1 $< > $@
 	git add $@
 
 preview: wiki
 	-git commit -m "Committed for preview"
-	ps -u $(USER) | awk '/$(GOLLUM)/ {print("kill " $$2)}'; \
-	gollum --ref $(CURRENT_BRANCH) > /tmp/gollum.log 2>&1 & \
-	echo Starting gollum; \
-	sleep 4; \
-	$(OPEN) http://localhost:4567/
+	docker run --rm -dp 8080:8080 --mount type=bind,source="${PWD}",destination="/wiki" adtac/gollum-alpine
+	$(OPEN) http://localhost:8080/workbook/WorkBook
 

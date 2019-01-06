@@ -1,7 +1,11 @@
 m4_changequote([, ])m4_dnl
 m4_define([m4_counter],[0])m4_dnl
-m4_define([m4_ExNumber],[m4_define([m4_counter],m4_eval(m4_counter+1))Activity m4_counter])m4_dnl
-m4_define([m4_ExNumberNoBump], Activity [m4_counter])m4_dnl[#] Docker Simple Demo Workbook
+m4_define([m4_ExNumber],[m4_define([m4_counter],m4_eval(m4_counter+1))Task m4_counter])m4_dnl
+m4_define([m4_ExNumberNoBump],Task [m4_counter])m4_dnl
+
+[#] Docker Workbook
+
+Publication Date: m4_syscmd([date +%d-%b-%Y])
 
 You can find up to date versions of this workbook and supporting material
 at https://github.com/alecthegeek/DockerSimpleDemo
@@ -11,217 +15,490 @@ Feel free to make a copy and add your own notes.
 
 https://docs.google.com/document/d/11iyiWYhJMXtPJ_pydMUQWUNrEyUpxR34QJxrjovKs6A/edit?usp=sharing
 
-[#] Introduction
+All of the Docker images used in this workbook have been designed to be as small as possible
+so that they will useful on congested or slow networks.
 
-You should have a working Docker environment.
-Follow the instructions in the [[[SetUp]]] section.
+[##] Introduction
 
+This workbook is written for  people attending the related
+"Docker for Novices" workshop.
+It may be useful as a stand-alone resource,
+but it will be useful to review the
+[[slides]](https://raw.githubusercontent.com/wiki/alecthegeek/DockerSimpleDemo/novicesguidetodocker.odp)
+as well.
 
-__NOTE__: These examples do not document all the options and the explanations are not exhaustive.
-You should have the Docker documentation handy as you try to understand the what is happening.
+You will need a working Docker environment.
+Follow the instructions in the [[SetUp]](https://github.com/alecthegeek/DockerSimpleDemo/wiki/SetUp) section.
+
+__NOTE__: These examples do not show all the  options or uses of Docker,
+and the explanations are not exhaustive.
+You should have the Docker documentation handy as you try to understand what is happening.
 For example https://docs.docker.com/engine/reference/commandline/container/ and 
 https://docs.docker.com/engine/reference/commandline/image/
 
 All these examples use the Docker command line interface and you will need to open a terminal
-with access to the `docker` command.
-
-This workbook is written for  people attending the related
-"Docker for Novices" workshop.
-It can also be used as a standalone resource.
+with access to the `docker` command. Some tasks will require two terminals to be open.
 
 Before starting the workbook download the files from the companion
 [[Git repo]](https://github.com/alecthegeek/DockerSimpleDemo)
 (you can clone the repo or download a zip version).
 At the current time make sure you are using the `lca2019` branch.
-Note: The applicable The branch will change in the future.
+Note: The material will be merged to the master branch soon.
 
-[#] What is the lifecycle of a container?
+[##] Basic operations
 
-[##] m4_ExNumber. Pulling an image from the Docker Hub registry
+[###] m4_ExNumber. Pull from Docker Hub
 
-* `docker image pull alpine:latest`
+Command to run:
 
-This will download the official image for Alpine Linux from Docker Hub, specifically the version tagged with the string "latest".
+`docker image pull alpine:latest`
+
+This will download the official image for [[Alpine Linux]](https://alpinelinux.org/)
+from [[Docker Hub]](https://hub.docker.com/),
+specifically the version tagged with the string "`latest`".
 
 Notes:
 
 * [[Docker Hub]](https://hub.docker.com/) is a public registry of many, many, images you can download and use.
 
-* It's an anti pattern not supply the image tag.
-It is an optional field, and wil default to `latest`, but you should always supply an explicit tag.
+* When pulling images from the command line, it's common to omit the tag and assume the
+default `latest`. However when specifiying images for deployment (e.g. in a Docker file) then
+the version tag should always be present.
 
 * The tag `latest` is not guaranteed to be the latest version. It's just the default tag,
-and by convention is should be the latest production version of a container image.
+and by convention it is usually the latest production version of a container image.
+But this is not a guarantee and you should check that latest really is the correct version for
+your purposes, or specify a different tag.
 
-[##] m4_ExNumber. What's in a Docker image?
+[###] m4_ExNumber. Contents of a Docker image
 
-* `docker image inspect alpine|less`
+Command to run:
 
-Lots of information, so it can be confusing, but look for the values for `Cmd` and `Env` metadata .
+`docker image inspect alpine|less`
 
-(In case you forgot the search command in `less` is the `/` character)
+There is a lot of information, so it can be confusing,
+but as an example look for the values for `Cmd` and `Env` metadata.
+
+(Remember the search command in `less` is the `/` character.)
 
 Note: Passing value via the Environment (Env metadata) is one of the ways we pass config information
-into a container at startup. There are multiple values for Cmd and Env because
+into a container at start-up. There are multiple values for Cmd and Env because
 of the way that images are build up from layers. The commands below resolve this ambiguity.
 
 Some handy versions of the inspect command
 
-* `docker image inspect alpine --format '{{.ContainerConfig.Cmd}}'`
-* `docker image inspect alpine --format '{{.ContainerConfig.Env}}'`
+`docker image inspect alpine --format '{{.ContainerConfig.Cmd}}'`
 
-[##] m4_ExNumber. Running the image we pulled from Hub
+`docker image inspect alpine --format '{{.ContainerConfig.Env}}'`
 
-* `docker container run -it --name myAlpine alpine`
+[###] m4_ExNumber. Run a container
 
-The `-it` options connects the container to your terminal session.
+Command to run:
+
+`docker container run -it --name myAlpine alpine`
+
+The `-it` options (interactive and terminal) connect the container to your terminal session.
 Refer to the
 [[documentation]](https://docs.docker.com/v17.09/edge/engine/reference/commandline/container_run/#options)
-for more details
+for more details.
 
-You can know type Linux shell commands at the container shell prompt.
+You can now type Linux shell commands at the container shell prompt.
 
 Type `exit` to stop the container and then type `docker container rm myAlpine` to remove the container.
 
-[###] m4_ExNumberNoBump.1. Bonus: What happens when we run an image we have not pulled into out local cache?
+Note: Many Linux images for Docker, by default, do not contain the usual full featured shell program
+you a are probably used to
+(for example Bash or Zsh).
+Instead a smaller programs such as [[Dash]](https://wiki.archlinux.org/index.php/Dash)
+or [[BusyBox]](https://busybox.net/about.html) is installed. In most environments this should not be a problem,
+but be aware that your favourite advanced sheel features may not the available "out of the box".
 
-* Delete the image we downloaded `docker image rm -f alpine` (the `-f` forces the image to be removed, which means any related containers are shut down first if needed)
-* Now try and run the image again `docker run -it --name myAlpine alpine`
+TIP: Alpine Linux is a very small and useful Linux distro. However if it is too limited for
+your needs and you want to use Debian then consider using a `*slim` tag. For instance 
+`docker container run debian:testing-slim` will pull down 27Mb compared to 49Mb for
+`testing`.
+
+[####] m4_ExNumberNoBump.1. Run an image not pulled into the local cache?
+
+Note: This task should be skipped if short of time.
+
+* Delete the image we downloaded
+
+    ```
+    docker image rm -f alpine
+    ```
+    
+   (the `-f` forces the image to be removed, which means any related containers are shut down first if needed,
+   use with care)
+
+* Now try and run the image again
+
+    ```
+    docker run -it --name myAlpine alpine
+    ```
 
 If the image is not in our local cache then it will get automatically downloaded,
 in simple development environments we don't often use `docker image pull ...`
 
-[##] m4_ExNumber. Let's start a container and look inside
+[###] m4_ExNumber. Start a container & look inside
 
-* Make sure the container does not exist with `docker container rm -f myAlpine` (assuming you started the container oriinally with the option `--name myAlpine`)
-* Run the a container in interactive mode `docker container run -it --name myAlpine alpine`
+* Make sure the container does not exist with
+
+    ```
+    docker container rm -f myAlpine
+    ```
+    
+    (assuming you started the container with the option `--name myAlpine`)
+
+* Run the container in interactive mode
+
+    ```
+    docker container run -it --name myAlpine alpine
+    ```
+
 * At the container shell prompt type `exit`
-* What is the state of our container? `docker container ls`. Apparently no container, except that is not true
-* Try the `-a` (all) flag, as follows `docker container ls -a`. Our container exited as soon as we typed `exit` at the shell prompt
-* Let's move to container to the run state with `docker container start -ia  myAlpine`
-* Now inspect the running container with `docker container inspect myAlpine|less` in another terminal
 
-It's tedious to keep typing `docker container ...` and `docker image ...`. Let's create some aliases to make life easier
+* What is the state of our container? Running the command
 
-* `alias doci="docker image"`
-* `alias docc="docker container"`
+    ```
+    docker container ls
+    ```
+    
+    apparently shows no container, except that is not true
+
+* Try the `-a` (all) flag, as follows
+
+    ```
+    docker container ls -a
+    ```
+    
+    Our container exited as soon as we typed `exit` at the shell prompt
+
+* Let's move the container to the run state with
+
+    ```
+    docker container start  myAlpine
+    ```
+
+* Now, in another terminal session, inspect the running container with
+
+    ```
+    docker container inspect myAlpine|less
+    ```
+
+It's tedious to keep typing `docker container ...` and `docker image ...`
+so let's make life easier with some aliases.
+
+```
+alias doci="docker image"
+alias docc="docker container"
+```
 
 The rest of these examples assume you have created these aliases.
 
-[##] m4_ExNumber. Reading container logs
+[##] Container life cycle
 
-* Tidy up from last exercise `docc rm -f myApline`
-* Start an image
+[###] m4_ExNumber.  State is run
 
-`docc run -d --name myAlpine alpine /bin/sh -c 'while echo $(( i += 1)) ; do sleep 5 ; done'`
+* Tidy up from last exercise
 
-This container will keep going "forever", printing out integers every five seconds to the container standard out (stdout).
-We can see the log ouput with the `docker container logs` command, .e.g.
+    ```
+    docc rm -f myApline
+    ```
 
-* `docc logs --follow myAlpine`
+* Let's see what's running
 
-NOTE: Docker expects containers to write log messages to stdout or stderr.
-It's a common pattern for the last command in a process startup script (started by the CMD or ENTRYPOINT entries)
-to tail the application log to stdout after starting the main container process.
+    ```
+    docc ls -a
+    ```
+    
+    should be an empty list (more on the `-a` option in a minute)
 
-[##] m4_ExNumber. So what is the lifecycle of a container?
-
-* Tidy up from last exercise `docc rm -f myApline`
-* Let's see what's running `docc ls -a`, should be an empty list
 * Start a container with
 
-`docc run -d --name myAlpine alpine /bin/sh -c 'while echo $(( i += 1)) ; do sleep 5 ; done'`
+    ```
+    docc run -d --name myAlpine alpine /bin/sh -c 'while echo $(( i += 1)) ; do sleep 5 ; done'
+    ```
 
-* What is the state of the container?
-    * `docc inspect --format {{.State.Status}} myAlpine`
-    * `docc ls`
+What is the state of the container?
 
-    In both cases the state should be `run`
+* Run the commands
 
-* Stop the container with `docc stop myAlpine`
-* What is the state? Run the two commands we ran previosuly. We get different results
-* Try the `-a` option on `ls`. `docc ls -a` and we can see the stopped container. So generally you want to use `... ls -a`
+    ```
+    docc inspect --format {{.State.Status}} myAlpine
+    docc ls
+    ```
 
-Why hasn't the container dissappered? We can now do some diagnotics on the container file system because the cotainer still exists.
+In both cases the state should be `run`
 
+
+[###] m4_ExNumber.  State is exited
+
+* Stop the container with
+
+    ```
+    docc stop myAlpine
+    ```
+
+* What is the state? Run the two commands (`inspect` and `ls`) we ran previously. We get different results
+
+* Try the `-a` option on `docc ls`, i.e. `docc ls -a` and we can see the stopped container.
+
+So generally always use the `-a`, i.e. `docc ls -a`.
+
+Why doesn't the container just vanish when we stop it?
+There are a few useful things we can do with a stopped container:
+
+* Access the contents of the container's modified file system. For example see the `docker container export` command.
 * Look at the logs `docc logs myAlpine`
-
 * Restart the container with `docc start myAlpine`
 * Attach to the container and see the terminal output. `docc attach myAlpine` (hit Ctrl-C when finished)
 
-Now let's really close the container
+[###] m4_ExNumber.  Remove the container
 
-* `docc rm myAlpine`
-* Now `ls -a` and `inspect` show the container really has gone. __This includes any changes the container made to the file system__, because container file systems are not persistant.
+Now let's really get rid of the container
 
-TIP: One we are happy we don't need to access to the container after it's stopped we can pass the `--rm` option to `docc run ...`.
+`docc rm -f myAlpine`
 
-* `docc run -d --rm --name myAlpine alpine`
+Now `docc ls -a` and `docc inspect myAlpine` show the container really has gone.
+__This includes any changes the container made to the file system__,
+because container file systems are not persistent.
 
-The container has no command to run so it should exit emmeduielyt and the container removed. You can verify this with the `inspect` and `ls -a` commands
+TIP: One we are happy we don't need to access to the container after it's stopped
+we can pass the `--rm` option to `docc run ...`. For example
 
-TIP: After stopping a container with `docc stop ...` you can use `docc start ...` to make it active again.
+`docc run -d --rm --name myAlpine alpine`
 
-[#] Making Containers communicate with the outside world
+The container has no command to run so it should exit immediately and the container removed.
+You can verify this with the `inspect` and `ls -a` commands
+
+TIP: After stopping a container with `docc stop ...` you can (usually) use `docc start ...` to make it active again.
+However if the container stopped because of a problem then `start` will often not work. 
+
+[##] Containers communicating with the outside world
+
+Because containers are isolated and changes made to the container file system
+are temporary Docker needs to provide specific ways to get information into out of
+containers at run time. Broadly these are:
 
 * Publishing Network Ports
-* Using Bind Mounts
-* Passing environment values at when starting a container (part of the following section)
+* Bind Mounts
+* Volume Mounts
+* Passing environment values when starting a container
+* Saving information in the container log
 
-[##] m4_ExNumber. Publishing Network Ports
+[###] m4_ExNumber. Network Ports
+
+Note the files for this task are located in the subdirectory `FileSetA`.
+The files are not needed to complete the task, but are provided for later
+reference.
 
 During this workshop we don't have time to cover Docker networking, but
-it's important to have a basic understanding on how to use port mapping.
+it's important to have a basic understanding of how to use port mapping.
 
-The idea is that we can access a network service in our container by exposing
-the correct IP port on the Docker container. An example should help make this clear
+Port Mapping allows a container to expose a network end point by publishing
+an IP port on the Docker container to a port on the Docker host.
+An example should help make this clear
 
 I've created a simple Docker image that runs a Go API server.
 
-(Side Note: the Dockefile for this shows how to use the Builder pattern
-to substantially reduce the final image)
+(Side Note: the Dockefile for this example shows how to use the Builder pattern
+to substantially reduce the final image size)
 
-The API server responds to API calls on port 80. So normally we could
-get an intresting result by running the API server on our local
-workstation and then running and HTML get on the correct URL. For example
+The API server responds to API calls on port 8080.
+So we can
+get an interesting result by running the API server in a container on our local
+workstation and then hitting the server with HTML GET request on the correct URL. For example
 
 Pull and run the container as follows
 
-`docker container run -p 8089:8000 --rm -d alecthegeek/api-server:latest`
+`docker container run -p 8089:8000 --rm -d --name myAPIserver alecthegeek/api-server:latest`
 
 The server code on the container exposes the API on port 8000.
 
 The `-p` option maps the container port to port 8089 on the host interfaces (IP address 0.0.0.0)
 
 Test with by running curl or your browser against the url `http://0.0.0.0:8089/people`.
-For exmaple with curl
+For example with curl
 
 ```
 curl -v http://0.0.0.0:8089/people
 ```
 
+Note: Depending on your Docker environment you may need to use
+
+```
+curl -v http://127.0.0.1:8089/people
+```
+
 You can also test the API with a browser on the same URL.
 
 
-[##] m4_ExNumber. Using Bind Mounts to preserve file system changes
+[####] m4_ExNumberNoBump.1. Check health of a container.
 
-So let's create a very simple Lua development environment and start coding.
+Extra Bonus -- if short of time skip on 1st reading.
+
+The `api-server` has some extra Docker magic in the
+[Dockerfile](https://github.com/alecthegeek/DockerSimpleDemo/blob/lca2019/FileSetA/Dockerfile#L20)
+to create a container health check. You can see the current health
+of the container with the `inspect` command. For instance
+
+`docc inspect --format '{{.State.Health.Status}}' myAPIserver
+
+[###] A note about Bind Mounts and Volumes
+
+Bind Mounts and Volume Mounts are two very similar features, but they
+serve a different purpose. Historically they both use the `-v` option and expose
+persistent information to the container so it can be confusing.
+
+* Volume Mounts are used to provide persistent data storage for containers.
+For example data files/databases, configuration files etc. Any information
+that needs to survive across container restarts. Volume mounts should
+now be configured with the `--mount` option
+
+* Bind Mounts allow the container to see files located on the host file system.
+They are useful for giving containers access to source code or other
+resources during development. Bin Mounts should **not** be used in production
+systems.
+
+
+    "Tip: New users should use the --mount syntax.
+    Experienced users may be more familiar with the -v or --volume syntax,
+    but are encouraged to use --mount, because research has shown it to be easier to use."
+
+[[The Docker Docs website]](https://docs.docker.com/storage/bind-mounts/#choosing-the--v-or---mount-flag)
+
+We will use the `--mount` option in the following examples.
+
+[###] m4_ExNumber. Bind Mounts
+
+Note the files for this task are located in the subdirectory `FileSetB`.
+
+If you have downloaded or cloned the repo to your local machine then make `FileSetB`
+your current working directory, these commands will then work without change.
+
+So let's use a very simple Lua development environment and start coding.
 
 1. On your work station operating system create a development directory, e.g. `mkdir  luaCode`
-2. Copy some Lua code into your new directory (this has already been done in the supplied examples)
-3. Start your development container with the `-v` paramater using the simple Lua development environment I created
-```
-docker container run --rm -it -v $PWD/luaCode:/code --name myLuadev alecthegeek/lua-dev:latest
-```
+2. Copy some Lua code into your new directory
+(this has already been done in the supplied examples.
+If you are in the root of the project repo the following commands should work "as is")
+3. Start your development container with the `-v` parameter using the simple Lua development
+environment provided for you
+
+    ```
+    docker container run --rm -it --mount type=bin,source=$PWD/luaCode,destination=/code --name myLuadev alecthegeek/lua-dev:latest
+    ```
+
 4. On your workstation (not in your container) start up your favourite code editor so you edit the Lua code
 5. Run the the Lua code on the container (`./example1.lua`) and fix the bug in your editor, save and retest.
 
-[#] Creating our own custom Docker images
+[###]  m4_ExNumber. Named Volumes
+
+__NOTE__: Depending on time pressure consider completing this task after
+the workshop is finished.
+
+Volumes are an important and potentially complex topic, this task shows how to create and use
+Named Volumes only.
+More information on volumes and how
+to manage them at https://docs.docker.com/storage/volumes/.
+
+Note the files for this task are located in the subdirectory `FileSetC`.
+If you have downloaded or cloned the repo to your local machine then make `FileSetC`
+your current working directory, these commands will work without change.
+
+This task uses Docker Volumes to preserve a database file.
+For speed and convenience we are using SQLite,
+however the principles are identical for all data storage methods.
+
+Note: With this approach we do not use the `VOLUME` command in the Dockerfile.
+It is simply a matter of passing the correct `--mount` option to `docker container run ...`.
+For example
+
+```
+docker container run --rm -it --name sqlite-demo \\
+--mount type=volume,source=dbstore,destination=/data alecthegeek/sqlite:0.1
+```
+
+Now to show volumes in action
+
+By default the alecthegeek/sqlite image will display the output from SQLite `.schema` command,
+but if a string is supplied it will execute that inside the SQLite command processor instead. 
+
+1. Let's check to make sure we don't have the db-demo volume hanging around already
+
+```
+docker volume ls
+
+```
+
+(We can use the `docker volume rm db-demo` command to remove if needed)
+
+First let's just confirm what happens when we don't use volumes
+
+```
+docker container run --rm -it alecthegeek/sqlite:0.1 'create table t1  (c1 varchar(20));'
+docker container run --rm -it alecthegeek/sqlite:0.1 'insert into t1 values ('hello');'
+```
+
+We've run the container twice, once to create a table and then again to insert data. But the changes are thrown
+away each time the container is removed, so the SQL insert failed.
+
+Let's fix that with a named volume. (the `/data` directory is the data directory set up in the Docker file)
+
+```
+docc run --rm -it --mount type=volume,source=db-demo,target=/data alecthegeek/sqlite:0.1 $'create table t1  (c1 varchar(20));'
+docc run --rm -it --mount type=volume,source=db-demo,target=/data alecthegeek/sqlite:0.1 $'insert into t1 values (\'hello\');'
+docc run --rm -it --mount type=volume,source=db-demo,target=/data alecthegeek/sqlite:0.1 $'select * from t1;'
+```
+(the `$'...' is fancy Bash quoting so that the "`'`" can be passed through to the SQL processor)
+
+
+[###]  m4_ExNumber. Environment Values
+
+Next we are going to use a slightly more complicated image that will allow us to test
+our Lua code under different versions of the Lua interpreter.
+
+The image takes an "argument" in the form of a environment variable that configures
+the version we need when the container starts.
+
+We can see this quite simply by running the image as follows
+
+
+
+
+[###] m4_ExNumber. Container logs
+
+* Tidy up from previous activities `docc rm -f myApline`
+* Start an image
+
+```
+docker container run -d --name myAlpine alpine /bin/sh -c 'while echo $(( i += 1)) ; do sleep 5 ; done'
+```
+
+This container will keep going "forever", printing out integers every five seconds to
+the container standard out (`stdout`).
+
+But we started the container in detached mode (`-d` option), so we can't see the logs.
+
+But we can see the log output with the `docker container logs` command, .e.g.
+
+```
+docc logs --follow myAlpine
+```
+
+NOTE: Docker expects containers to write log messages to stdout or stderr.
+
+It's a common pattern for the last command in a Docker startup script
+(started by the CMD or ENTRYPOINT entries)
+to connect the application log to stdout after starting the main container process.
+ 
+[##] Creating our own custom Docker images
 
 There are lots and lots of Docker images around the Internet. But sometimes you need something
 different. Let's build our own images
 
-[##] m4_ExNumber. Building Images and Passing environment values to our container
+[###] m4_ExNumber. Building Images
 
 Suppose we want a small Lua development environment,
 similiar to one I provided but with access
@@ -247,23 +524,23 @@ COPY lua.profile /root/.profile # .profile will configure Lua version at contain
 CMD ["/bin/sh", "-l"]
 ```
 2. Create a new empty directory that will contain **only** the files needed to build your container e.g. `mkdir luaV2`
-3. At run time we want a .profile file that will set up the correct lua version depening on the environement variable `$LUA_VERSION`.
+3. At run time we want a .profile file that will set up the correct lua version depending on the
+environment variable `$LUA_VERSION`.
 That file needs to be in the `luav2` directory
 4. Now build `docker image build -f luaV2.dockerfile  --tag luadev:0.1 luadevContext`
-5. Use the `docker image inspect ...` to verify the value of the lables `maintainer` and `description`
+5. Use the `docker image inspect ...` to verify the value of the labels `maintainer` and `description`
 6. Test the image with `docker container run --rm -it -v $PWD/luaCode:/code -e "LUA_VERSION=5.2" --name myLuaDev luadev:0.1 `
 
 
 So you created a custom Docker image for your specific requirements which you can run whenever you need it.
 
-There are a few things that are not optimal wih this build
+There are a few things that are not optimal with this build
 
 1. It uses the Lua versions supplied in the Alpine package repo, which is probably not the one we need
 2. We will need to add some additional Lua libraries to do any useful work
 3. Everything is done under the root account
 
-[##] m4_ExNumber. Images and Docker files on Docker Hub
-
+[###] m4_ExNumber. Images and Docker files on Docker Hub
 
 Browse [[Docker Hub]](https://hub.docker.com/) were you can find lots of pre-build images ready for you to use.
 
@@ -273,12 +550,74 @@ by [[Alejandro Baez]](https://github.com/abaez) will build Lua
 from source, which is a common pattern when creating images.
 
 
-[##] m4_ExNumber. Taking your Docker images to the next level
+[###] m4_ExNumber. Using ARG during Docker build
 
-#TODO Discuss ARG and ENV. 
+We already looked at how to use environment values in a running container via the `-e` option.
+
+It's also possible to pass configuration values to an image at build time. Let's modify our previous
+Lua development environment. Instead of passing on the required Lua version at run time, we'll
+pass it in at build time and create an image with only the single required version of LUA
+
+There is an example Docker file, `luadev3.dockerfile` which expects a Lua version
+string at build time. We can then reference this as a environment variable during the
+Docker build process. **But** the value of `{LUA_VERSION}` is not available to the Docker
+container at run time.
+
+You can use the this Docker file to experiment. Build it with
+
+```
+docker image build -f luaV3.dockerfile --build-arg LUA_VERSION=5.2 --tag luadev3 .
+```
+
+and then verify that the correct version has been configured with 
+
+```
+docker container run --rm -it --name myLuadev luadev3 lua -v
+```
+
+[###] m4_ExNumber. Tagging builds and pushing to Docker Hub 
 
 
+TIP: GitLab provides Docker private registry services for free https://docs.gitlab.com/ee/user/project/container_registry.html
 
-[##] m4_ExNumber. Tying it all together with Docker Compose
 
-#TODO
+[###] m4_ExNumber. Tagging builds and pushing to other registries
+
+As previously mentioned there are other alternatives to Docker Hub.
+For instance GitLib provide free of cost Docker registries on both
+public and private projects (projects correspond to Git repositories).
+
+For example
+
+```
+docker run -it --rm --name mySQLite registry.gitlab.com/alecthegeek/dockerimages/sqlite:0.1
+```
+
+There can be variations on the way that different registries specify the name space
+containing the Docker image.
+
+[###] m4_ExNumber. Using ARG and ENV together during Docker build
+
+
+By default the value of any build args (ARG in the dockerfile) do not
+make it into the container runtime (although can find them with `docker container inspect`)
+
+However we can create ENV values during the build which will appear in the
+container's environment.
+
+TIP: ENV values can be set from ARG values. For example
+
+```
+ARG CONFIG_VER=PROD
+ENV CONFIG_VER ${CONFIG_VER}
+# Now the environment string CONFIG_VER has the value supplied at build time or the value "PROD"
+# inherited from the ARG setting
+```
+
+Let's go back to our original fancy Lua V2 development environment. We had
+multiple Lua versions installed and the default version was hard coded
+in the `.profile` file. Let's allow the default version to be configured at
+build time
+
+
+[###] m4_ExNumber. Tying it all together with Docker Compose

@@ -1,0 +1,23 @@
+@startuml
+
+title Simple state model for a Docker container
+
+[*] --> Run
+Run --> [*]
+
+note left of Run
+//You get here by executing//
+""**docker run ...**""
+//or//
+""**docker start ...**""
+end note
+
+Run -> Stop
+Stop --> [*]
+note left of Stop
+//You get here by executing//
+""**docker stop ...**""
+//or by your container process exiting//
+end note
+Stop --> Run
+@enduml
