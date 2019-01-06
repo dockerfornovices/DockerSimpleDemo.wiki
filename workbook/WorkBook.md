@@ -4,7 +4,7 @@
 
 # Docker Workbook
 
-Publication Date: 04-Jan-2019
+Publication Date: 06-Jan-2019
 
 This workbook provides a set of easy to follow activities to support
 @alecthegeek’s “Docker for Novices” workshop.
@@ -35,12 +35,13 @@ example https://docs.docker.com/engine/reference/commandline/container/
 and https://docs.docker.com/engine/reference/commandline/image/
 
 All these examples use the Docker command line interface and you will
-need to open a terminal with access to the `docker` command.
+need to open a terminal with access to the `docker` command. Some tasks
+will require two terminals to be open.
 
 This workbook is written for people attending the related “Docker for
-Novices” workshop. It may also be useful as a stand-alone resource, but
-it may be useful to review the
-slides(https://raw.githubusercontent.com/wiki/alecthegeek/DockerSimpleDemo/novicesguidetodocker.odp)
+Novices” workshop. It may be useful as a stand-alone resource, but it
+will be useful to review the
+[slides](https://raw.githubusercontent.com/wiki/alecthegeek/DockerSimpleDemo/novicesguidetodocker.odp)
 as well.
 
 Before starting the workbook download the files from the companion [Git
@@ -57,9 +58,9 @@ Command to run:
 
 `docker image pull alpine:latest`
 
-This will download the official image for Alpine
-Linux(https://alpinelinux.org/) from Docker
-Hub(https://hub.docker.com/), specifically the version tagged with the
+This will download the official image for [Alpine
+Linux](https://alpinelinux.org/) from [Docker
+Hub](https://hub.docker.com/), specifically the version tagged with the
 string “`latest`”.
 
 Notes:
@@ -117,9 +118,10 @@ Type `exit` to stop the container and then type `docker container rm
 myAlpine` to remove the container.
 
 Note: Many Linux images for Docker, by default, do not contain the usual
-large shell programs (for example Bash or Zsh). Instead a smaller shell
-such as Dash(https://wiki.archlinux.org/index.php/Dash) or
-busybox(https://busybox.net/about.html) is installed. In most
+full featured shell program you a are probably used to (for example Bash
+or Zsh). Instead a smaller programs such as
+[Dash](https://wiki.archlinux.org/index.php/Dash) or
+[BusyBox](https://busybox.net/about.html) is installed. In most
 environments this should not be a problem, but be aware that your
 favourite advanced Bash features may not the available “out of the box”.
 
@@ -338,12 +340,13 @@ confusing.
     file system. They are useful for giving containers access to source
     code or other resources during development. Bin Mounts should
     **not** be used in production systems.
+    
+    “Tip: New users should use the –mount syntax. Experienced users may
+    be more familiar with the -v or –volume syntax, but are encouraged
+    to use –mount, because research has shown it to be easier to use.”
 
-“Tip: New users should use the –mount syntax. Experienced users may be
-more familiar with the -v or –volume syntax, but are encouraged to use
-–mount, because research has shown it to be easier to use.” The Docker
-Docs
-website(https://docs.docker.com/storage/bind-mounts/\#choosing-the–v-or—mount-flag)
+[The Docker Docs
+website](https://docs.docker.com/storage/bind-mounts/#choosing-the--v-or---mount-flag)
 
 We will use the `--mount` option in the following examples.
 
