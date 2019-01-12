@@ -4,10 +4,7 @@
 
 # Docker Workbook
 
-Publication Date: 06-Jan-2019
-
-This workbook provides a set of easy to follow activities to support
-@alecthegeek’s “Docker for Novices” workshop.
+Publication Date: 12-Jan-2019
 
 You can find up to date versions of this workbook and supporting
 material at https://github.com/alecthegeek/DockerSimpleDemo
@@ -18,11 +15,17 @@ notes.
 
 https://docs.google.com/document/d/11iyiWYhJMXtPJ\_pydMUQWUNrEyUpxR34QJxrjovKs6A/edit?usp=sharing
 
-All of the Docker images in this workbook have been designed to be as
-small as possible so that they can work on congested networks as quickly
-as possible.
+All of the Docker images used in this workbook have been designed to be
+as small as possible so that they will useful on congested or slow
+networks.
 
 ## Introduction
+
+This workbook is written for people attending the related “Docker for
+Novices” workshop. It may be useful as a stand-alone resource, but it
+will be useful to review the
+[slides](https://raw.githubusercontent.com/wiki/alecthegeek/DockerSimpleDemo/novicesguidetodocker.odp)
+as well.
 
 You will need a working Docker environment. Follow the instructions in
 the [SetUp](https://github.com/alecthegeek/DockerSimpleDemo/wiki/SetUp)
@@ -37,12 +40,6 @@ and https://docs.docker.com/engine/reference/commandline/image/
 All these examples use the Docker command line interface and you will
 need to open a terminal with access to the `docker` command. Some tasks
 will require two terminals to be open.
-
-This workbook is written for people attending the related “Docker for
-Novices” workshop. It may be useful as a stand-alone resource, but it
-will be useful to review the
-[slides](https://raw.githubusercontent.com/wiki/alecthegeek/DockerSimpleDemo/novicesguidetodocker.odp)
-as well.
 
 Before starting the workbook download the files from the companion [Git
 repo](https://github.com/alecthegeek/DockerSimpleDemo) (you can clone
@@ -77,7 +74,7 @@ Notes:
     just the default tag, and by convention it is usually the latest
     production version of a container image. But this is not a guarantee
     and you should check that latest really is the correct version for
-    your purposes.
+    your purposes, or specify a different tag.
 
 ### Task 2. Contents of a Docker image
 
@@ -123,7 +120,8 @@ or Zsh). Instead a smaller programs such as
 [Dash](https://wiki.archlinux.org/index.php/Dash) or
 [BusyBox](https://busybox.net/about.html) is installed. In most
 environments this should not be a problem, but be aware that your
-favourite advanced Bash features may not the available “out of the box”.
+favourite advanced sheel features may not the available “out of the
+box”.
 
 TIP: Alpine Linux is a very small and useful Linux distro. However if it
 is too limited for your needs and you want to use Debian then consider
@@ -248,14 +246,15 @@ useful things we can do with a stopped container:
 
 Now let’s really get rid of the container
 
-`docc rm myAlpine`
+`docc rm -f myAlpine`
 
-Now `ls -a` and `inspect` show the container really has gone. **This
-includes any changes the container made to the file system**, because
-container file systems are not persistent.
+Now `docc ls -a` and `docc inspect myAlpine` show the container really
+has gone. **This includes any changes the container made to the file
+system**, because container file systems are not persistent.
 
 TIP: One we are happy we don’t need to access to the container after
-it’s stopped we can pass the `--rm` option to `docc run ...`.
+it’s stopped we can pass the `--rm` option to `docc run ...`. For
+example
 
 `docc run -d --rm --name myAlpine alpine`
 
@@ -285,8 +284,9 @@ Note the files for this task are located in the subdirectory `FileSetA`.
 The files are not needed to complete the task, but are provided for
 later reference.
 
-During this workshop we don’t have time to cover Docker networking, but
-it’s important to have a basic understanding of how to use port mapping.
+During this workshop we don’t have time to cover Docker
+networking(https://docs.docker.com/network/), but it’s important to have
+a basic understanding of how to use port mapping.
 
 Port Mapping allows a container to expose a network end point by
 publishing an IP port on the Docker container to a port on the Docker
@@ -294,61 +294,90 @@ host. An example should help make this clear
 
 I’ve created a simple Docker image that runs a Go API server.
 
-(Side Note: the Dockefile for this example shows how to use the Builder
-pattern to substantially reduce the final image size)
+(Side Note: the Dockefile for this example shows how to use
 
-The API server responds to API calls on port 8080. So we can get an
-interesting result by running the API server in a container on our local
-workstation and then hitting the server with HTML GET request on the
-correct URL. For example
+1.  The multi stage
+    builds(https://docs.docker.com/develop/develop-images/multistage-build/)
+    to substantially reduce the final image size
+2.  A
+    HEALTHCHECK(https://docs.docker.com/engine/reference/builder/\#healthcheck)
+    command)
 
-Pull and run the container as follows
+The API server code responds to API calls on port 8080. So we can get an
+interesting result by running the API server in a container, on our
+local workstation, and then hitting the server with HTML GET request on
+the correct URL. For example
 
-`docker container run -p 8089:8000 --rm -d
+Pull and run the API container as follows
+
+`docker container run -p 8089:8000 --rm -d --name myAPIserver
 alecthegeek/api-server:latest`
 
-The server code on the container exposes the API on port 8000.
+The Docker engine exposes the API on port 8000.
 
-The `-p` option maps the container port to port 8089 on the host
-interfaces (IP address 0.0.0.0)
+The `-p` option maps the container port to port 8000 on the host
+interfaces (use IP address 0.0.0.0. which is everyone network interface
+on the system).
 
-Test with by running curl or your browser against the url
+Generally when we are mapping a container resource (e.g. a tcp port
+using `-p`, or a storage volume using `-v`) to an external entity the
+external description comes first, then a `:` followed by the container
+resource. I remember the correct order with “external thing -\> internal
+thing”
+
+Test this by running curl or your browser against the url
 `http://0.0.0.0:8089/people`. For example with curl
 
     curl -v http://0.0.0.0:8089/people
 
-Note: Depending on your Docker environment you may need to use
+(Note: Depending on your Docker environment you may need to use
 
-    curl -v http://127.0.0.1:8089/people
+`curl -v http://127.0.0.1:8089/people`) instead
 
 You can also test the API with a browser on the same URL.
 
+#### Task 8.1. Check health of a container.
+
+Extra Bonus – skip on 1st reading.
+
+The `api-server` has some extra Docker magic in the
+Dockerfile(https://github.com/alecthegeek/DockerSimpleDemo/blob/lca2019/FileSetA/Dockerfile\#L20)
+to create a container health check. You can see the current health of
+the container with the `inspect` command. For instance
+
+\`docc inspect –format ‘{{.State.Health.Status}}’ myAPIserver
+
 ### A note about Bind Mounts and Volumes
 
-Bind Mounts and Volume Mounts are two very similar features, but they
-serve a different purpose. Historically they both use the `-v` option
-and expose persistent information to the container so it can be
+Bind Mounts and Volume Mounts are very similar, but they serve different
+purposes. They both expose persistent information to the container, and
+are both configured using the `--mount` or `-v` option, so it can be
 confusing.
 
   - Volume Mounts are used to provide persistent data storage for
     containers. For example data files/databases, configuration files
-    etc. Any information that needs to survive across container
-    restarts. Volume mounts should now be configured with the `--mount`
-    option
+    etc. Any information that needs to survive across container restarts
+    should be stored in a volume. Volume mounts should now be configured
+    with the `--mount` option
 
   - Bind Mounts allow the container to see files located on the host
     file system. They are useful for giving containers access to source
     code or other resources during development. Bin Mounts should
     **not** be used in production systems.
-    
-    “Tip: New users should use the –mount syntax. Experienced users may
-    be more familiar with the -v or –volume syntax, but are encouraged
-    to use –mount, because research has shown it to be easier to use.”
+
+**Note**: Most examples of Bind Mounts and Volume you will see use the
+Docker `-v` option, but the `--mount` option is now the preferred
+option.
+
+    "Tip: New users should use the --mount syntax.
+    Experienced users may be more familiar with the -v or --volume syntax,
+    but are encouraged to use --mount, because research has shown it to be easier to use."
 
 [The Docker Docs
 website](https://docs.docker.com/storage/bind-mounts/#choosing-the--v-or---mount-flag)
 
-We will use the `--mount` option in the following examples.
+We will use the `--mount` option in the following examples, but you will
+still frequently see the `-v` (`--volume`) option used.
 
 ### Task 9. Bind Mounts
 
@@ -364,20 +393,24 @@ So let’s use a very simple Lua development environment and start coding.
     directory, e.g. `mkdir luaCode`
 
 2.  Copy some Lua code into your new directory (this has already been
-    done in the supplied examples. If you are in the root of the project
-    repo the following commands should work “as is”)
+    done in the supplied examples, so if you are in the root of the
+    project repo the following commands should work “as is”)
 
-3.  Start your development container with the `-v` parameter using the
-    simple Lua development environment provided for
-        you
+3.  Start your development container (build with a simple Lua
+    development environment) with the `--mount`
+        parameter
     
-        docker container run --rm -it --mount type=bin,source=$PWD/luaCode,destination=/code --name myLuadev alecthegeek/lua-dev:latest
+        docker container run --rm -it --mount type=bind,source=$PWD/FileSetB/luaCode,destination=/code --name myLuadev alecthegeek/lua-dev:latest
 
 4.  On your workstation (not in your container) start up your favourite
-    code editor so you edit the Lua code
+    code editor so you edit the Lua code in `FileSetB/luaCode`
 
 5.  Run the the Lua code on the container (`./example1.lua`) and fix the
     bug in your editor, save and retest.
+
+6.  Type exit at the container shell prompt when finished and verify
+    (using `docker container ls -a`) that the container did exit
+    immediately, because we passed the `--rm` on container start-up.
 
 ### Task 10. Named Volumes
 
@@ -397,54 +430,62 @@ This task uses Docker Volumes to preserve a database file. For speed and
 convenience we are using SQLite, however the principles are identical
 for all data storage methods.
 
-Note: With this approach we do not use the `VOLUME` command in the
-Dockerfile. It is simply a matter of passing the correct `--mount`
-option to `docker container run ...`. For example
-
-    docker container run --rm -it --name sqlite-demo \\
-    --mount type=volume,source=dbstore,destination=/data alecthegeek/sqlite:0.1
-
-Now to show volumes in action
+Let’s volumes in action
 
 By default the alecthegeek/sqlite image will display the output from
 SQLite `.schema` command, but if a string is supplied it will execute
 that inside the SQLite command processor instead.
 
-1.  Let’s check to make sure we don’t have the db-demo volume hanging
-    around already
+1.  First let’s just confirm what happens when we don’t use
+        volumes
+    
+        docker container run --rm -it alecthegeek/sqlite:0.1 'create table t1  (c1 varchar(20));'
+        
+        docker container run --rm -it alecthegeek/sqlite:0.1 'insert into t1 values ('hello');'
+    
+    We’ve run the container twice, once to create a table and then again
+    to insert data. But the changes are thrown away each time the
+    container is removed, so the SQL `insert` failed.
+    
+    So let’s fix that with a named volume. (Note: the `/data` directory
+    is the data directory set up in the Docker file)
 
-<!-- end list -->
+2.  Let’s check to make sure we don’t have the named db-demo volume
+    hanging around already
+    
+        docker volume ls
 
-    docker volume ls
+    (We can use the `docker volume rm db-demo` command to remove if
+    needed)
 
-(We can use the `docker volume rm db-demo` command to remove if needed)
+3.  Run a container three times (so a different container each time) and
+    access our persistent database. \`\`\` docc run –rm -it –mount
+    type=volume,source=db-demo,target=/data alecthegeek/sqlite:0.1
+    $‘create table t1 (c1 varchar(20));’
+    
+    docc run –rm -it –mount type=volume,source=db-demo,target=/data
+    alecthegeek/sqlite:0.1 $‘insert into t1 values ('hello');’
+    
+    docc run –rm -it –mount type=volume,source=db-demo,target=/data
+    alecthegeek/sqlite:0.1 $‘select \* from t1;’ \`\`\`
+    
+    (the `$'...'` is fancy Bash quoting so that the “`'`” single quote
+    charactor can be passed through to the SQL processor)
 
-First let’s just confirm what happens when we don’t use
-    volumes
+4.  and we can see our new volume `db-demo` with
+    
+        docker volume ls
 
-    docker container run --rm -it alecthegeek/sqlite:0.1 'create table t1  (c1 varchar(20));'
-    docker container run --rm -it alecthegeek/sqlite:0.1 'insert into t1 values ('hello');'
-
-We’ve run the container twice, once to create a table and then again to
-insert data. But the changes are thrown away each time the container is
-removed, so the SQL insert failed.
-
-Let’s fix that with a named volume. (the `/data` directory is the data
-directory set up in the Docker
-    file)
-
-    docc run --rm -it --mount type=volume,source=db-demo,target=/data alecthegeek/sqlite:0.1 $'create table t1  (c1 varchar(20));'
-    docc run --rm -it --mount type=volume,source=db-demo,target=/data alecthegeek/sqlite:0.1 $'insert into t1 values (\'hello\');'
-    docc run --rm -it --mount type=volume,source=db-demo,target=/data alecthegeek/sqlite:0.1 $'select * from t1;'
-
-(the `$'...' is fancy Bash quoting so that the "`’\`" can be passed
-through to the SQL processor)
+    (We can use the `docker volume rm db-demo` command to remove when
+    finished)
 
 ### Task 11. Environment Values
 
 Next we are going to use a slightly more complicated image that will
 allow us to test our Lua code under different versions of the Lua
 interpreter.
+
+The files for this task are located in the directory `FileSetC` \#TODO
 
 The image takes an “argument” in the form of a environment variable that
 configures the version we need when the container starts.
@@ -486,7 +527,7 @@ sometimes you need something different. Let’s build our own images
 
 ### Task 13. Building Images
 
-Suppose we want a small Lua development environment, similiar to one I
+Suppose we want a small Lua development environment, similar to one I
 provided but with access to the last three major versions of Lua. We can
 create one by building our own image and then select the Lua version we
 need when we start the container.

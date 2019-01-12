@@ -11,6 +11,7 @@
   * [Task 7. Remove the container](#task-7-remove-the-container)
 - [Containers communicating with the outside world](#containers-communicating-with-the-outside-world)
   * [Task 8. Network Ports](#task-8-network-ports)
+    + [Task 8.1. Check health of a container.](#task-81-check-health-of-a-container)
   * [A note about Bind Mounts and Volumes](#a-note-about-bind-mounts-and-volumes)
   * [Task 9. Bind Mounts](#task-9-bind-mounts)
   * [Task 10. Named Volumes](#task-10-named-volumes)
