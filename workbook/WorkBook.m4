@@ -198,7 +198,7 @@ The rest of these examples assume you have created these aliases.
 
 [##] Container life cycle
 
-[###] m4_ExNumber.  State is run
+[###] m4_ExNumber.  Run state
 
 * Tidy up from last exercise
 
@@ -232,7 +232,7 @@ What is the state of the container?
 In both cases the state should be `run`
 
 
-[###] m4_ExNumber.  State is exited
+[###] m4_ExNumber.  Exited state
 
 * Stop the container with
 
@@ -244,7 +244,7 @@ In both cases the state should be `run`
 
 * Try the `-a` option on `docc ls`, i.e. `docc ls -a` and we can see the stopped container.
 
-So generally always use the `-a`, i.e. `docc ls -a`.
+So generally always use the `-a` option to `ls`, i.e. `docc ls -a`.
 
 Why doesn't the container just vanish when we stop it?
 There are a few useful things we can do with a stopped container:
@@ -285,7 +285,7 @@ containers at run time. Broadly these are:
 * Bind Mounts
 * Volume Mounts
 * Passing environment values when starting a container
-* Saving information in the container log
+* Writing information in the container log
 
 [###] m4_ExNumber. Network Ports
 
@@ -293,7 +293,8 @@ Note the files for this task are located in the subdirectory `FileSetA`.
 The files are not needed to complete the task, but are provided for later
 reference.
 
-During this workshop we don't have time to cover Docker networking, but
+During this workshop we don't have time to cover
+[Docker networking](https://docs.docker.com/network/), but
 it's important to have a basic understanding of how to use port mapping.
 
 Port Mapping allows a container to expose a network end point by publishing
@@ -302,41 +303,51 @@ An example should help make this clear
 
 I've created a simple Docker image that runs a Go API server.
 
-(Side Note: the Dockefile for this example shows how to use the Builder pattern
-to substantially reduce the final image size)
+(Side Note: the Dockefile for this example shows how to use
 
-The API server responds to API calls on port 8080.
+1. The  [multi stage builds](https://docs.docker.com/develop/develop-images/multistage-build/)
+to substantially reduce the final image size
+2. A [HEALTHCHECK](https://docs.docker.com/engine/reference/builder/#healthcheck) command)
+
+The API server code responds to API calls on port 8080.
 So we can
-get an interesting result by running the API server in a container on our local
-workstation and then hitting the server with HTML GET request on the correct URL. For example
+get an interesting result by running the API server in a container, on our local
+workstation, and then hitting the server with HTML GET request on the correct URL. For example
 
-Pull and run the container as follows
+Pull and run the API container as follows
 
 `docker container run -p 8089:8000 --rm -d --name myAPIserver alecthegeek/api-server:latest`
 
-The server code on the container exposes the API on port 8000.
+The Docker engine exposes the API on port 8000.
 
-The `-p` option maps the container port to port 8089 on the host interfaces (IP address 0.0.0.0)
+The `-p` option maps the container port to port 8000 on the host interfaces
+(use IP address 0.0.0.0. which is everyone network interface on the system).
 
-Test with by running curl or your browser against the url `http://0.0.0.0:8089/people`.
+Generally when we are mapping a container resource
+(e.g. a tcp port  using `-p`, or a storage volume using `-v`)
+to an external entity the external description comes first, then a `:` followed by the
+container resource. I remember the correct order with "external thing -> internal thing"
+
+
+Test this by running curl or your browser against the url `http://0.0.0.0:8089/people`.
 For example with curl
 
 ```
 curl -v http://0.0.0.0:8089/people
 ```
 
-Note: Depending on your Docker environment you may need to use
+(Note: Depending on your Docker environment you may need to use
 
 ```
 curl -v http://127.0.0.1:8089/people
-```
+```) instead
 
 You can also test the API with a browser on the same URL.
 
 
 [####] m4_ExNumberNoBump.1. Check health of a container.
 
-Extra Bonus -- if short of time skip on 1st reading.
+Extra Bonus -- skip on 1st reading.
 
 The `api-server` has some extra Docker magic in the
 [Dockerfile](https://github.com/alecthegeek/DockerSimpleDemo/blob/lca2019/FileSetA/Dockerfile#L20)
@@ -347,20 +358,23 @@ of the container with the `inspect` command. For instance
 
 [###] A note about Bind Mounts and Volumes
 
-Bind Mounts and Volume Mounts are two very similar features, but they
-serve a different purpose. Historically they both use the `-v` option and expose
-persistent information to the container so it can be confusing.
+Bind Mounts and Volume Mounts are very similar, but they
+serve different purposes. They both expose
+persistent information to the container, and are both configured using
+the `--mount` or `-v` option, so it can be confusing.
 
 * Volume Mounts are used to provide persistent data storage for containers.
 For example data files/databases, configuration files etc. Any information
-that needs to survive across container restarts. Volume mounts should
-now be configured with the `--mount` option
+that needs to survive across container restarts should be stored in a volume.
+Volume mounts should now be configured with the `--mount` option
 
 * Bind Mounts allow the container to see files located on the host file system.
 They are useful for giving containers access to source code or other
 resources during development. Bin Mounts should **not** be used in production
 systems.
 
+**Note**: Most examples of Bind Mounts and Volume you will see use the Docker `-v` option,
+but the `--mount` option is now the preferred option.
 
     "Tip: New users should use the --mount syntax.
     Experienced users may be more familiar with the -v or --volume syntax,
@@ -368,7 +382,8 @@ systems.
 
 [[The Docker Docs website]](https://docs.docker.com/storage/bind-mounts/#choosing-the--v-or---mount-flag)
 
-We will use the `--mount` option in the following examples.
+We will use the `--mount` option in the following examples, but you will still frequently see the `-v` (`--volume`)
+option used.
 
 [###] m4_ExNumber. Bind Mounts
 
@@ -380,18 +395,25 @@ your current working directory, these commands will then work without change.
 So let's use a very simple Lua development environment and start coding.
 
 1. On your work station operating system create a development directory, e.g. `mkdir  luaCode`
+
 2. Copy some Lua code into your new directory
-(this has already been done in the supplied examples.
-If you are in the root of the project repo the following commands should work "as is")
-3. Start your development container with the `-v` parameter using the simple Lua development
-environment provided for you
+(this has already been done in the supplied examples, so
+if you are in the root of the project repo the following commands should work "as is")
+
+3. Start your development container (build with a simple Lua development environment)
+with the `--mount` parameter
 
     ```
-    docker container run --rm -it --mount type=bin,source=$PWD/luaCode,destination=/code --name myLuadev alecthegeek/lua-dev:latest
+    docker container run --rm -it --mount type=bind,source=$PWD/FileSetB/luaCode,destination=/code --name myLuadev alecthegeek/lua-dev:latest
     ```
 
 4. On your workstation (not in your container) start up your favourite code editor so you edit the Lua code
+in `FileSetB/luaCode`
+
 5. Run the the Lua code on the container (`./example1.lua`) and fix the bug in your editor, save and retest.
+
+6. Type exit at the container shell prompt when finished and verify (using `docker container ls -a`)
+that the container did exit immediately, because we passed the `--rm` on container start-up.
 
 [###]  m4_ExNumber. Named Volumes
 
@@ -411,60 +433,73 @@ This task uses Docker Volumes to preserve a database file.
 For speed and convenience we are using SQLite,
 however the principles are identical for all data storage methods.
 
-Note: With this approach we do not use the `VOLUME` command in the Dockerfile.
-It is simply a matter of passing the correct `--mount` option to `docker container run ...`.
-For example
-
-```
-docker container run --rm -it --name sqlite-demo \\
---mount type=volume,source=dbstore,destination=/data alecthegeek/sqlite:0.1
-```
-
-Now to show volumes in action
+Let's see volumes in action
 
 By default the alecthegeek/sqlite image will display the output from SQLite `.schema` command,
 but if a string is supplied it will execute that inside the SQLite command processor instead. 
 
-1. Let's check to make sure we don't have the db-demo volume hanging around already
 
-```
-docker volume ls
+1. First let's just confirm what happens when we don't use volumes
 
-```
+    ```
+    docker container run --rm -it alecthegeek/sqlite:0.1 'create table t1  (c1 varchar(20));'
 
-(We can use the `docker volume rm db-demo` command to remove if needed)
+    docker container run --rm -it alecthegeek/sqlite:0.1 'insert into t1 values ('hello');'
+    ```
 
-First let's just confirm what happens when we don't use volumes
+    We've run the container twice, once to create a table and then again to insert data. But the changes are thrown
+away each time the container is removed, so the SQL `insert` failed.
 
-```
-docker container run --rm -it alecthegeek/sqlite:0.1 'create table t1  (c1 varchar(20));'
-docker container run --rm -it alecthegeek/sqlite:0.1 'insert into t1 values ('hello');'
-```
+    So let's fix that with a named volume. (Note: the `/data` directory is the data directory set up in the Docker file)
 
-We've run the container twice, once to create a table and then again to insert data. But the changes are thrown
-away each time the container is removed, so the SQL insert failed.
+2. Let's check to make sure we don't have the named db-demo volume hanging around already
 
-Let's fix that with a named volume. (the `/data` directory is the data directory set up in the Docker file)
+    ```
+    docker volume ls
 
-```
-docc run --rm -it --mount type=volume,source=db-demo,target=/data alecthegeek/sqlite:0.1 $'create table t1  (c1 varchar(20));'
-docc run --rm -it --mount type=volume,source=db-demo,target=/data alecthegeek/sqlite:0.1 $'insert into t1 values (\'hello\');'
-docc run --rm -it --mount type=volume,source=db-demo,target=/data alecthegeek/sqlite:0.1 $'select * from t1;'
-```
-(the `$'...' is fancy Bash quoting so that the "`'`" can be passed through to the SQL processor)
+    ```
+    (We can use the `docker volume rm db-demo` command to remove if needed)
 
+3. Run a container three times (so a different container each time) and access our persistent database.
+    ```
+    docc run --rm -it --mount type=volume,source=db-demo,target=/data alecthegeek/sqlite:0.1 $'create table t1  (c1 varchar(20));'
+
+    docc run --rm -it --mount type=volume,source=db-demo,target=/data alecthegeek/sqlite:0.1 $'insert into t1 values (\'hello\');'
+
+    docc run --rm -it --mount type=volume,source=db-demo,target=/data alecthegeek/sqlite:0.1 $'select * from t1;'
+    ```
+
+    (the `$'...'` is fancy Bash quoting so that the "`'`" single quote charactor can be passed through to the SQL processor)
+
+4. and we can see our new volume `db-demo` with
+
+    ```
+    docker volume ls
+
+    ```
+    (We can use the `docker volume rm db-demo` command to remove when finished)
 
 [###]  m4_ExNumber. Environment Values
+
+m4_define([m4_env_task],m4_ExNumberNoBump)
 
 Next we are going to use a slightly more complicated image that will allow us to test
 our Lua code under different versions of the Lua interpreter.
 
+The files for this task are located in the directory `FileSetD`
+
 The image takes an "argument" in the form of a environment variable that configures
-the version we need when the container starts.
+the Lua version we need when the container starts. This configuration takes place
+in the developer's login profile, so the when the container starts the shell must
+start as a login shell.
 
-We can see this quite simply by running the image as follows
+We can see this by running the image as follows
 
+```
+docc run -rm -it -e "LUA_VERSION=5.2" --name myLuaDev alecthegeek/luadev2:latest
+```
 
+Type `lua -v` at the container to see the currently active version, and then `exit`
 
 
 [###] m4_ExNumber. Container logs
@@ -500,32 +535,41 @@ different. Let's build our own images
 
 [###] m4_ExNumber. Building Images
 
-Suppose we want a small Lua development environment,
-similiar to one I provided but with access
+Let's build the image from task  m4_env_task
+
 to the last three major versions of Lua.
 We can create one by building
 our own image and then select the Lua version we need when we start the container.
 
+The example files for this activity are located in `FileSetB`.
+
 1. Create a dockerfile, you could use the default name (`Dockerfile`), but I'll use the name `lua.dockerfile`
 (using the `.dockerfile` suffix convention is always recommended) with the following contents
+
 ```
-FROM alpine:latest
+m4_include([../filerepo/FileSetD/lua.dockerfile])
 
-# Build this image with "docker image build -f luaV2.dockerfile  --tag luadev ."
-# then run with "docker container run --rm -it --name myLuadev luadev"
-
-LABEL maintainer  "Alec Clews <alecclews@gmail.com>"
-LABEL description "Linux with many versions of Lua"
-
-RUN apk add --no-cache lua5.1 lua5.2 lua5.3
-
-COPY lua.profile /root/.profile # .profile will configure Lua version at container startup
-
-CMD ["/bin/sh", "-l"]
 ```
+
+This docker file is very simple, but does include the the important commands you will in most files
+
+a. The `FROM` directive is the base image we are building on
+
+b. `LABEL` inserts information in the image that can be retrieved with the `docker image inspect ...` command.
+These two examples are the very bare minimum expected in an image
+
+c. The `RUN` command executes Linux shell commands (e.g. package management)
+
+d. `COPY` transfers files from the build context (the directory listed as the end of the `docker build` command)
+into the image.
+
+e. The `ENTRYPOINT` (or `CMD`) entry defines the command that will be run (by default) when the container starts.
+    
 2. Create a new empty directory that will contain **only** the files needed to build your container e.g. `mkdir luaV2`
+
 3. At run time we want a .profile file that will set up the correct lua version depending on the
 environment variable `$LUA_VERSION`.
+
 That file needs to be in the `luav2` directory
 4. Now build `docker image build -f luaV2.dockerfile  --tag luadev:0.1 luadevContext`
 5. Use the `docker image inspect ...` to verify the value of the labels `maintainer` and `description`
@@ -619,5 +663,48 @@ multiple Lua versions installed and the default version was hard coded
 in the `.profile` file. Let's allow the default version to be configured at
 build time
 
-
 [###] m4_ExNumber. Tying it all together with Docker Compose
+
+**NOTE**: You are not expected to carry out this task as part of the workshop.
+Running this service pulls down a few different Docker images. You should
+wait until you have a reasonable internet connection before trying this for yourself.
+
+`docker-compose` it a Docker provided tool that builds, provisions and starts the images
+that are required to create a service.
+
+Note: `docker-compose` can be be considered as high level wrapper around
+the various `docker ...` commands. You should be familiar with how they work
+before you start using `docker-compose` in earnest.
+Also Do not confuse `docker-compose`
+with  container-orchestration tools such as Kubernetes.
+
+The details of docker-compose are beyond the scope of this workshop, but a short
+demonstration might be useful.
+
+This demonstration is taken from the "[Docker Mastery](http://dockermastery.com/)"
+course by @brettfisher. Running it is very simple:
+
+1. Before you start make sure there is no service currently running on port 80 (e.g. `netstat -tuplen`)
+
+2. Download the Docker Compose [YAML file](https://github.com/BretFisher/udemy-docker-mastery/blob/master/compose-sample-1/compose-3.yml)
+into a directory (`/tmp` will do)
+
+```
+wget -P /tmp https://raw.githubusercontent.com/BretFisher/udemy-docker-mastery/master/compose-sample-1/compose-3.yml
+```
+
+3. Run the command `docker-compose -f /tmp/compose-3.yml up`
+
+4. Once the messages stop streaming past on your terminal open the URL `http://0.0.0.0`
+
+5. When you have finished playing with the Ghost platform you can close the
+service with `docker-compose -f /tmp/compose-3.yml down` in a different terminal
+(or hit `<ctrl>-c` in the terminal running `docker-compose`).
+
+So with a single YAML file we have provisioned and published a web application
+with
+
+1. A persistent configuration file, supplied on a bind mount
+2. Server via a MYSQL  database cluster
+
+ Note however that there is no persistent storage volumes for the database.

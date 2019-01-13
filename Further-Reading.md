@@ -22,6 +22,8 @@ Writing Dockerfiles and related topics
 
 * All about CMD and ENTRYPOINT in your Dockerfile  https://container.training/intro-selfpaced.yml.html#181
 
+* Container Labels  http://label-schema.org/rc1/
+
 
 
 
