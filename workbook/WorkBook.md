@@ -578,20 +578,26 @@ CMD "/bin/sh", "-i"
 This docker file is very simple, but does include the the important
 commands you will in most files
 
-    a. The `FROM` directive is the base image we are building on
-    
-    b. `LABEL` inserts information in the image that can be retrieved with the `docker image inspect ...` command.
-    These two examples are the very bare minimum expected in an image
-    
-    c. The `RUN` command executes Linux shell commands (e.g. package management)
-    
-    d. `COPY` transfers files from the build context (the directory listed as the end of the `docker build` command)
-    into the image.
-    
-    e. The `ENTRYPOINT` (or `CMD`) entry defines the command that will be run (by default) when the container starts.
+1.  The `FROM` directive is the base image we are building on
+
+2.  `LABEL` inserts information in the image that can be retrieved with
+    the `docker image inspect ...` command. These two examples are the
+    very bare minimum expected in an image
+
+3.  The `RUN` command executes Linux shell commands (e.g. package
+    management)
+
+4.  `COPY` transfers files from the build context (the directory listed
+    as the end of the `docker build` command) into the image.
+
+5.  The `ENTRYPOINT` (or `CMD`) entry defines the command that will be
+    run (by default) when the container starts.
+
+<!-- end list -->
 
 2.  Create a new empty directory that will contain **only** the files
     needed to build your container e.g. `mkdir luaV2`
+
 3.  At run time we want a .profile file that will set up the correct lua
     version depending on the environment variable `$LUA_VERSION`.
 
