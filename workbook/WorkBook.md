@@ -492,199 +492,193 @@ configures the Lua version we need when the container starts. This
 configuration takes place in the developer’s login profile, so the when
 the container starts the shell must start as a login shell.
 
-We can see this quite simply by running the image as
+We can see this by running the image as
     follows
 
     docc run -rm -it -e "LUA_VERSION=5.2" --name myLuaDev alecthegeek/luadev2:latest
-    ``
-    
-    Type `lua -v` at the container to see th currently active version, and then `exit`
-    
-    
-    ### Task 12. Container logs
-    
-    * Tidy up from previous activities `docc rm -f myApline`
-    * Start an image
 
-docker container run -d –name myAlpine alpine /bin/sh -c ‘while echo $((
-i += 1)) ; do sleep 5 ; done’
+Type `lua -v` at the container to see the currently active version, and
+then `exit`
 
-``` 
+### Task 12. Container logs
 
-This container will keep going "forever", printing out integers every five seconds to
-the container standard out (`stdout`).
+  - Tidy up from previous activities `docc rm -f myApline`
+  - Start an
+    image
 
-But we started the container in detached mode (`-d` option), so we can't see the logs.
+<!-- end list -->
 
-But we can see the log output with the `docker container logs` command, .e.g.
-```
+    docker container run -d --name myAlpine alpine /bin/sh -c 'while echo $(( i += 1)) ; do sleep 5 ; done'
 
-docc logs –follow myAlpine
+This container will keep going “forever”, printing out integers every
+five seconds to the container standard out (`stdout`).
 
-``` 
+But we started the container in detached mode (`-d` option), so we can’t
+see the logs.
 
-NOTE: Docker expects containers to write log messages to stdout or stderr.
+But we can see the log output with the `docker container logs` command,
+.e.g.
 
-It's a common pattern for the last command in a Docker startup script
-(started by the CMD or ENTRYPOINT entries)
-to connect the application log to stdout after starting the main container process.
- 
+    docc logs --follow myAlpine
+
+NOTE: Docker expects containers to write log messages to stdout or
+stderr.
+
+It’s a common pattern for the last command in a Docker startup script
+(started by the CMD or ENTRYPOINT entries) to connect the application
+log to stdout after starting the main container process.
+
 ## Creating our own custom Docker images
 
-There are lots and lots of Docker images around the Internet. But sometimes you need something
-different. Let's build our own images
+There are lots and lots of Docker images around the Internet. But
+sometimes you need something different. Let’s build our own images
 
 ### Task 13. Building Images
 
-Let's build the image from task  Task 11
+Let’s build the image from task Task 11
 
-to the last three major versions of Lua.
-We can create one by building
-our own image and then select the Lua version we need when we start the container.
+to the last three major versions of Lua. We can create one by building
+our own image and then select the Lua version we need when we start the
+container.
 
 The example files for this activity are located in `FileSetB`.
 
-1. Create a dockerfile, you could use the default name (`Dockerfile`), but I'll use the name `lua.dockerfile`
-(using the `.dockerfile` suffix convention is always recommended) with the following contents
-```
+1.  Create a dockerfile, you could use the default name (`Dockerfile`),
+    but I’ll use the name `lua.dockerfile` (using the `.dockerfile`
+    suffix convention is always recommended) with the following contents
 
-FROM
-alpine:latest
+<!-- end list -->
 
-# Build this image with “docker image build -f lua.dockerfile –tag luadev .”
-
-# then run with “docker container run –rm -it –name myLuadev luadev”
-
-LABEL maintainer “Alec Clews <alecclews@gmail.com>” LABEL description
-“Linux with Lua”
-
-# RUN apk add –update lua-dev luarocks expat-dev gcc libc-dev
-
-RUN apk add –update lua-dev luarocks
-
-RUN ln /usr/bin/luarocks-5.1 /usr/bin/luarocks
-
-# RUN luarocks install luaxmlrpc mqtt
-
-RUN luarocks install LuaSocket PenLight mqtt
-
-RUN (echo password; echo password) | adduser -h code developer
-
-USER developer:developer
-
-CMD “/bin/sh”, “-i”
-
-``` 
+    FROM alpine:latest
+    
+    # Build this image with "docker image build -f lua.dockerfile  --tag luadev ."
+    # then run with "docker container run --rm -it --name myLuadev luadev"
+    
+    LABEL maintainer  "Alec Clews <alecclews@gmail.com>"
+    LABEL description "Linux with Lua"
+    
+    # RUN apk add --update lua-dev luarocks expat-dev gcc libc-dev 
+    RUN apk add --update lua-dev luarocks
+    
+    
+    RUN ln /usr/bin/luarocks-5.1 /usr/bin/luarocks
+    
+    # RUN luarocks install luaxmlrpc  mqtt
+    RUN luarocks install LuaSocket PenLight mqtt
+    
+    RUN (echo password; echo password) | adduser -h code developer
+    
+    USER developer:developer
+    
+    CMD "/bin/sh", "-i"
 
     This docker file is very simple, but does include the the important commands you will in most files
-
+    
     a. The `FROM` directive is the base image we are building on
-
+    
     b. `LABEL` inserts information in the image that can be retrieved with the `docker image inspect ...` command.
     These two examples are the very bare minimum expected in an image
-
+    
     c. The `RUN` command executes Linux shell commands (e.g. package management)
-
+    
     d. `COPY` transfers files from the build context (the directory listed as the end of the `docker build` command)
     into the image.
-
+    
     e. The `ENTRYPOINT` (or `CMD`) entry defines the command that will be run (by default) when the container starts.
 
-    
-2. Create a new empty directory that will contain **only** the files needed to build your container e.g. `mkdir luaV2`
-3. At run time we want a .profile file that will set up the correct lua version depending on the
-environment variable `$LUA_VERSION`.
+2.  Create a new empty directory that will contain **only** the files
+    needed to build your container e.g. `mkdir luaV2`
+3.  At run time we want a .profile file that will set up the correct lua
+    version depending on the environment variable `$LUA_VERSION`.
 
-That file needs to be in the `luav2` directory
-4. Now build `docker image build -f luaV2.dockerfile  --tag luadev:0.1 luadevContext`
-5. Use the `docker image inspect ...` to verify the value of the labels `maintainer` and `description`
-6. Test the image with `docker container run --rm -it -v $PWD/luaCode:/code -e "LUA_VERSION=5.2" --name myLuaDev luadev:0.1 `
+That file needs to be in the `luav2` directory 4. Now build `docker
+image build -f luaV2.dockerfile --tag luadev:0.1 luadevContext` 5. Use
+the `docker image inspect ...` to verify the value of the labels
+`maintainer` and `description` 6. Test the image with `docker container
+run --rm -it -v $PWD/luaCode:/code -e "LUA_VERSION=5.2" --name myLuaDev
+luadev:0.1`
 
-
-So you created a custom Docker image for your specific requirements which you can run whenever you need it.
+So you created a custom Docker image for your specific requirements
+which you can run whenever you need it.
 
 There are a few things that are not optimal with this build
 
-1. It uses the Lua versions supplied in the Alpine package repo, which is probably not the one we need
-2. We will need to add some additional Lua libraries to do any useful work
-3. Everything is done under the root account
+1.  It uses the Lua versions supplied in the Alpine package repo, which
+    is probably not the one we need
+2.  We will need to add some additional Lua libraries to do any useful
+    work
+3.  Everything is done under the root account
 
 ### Task 14. Images and Docker files on Docker Hub
 
-Browse [Docker Hub](https://hub.docker.com/) were you can find lots of pre-build images ready for you to use.
+Browse [Docker Hub](https://hub.docker.com/) were you can find lots of
+pre-build images ready for you to use.
 
-You can search for images that have Lua and look at the Dockerfile used to create the image.
-For example this [Dockerfile](https://hub.docker.com/r/abaez/lua/~/dockerfile/)
-by [Alejandro Baez](https://github.com/abaez) will build Lua
-from source, which is a common pattern when creating images.
-
+You can search for images that have Lua and look at the Dockerfile used
+to create the image. For example this
+[Dockerfile](https://hub.docker.com/r/abaez/lua/~/dockerfile/) by
+[Alejandro Baez](https://github.com/abaez) will build Lua from source,
+which is a common pattern when creating images.
 
 ### Task 15. Using ARG during Docker build
 
-We already looked at how to use environment values in a running container via the `-e` option.
+We already looked at how to use environment values in a running
+container via the `-e` option.
 
-It's also possible to pass configuration values to an image at build time. Let's modify our previous
-Lua development environment. Instead of passing on the required Lua version at run time, we'll
-pass it in at build time and create an image with only the single required version of LUA
+It’s also possible to pass configuration values to an image at build
+time. Let’s modify our previous Lua development environment. Instead of
+passing on the required Lua version at run time, we’ll pass it in at
+build time and create an image with only the single required version of
+LUA
 
-There is an example Docker file, `luadev3.dockerfile` which expects a Lua version
-string at build time. We can then reference this as a environment variable during the
-Docker build process. **But** the value of `{LUA_VERSION}` is not available to the Docker
-container at run time.
+There is an example Docker file, `luadev3.dockerfile` which expects a
+Lua version string at build time. We can then reference this as a
+environment variable during the Docker build process. **But** the value
+of `{LUA_VERSION}` is not available to the Docker container at run time.
 
-You can use the this Docker file to experiment. Build it with
-```
+You can use the this Docker file to experiment. Build it
+    with
 
-docker image build -f luaV3.dockerfile –build-arg LUA\_VERSION=5.2 –tag
-luadev3 .
+    docker image build -f luaV3.dockerfile --build-arg LUA_VERSION=5.2 --tag luadev3 .
 
-``` 
+and then verify that the correct version has been configured with
 
-and then verify that the correct version has been configured with 
-```
+    docker container run --rm -it --name myLuadev luadev3 lua -v
 
-docker container run –rm -it –name myLuadev luadev3 lua -v
+### Task 16. Tagging builds and pushing to Docker Hub
 
-``` 
-
-### Task 16. Tagging builds and pushing to Docker Hub 
-
-
-TIP: GitLab provides Docker private registry services for free https://docs.gitlab.com/ee/user/project/container_registry.html
-
+TIP: GitLab provides Docker private registry services for free
+https://docs.gitlab.com/ee/user/project/container\_registry.html
 
 ### Task 17. Tagging builds and pushing to other registries
 
-As previously mentioned there are other alternatives to Docker Hub.
-For instance GitLib provide free of cost Docker registries on both
-public and private projects (projects correspond to Git repositories).
+As previously mentioned there are other alternatives to Docker Hub. For
+instance GitLib provide free of cost Docker registries on both public
+and private projects (projects correspond to Git repositories).
 
-For example
-```
+For
+    example
 
-docker run -it –rm –name mySQLite
-registry.gitlab.com/alecthegeek/dockerimages/sqlite:0.1
+    docker run -it --rm --name mySQLite registry.gitlab.com/alecthegeek/dockerimages/sqlite:0.1
 
-``` 
-
-There can be variations on the way that different registries specify the name space
-containing the Docker image.
+There can be variations on the way that different registries specify the
+name space containing the Docker image.
 
 ### Task 18. Using ARG and ENV together during Docker build
 
-
 By default the value of any build args (ARG in the dockerfile) do not
-make it into the container runtime (although can find them with `docker container inspect`)
+make it into the container runtime (although can find them with `docker
+container inspect`)
 
-However we can create ENV values during the build which will appear in the
-container's environment.
+However we can create ENV values during the build which will appear in
+the container’s environment.
 
 TIP: ENV values can be set from ARG values. For example
-```
 
-ARG CONFIG\_VER=PROD ENV CONFIG\_VER ${CONFIG\_VER} \# Now the
-environment string CONFIG\_VER has the value supplied at build time or
-the value “PROD” \# inherited from the ARG setting \`\`\`
+    ARG CONFIG_VER=PROD
+    ENV CONFIG_VER ${CONFIG_VER}
+    # Now the environment string CONFIG_VER has the value supplied at build time or the value "PROD"
+    # inherited from the ARG setting
 
 Let’s go back to our original fancy Lua V2 development environment. We
 had multiple Lua versions installed and the default version was hard
