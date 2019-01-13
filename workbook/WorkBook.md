@@ -575,8 +575,9 @@ CMD "/bin/sh", "-i"
 
 ```
 
-    This docker file is very simple, but does include the the important commands you will in most files
-    
+This docker file is very simple, but does include the the important
+commands you will in most files
+
     a. The `FROM` directive is the base image we are building on
     
     b. `LABEL` inserts information in the image that can be retrieved with the `docker image inspect ...` command.
