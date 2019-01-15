@@ -4,7 +4,7 @@
 
 # Docker Workbook
 
-Publication Date: 13-Jan-2019
+Publication Date: 15-Jan-2019
 
 You can find up to date versions of this workbook and supporting
 material at https://github.com/alecthegeek/DockerSimpleDemo
@@ -227,10 +227,10 @@ In both cases the state should be `run`
   - What is the state? Run the two commands (`inspect` and `ls`) we ran
     previously. We get different results
 
-  - Try the `-a` option on `docc ls`, i.e. `docc ls -a` and we can see
+  - Try the `-a` option on `docc ls`, i.e. `docc ls -a` and we can see
     the stopped container.
 
-So generally always use the `-a` option to `ls`, i.e. `docc ls -a`.
+So generally always use the `-a` option to `ls`, i.e. `docc ls -a`.
 
 Why doesn’t the container just vanish when we stop it? There are a few
 useful things we can do with a stopped container:
@@ -390,7 +390,7 @@ work without change.
 So let’s use a very simple Lua development environment and start coding.
 
 1.  On your work station operating system create a development
-    directory, e.g. `mkdir luaCode`
+    directory, e.g. `mkdir luaCode`
 
 2.  Copy some Lua code into your new directory (this has already been
     done in the supplied examples, so if you are in the root of the
@@ -567,9 +567,13 @@ RUN ln /usr/bin/luarocks-5.1 /usr/bin/luarocks
 # RUN luarocks install luaxmlrpc  mqtt
 RUN luarocks install LuaSocket PenLight mqtt
 
+# Create a user account inside the container
 RUN (echo password; echo password) | adduser -h code developer
 
+# make the new user the default user when the container start
 USER developer:developer
+
+# Add in the 
 
 CMD "/bin/sh", "-i"
 
@@ -596,7 +600,7 @@ commands you will in most files
 <!-- end list -->
 
 2.  Create a new empty directory that will contain **only** the files
-    needed to build your container e.g. `mkdir luaV2`
+    needed to build your container e.g. `mkdir luaV2`
 
 3.  At run time we want a .profile file that will set up the correct lua
     version depending on the environment variable `$LUA_VERSION`.
@@ -696,3 +700,55 @@ coded in the `.profile` file. Let’s allow the default version to be
 configured at build time
 
 ### Task 19. Tying it all together with Docker Compose
+
+**NOTE**: You are not expected to carry out this task as part of the
+workshop. Running this service pulls down a few different Docker images.
+You should wait until you have a reasonable internet connection before
+trying this for yourself.
+
+`docker-compose` it a Docker provided tool that builds, provisions and
+starts the images that are required to create a service.
+
+Note: `docker-compose` can be be considered as high level wrapper around
+the various `docker ...` commands. You should be familiar with how they
+work before you start using `docker-compose` in earnest. Also Do not
+confuse `docker-compose` with container-orchestration tools such as
+Kubernetes.
+
+The details of docker-compose are beyond the scope of this workshop, but
+a short demonstration might be useful.
+
+This demonstration is taken from the “Docker
+Mastery(http://dockermastery.com/)” course by @brettfisher. Running it
+is very simple:
+
+1.  Before you start make sure there is no service currently running on
+    port 80 (e.g. `netstat -tuplen`)
+
+2.  Download the Docker Compose YAML
+    file(https://github.com/BretFisher/udemy-docker-mastery/blob/master/compose-sample-1/compose-3.yml)
+    into a directory (`/tmp` will
+    do)
+
+<!-- end list -->
+
+    wget -P /tmp https://raw.githubusercontent.com/BretFisher/udemy-docker-mastery/master/compose-sample-1/compose-3.yml
+
+3.  Run the command `docker-compose -f /tmp/compose-3.yml up`
+
+4.  Once the messages stop streaming past on your terminal open the URL
+    `http://0.0.0.0`
+
+5.  When you have finished playing with the Ghost platform you can close
+    the service with `docker-compose -f /tmp/compose-3.yml down` in a
+    different terminal (or hit `<ctrl>-c` in the terminal running
+    `docker-compose`).
+
+So with a single YAML file we have provisioned and published a web
+application with
+
+1.  A persistent configuration file, supplied on a bind mount
+2.  Server via a MYSQL database cluster
+
+Note however that there is no persistent storage volumes for the
+database.
