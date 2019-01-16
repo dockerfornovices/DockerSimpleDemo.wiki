@@ -367,6 +367,8 @@ You can also test the API with a browser on the same URL.
 
 Extra Bonus – skip on 1st reading.
 
+<!-- #TODO Make sure the URL link works after code merge -->
+
 The `api-server` has some extra Docker magic in the
 Dockerfile(https://github.com/alecthegeek/DockerSimpleDemo/blob/lca2019/FileSetA/Dockerfile\#L20)
 to create a container health check. You can see the current health of
@@ -688,24 +690,85 @@ and then verify that the correct version has been configured with
 
 ### Task 16. Tagging builds and pushing to Docker Hub
 
+Note: If short of time consider skipping this task
+
+Every Docker image can be identified by a sha1 hash, which can be handy,
+but is not very user friendly. To see the sha1 ID of an image use the
+`doci ls` command.
+
+As well as the ID, images can be tagged with “aliases”. The term aliases
+is not generally used, but the commonnly use term tag is misleading as
+it is a specific sub field of the alias. Let’s look at an example
+
+  - Create a local image
+
+<!-- end list -->
+
+    doci build -f FileSetB/luaDev/lua.dockerfile -t myimage:0.1 .
+    doci ls
+
+and see something
+    like
+
+    REPOSITORY                                 TAG                 IMAGE ID            CREATED             SIZE
+    myimage                                    0.1                 7a1a8dbdbcfd        3 minutes ago       4.7MB
+
+As you can see the alias consists of two fields, the **repository** and
+**tag**
+
+we can run a container from the image
+
+    docc run --rm -it myimage:0.1 /usr/bin/lua -v
+
+However the second reason for using an alias is to push and pull images
+to and from Docker registry over the network.
+
+I have an account on Docker Hub called alecthegeek and I can push this
+image
+
+1.  Give the image the correct alias that includes my account name
+2.  Push using the new alias
+
+As images can have multiple aliases we don’t need to rebuilt
+
+    doci tag myimage:0.1  alecthegeek/myimage:0.1
+
+Notice how the in both cases it’s the same image (look at the ID), but
+shows up for each
+    alias.
+
+    REPOSITORY                                 TAG                 IMAGE ID            CREATED             SIZE
+    alecthegeek/myimage                        0.1                 7a1a8dbdbcfd        17 minutes ago      4.7MB
+    myimage                                    0.1                 7a1a8dbdbcfd        17 minutes ago      4.7MB
+
+I can now push this image to Docker Hub, assuming I already have an
+account
+
+2.  At the Docker command line
+    
+    \``docker login doci push alecthegeek/myimage:0.1`
+
+Docker Hub is not the only registry you can use. You just need to add
+extra information to the alias to reference different providers
+(including your own private local registries).
+
 TIP: GitLab provides Docker private registry services free of cost. See
 <https://docs.gitlab.com/ee/user/project/container_registry.html>
 
-### Task 17. Tagging builds and pushing to other registries
-
-As previously mentioned there are other alternatives to Docker Hub. For
-instance GitLib provide free of cost Docker registries on both public
-and private projects (projects correspond to Git repositories).
-
-For
-    example
+For example you download one my images from the GitLab registry as
+follows
 
     docker run -it --rm --name mySQLite registry.gitlab.com/alecthegeek/dockerimages/sqlite:0.1
 
 There can be variations on the way that different registries specify the
-name space containing the Docker image.
+name space containing the Docker image, but the basic layout is as
+follows:
 
-### Task 18. Using ARG and ENV together during Docker build
+<host-name>\<:port-number\></namespace>/<repo-name>:<tag>
+
+everything but the repo-name will default.
+
+### Task 17. Using ARG and ENV together during Docker build
 
 By default the value of any build args (ARG in the dockerfile) do not
 make it into the container runtime (although can find them with `docker
@@ -726,7 +789,7 @@ had multiple Lua versions installed and the default version was hard
 coded in the `.profile` file. Let’s allow the default version to be
 configured at build time
 
-### Task 19. Tying it all together with Docker Compose
+### Task 18. Tying it all together with Docker Compose
 
 **NOTE**: You are not expected to carry out this task as part of the
 workshop. Running this service pulls down a few different Docker images.

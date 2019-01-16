@@ -22,6 +22,5 @@
   * [Task 14. Images and Docker files on Docker Hub](#task-14-images-and-docker-files-on-docker-hub)
   * [Task 15. Using ARG during Docker build](#task-15-using-arg-during-docker-build)
   * [Task 16. Tagging builds and pushing to Docker Hub](#task-16-tagging-builds-and-pushing-to-docker-hub)
-  * [Task 17. Tagging builds and pushing to other registries](#task-17-tagging-builds-and-pushing-to-other-registries)
-  * [Task 18. Using ARG and ENV together during Docker build](#task-18-using-arg-and-env-together-during-docker-build)
-  * [Task 19. Tying it all together with Docker Compose](#task-19-tying-it-all-together-with-docker-compose)
+  * [Task 17. Using ARG and ENV together during Docker build](#task-17-using-arg-and-env-together-during-docker-build)
+  * [Task 18. Tying it all together with Docker Compose](#task-18-tying-it-all-together-with-docker-compose)
