@@ -291,7 +291,7 @@ the container removed. You can verify this with the `inspect` and `ls
 
 TIP: After stopping a container with `docc stop ...` you can (usually)
 use `docc start ...` to make it active again. However if the container
-stopped because of a problem then `start` will often not work.
+stopped because of a problem then `start` will not work.
 
 ## Containers communicating with the outside world
 
@@ -311,9 +311,9 @@ Note the files for this task are located in the subdirectory `FileSetA`.
 The files are not needed to complete the task, but are provided for
 later reference.
 
-During this workshop we don’t have time to cover Docker
-networking(https://docs.docker.com/network/), but it’s important to have
-a basic understanding of how to use port mapping.
+During this workshop we don’t have time to cover [Docker
+networking](https://docs.docker.com/network/), but it’s important to
+have a basic understanding of how to use port mapping.
 
 Port Mapping allows a container to expose a network end point by
 publishing an IP port on the Docker container to a port on the Docker
@@ -323,11 +323,11 @@ I’ve created a simple Docker image that runs a Go API server.
 
 (Side Note: the Dockefile for this example shows how to use
 
-1.  The multi stage
-    builds(https://docs.docker.com/develop/develop-images/multistage-build/)
+1.  The [multi stage
+    builds](https://docs.docker.com/develop/develop-images/multistage-build/)
     to substantially reduce the final image size
 2.  A
-    HEALTHCHECK(https://docs.docker.com/engine/reference/builder/\#healthcheck)
+    [HEALTHCHECK](https://docs.docker.com/engine/reference/builder/#healthcheck)
     command)
 
 The API server code responds to API calls on port 8080. So we can get an
