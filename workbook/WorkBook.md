@@ -4,7 +4,7 @@
 
 # Docker Workbook
 
-Publication Date: 15-Jan-2019
+Publication Date: 16-Jan-2019
 
 You can find up to date versions of this workbook and supporting
 material at https://github.com/alecthegeek/DockerSimpleDemo
@@ -126,7 +126,8 @@ box”.
 TIP: Alpine Linux is a very small and useful Linux distro. However if it
 is too limited for your needs and you want to use Debian then consider
 using a `*slim` tag. For instance `docker container run
-debian:testing-slim` will pull down 27Mb compared to 49Mb for `testing`.
+debian:testing-slim` will pull down 27Mb compared to 49Mb for the
+`testing` tag.
 
 #### Task 3.1. Run an image not pulled into the local cache?
 
@@ -190,11 +191,11 @@ It’s tedious to keep typing `docker container ...` and `docker image
 
 The rest of these examples assume you have created these aliases.
 
-## Container life cycle
+## Basic container life cycle
 
 ### Task 5. Run state
 
-  - Tidy up from last exercise
+  - Tidy up from last task
     
         docc rm -f myApline
 
@@ -208,8 +209,9 @@ The rest of these examples assume you have created these aliases.
         with
     
         docc run -d --name myAlpine alpine /bin/sh -c 'while echo $(( i += 1)) ; do sleep 5 ; done'
-
-What is the state of the container?
+    
+    This image will keep running in detached mode, printing out integers
+    to stdout every five seconds. What is the state of the container?
 
   - Run the commands
     
@@ -308,10 +310,10 @@ interesting result by running the API server in a container, on our
 local workstation, and then hitting the server with HTML GET request on
 the correct URL. For example
 
-Pull and run the API container as follows
+Pull and run the API container as
+    follows
 
-`docker container run -p 8089:8000 --rm -d --name myAPIserver
-alecthegeek/api-server:latest`
+    docc run -p 8089:8000 --rm -d --name myAPIserver alecthegeek/api-server:latest
 
 The Docker engine exposes the API on port 8000.
 
@@ -400,7 +402,7 @@ So let’s use a very simple Lua development environment and start coding.
     development environment) with the `--mount`
         parameter
     
-        docker container run --rm -it --mount type=bind,source=$PWD/FileSetB/luaCode,destination=/code --name myLuadev alecthegeek/lua-dev:latest
+        docc run --rm -it --mount type=bind,source=$PWD/FileSetB/luaCode,destination=/code --name myLuadev alecthegeek/lua-dev:latest
 
 4.  On your workstation (not in your container) start up your favourite
     code editor so you edit the Lua code in `FileSetB/luaCode`
@@ -439,9 +441,9 @@ that inside the SQLite command processor instead.
 1.  First let’s just confirm what happens when we don’t use
         volumes
     
-        docker container run --rm -it alecthegeek/sqlite:0.1 'create table t1  (c1 varchar(20));'
+        docc run --rm -it alecthegeek/sqlite:0.1 'create table t1  (c1 varchar(20));'
         
-        docker container run --rm -it alecthegeek/sqlite:0.1 'insert into t1 values ('hello');'
+        docc run --rm -it alecthegeek/sqlite:0.1 'insert into t1 values ('hello');'
     
     We’ve run the container twice, once to create a table and then again
     to insert data. But the changes are thrown away each time the
@@ -508,7 +510,7 @@ then `exit`
 
 <!-- end list -->
 
-    docker container run -d --name myAlpine alpine /bin/sh -c 'while echo $(( i += 1)) ; do sleep 5 ; done'
+    docc run -d --name myAlpine alpine /bin/sh -c 'while echo $(( i += 1)) ; do sleep 5 ; done'
 
 This container will keep going “forever”, printing out integers every
 five seconds to the container standard out (`stdout`).
