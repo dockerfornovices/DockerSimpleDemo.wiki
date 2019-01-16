@@ -51,7 +51,9 @@ Note: The material will be merged to the master branch soon.
 
 Command to run:
 
-`docker image pull alpine:latest`
+```
+docker image pull alpine:latest
+```
 
 This will download the official image for [[Alpine Linux]](https://alpinelinux.org/)
 from [[Docker Hub]](https://hub.docker.com/),
@@ -74,7 +76,9 @@ your purposes, or specify a different tag.
 
 Command to run:
 
-`docker image inspect alpine|less`
+```
+docker image inspect alpine|less
+```
 
 There is a lot of information, so it can be confusing,
 but as an example look for the values for `Cmd` and `Env` metadata.
@@ -87,9 +91,12 @@ of the way that images are build up from layers. The commands below resolve this
 
 Some handy versions of the inspect command
 
-`docker image inspect alpine --format '{{.ContainerConfig.Cmd}}'`
+```
+docker image inspect alpine --format '{{.ContainerConfig.Cmd}}'
+docker image inspect alpine --format '{{.ContainerConfig.Env}}'
+```
 
-`docker image inspect alpine --format '{{.ContainerConfig.Env}}'`
+More on the `inspect` command later on.
 
 [###] m4_ExNumber. Run a container
 
@@ -116,7 +123,7 @@ but be aware that your favourite advanced sheel features may not the available "
 TIP: Alpine Linux is a very small and useful Linux distro. However if it is too limited for
 your needs and you want to use Debian then consider using a `*slim` tag. For instance 
 `docker container run debian:testing-slim` will pull down 27Mb compared to 49Mb for
-`testing`.
+the `testing` tag.
 
 [####] m4_ExNumberNoBump.1. Run an image not pulled into the local cache?
 
@@ -140,51 +147,36 @@ Note: This task should be skipped if short of time.
 If the image is not in our local cache then it will get automatically downloaded,
 in simple development environments we don't often use `docker image pull ...`
 
-[###] m4_ExNumber. Start a container & look inside
+[###] m4_ExNumber. Stop a container
 
-* Make sure the container does not exist with
+Note: We will look at the lifecycles of containers in the next section. For now let's just shut
+down the running container called `myAlpine`.
 
-    ```
-    docker container rm -f myAlpine
-    ```
-    
-    (assuming you started the container with the option `--name myAlpine`)
 
-* Run the container in interactive mode
+* Stop the container with
 
     ```
-    docker container run -it --name myAlpine alpine
+    docker container stop myAlpine
     ```
 
-* At the container shell prompt type `exit`
-
-* What is the state of our container? Running the command
-
-    ```
-    docker container ls
-    ```
-    
-    apparently shows no container, except that is not true
-
-* Try the `-a` (all) flag, as follows
+* The container still exists and could be restarted if needed. You can see this with
 
     ```
     docker container ls -a
     ```
     
-    Our container exited as soon as we typed `exit` at the shell prompt
-
-* Let's move the container to the run state with
+    or
 
     ```
-    docker container start  myAlpine
+    docker container ps -a
     ```
 
-* Now, in another terminal session, inspect the running container with
+* Remove the container with
 
     ```
-    docker container inspect myAlpine|less
+    docker container rm myAlpine
     ```
+    
 
 It's tedious to keep typing `docker container ...` and `docker image ...`
 so let's make life easier with some aliases.
@@ -196,15 +188,16 @@ alias docc="docker container"
 
 The rest of these examples assume you have created these aliases.
 
-[##] Container life cycle
+[##] Basic container life cycle
 
-[###] m4_ExNumber.  Run state
+[###] m4_ExNumber. Run state
 
-* Tidy up from last exercise
+* Tidy up from last task, just in case.
 
     ```
     docc rm -f myApline
     ```
+    Note: Use the `-f` option with care.
 
 * Let's see what's running
 
@@ -219,7 +212,7 @@ The rest of these examples assume you have created these aliases.
     ```
     docc run -d --name myAlpine alpine /bin/sh -c 'while echo $(( i += 1)) ; do sleep 5 ; done'
     ```
-
+    This image will keep running in detached mode, printing out integers to stdout every five seconds.
 What is the state of the container?
 
 * Run the commands
@@ -250,15 +243,48 @@ Why doesn't the container just vanish when we stop it?
 There are a few useful things we can do with a stopped container:
 
 * Access the contents of the container's modified file system. For example see the `docker container export` command.
-* Look at the logs `docc logs myAlpine`
-* Restart the container with `docc start myAlpine`
-* Attach to the container and see the terminal output. `docc attach myAlpine` (hit Ctrl-C when finished)
+* Look at the logs `docc logs ...`
+* Restart the container with `docc start ...`
+* Attach to the container and see the terminal output with
+`docc attach ....`
 
-[###] m4_ExNumber.  Remove the container
+
+Let's try some of those things on our stopped container
+
+
+[###] m4_ExNumber. Start a stopped container
+
+
+```
+docc start -it myAlpine
+```
+
+This time we used the `-it` option to attach the container to our terminal.
+
+Now switch to second teminal and see the state of the container low 
+
+```
+docc inspect --format {{.State.Status}} myAlpine
+```
+
+We can even execute a new process in the container.
+
+```
+docc exec myAlpine /bin/sh
+```
+
+Type exit when you bored
+
+TIP: After stopping a container with `docc stop ...` you can (usually) use `docc start ...` to make it active again.
+However if the container stopped because of a problem then `start` will not work. 
+
+[###] m4_ExNumber. Remove the container
 
 Now let's really get rid of the container
 
-`docc rm -f myAlpine`
+```
+docc rm -f myAlpine
+```
 
 Now `docc ls -a` and `docc inspect myAlpine` show the container really has gone.
 __This includes any changes the container made to the file system__,
@@ -267,18 +293,17 @@ because container file systems are not persistent.
 TIP: One we are happy we don't need to access to the container after it's stopped
 we can pass the `--rm` option to `docc run ...`. For example
 
-`docc run -d --rm --name myAlpine alpine`
+```
+docc run -d --rm --name myAlpine alpine
+```
 
 The container has no command to run so it should exit immediately and the container removed.
 You can verify this with the `inspect` and `ls -a` commands
 
-TIP: After stopping a container with `docc stop ...` you can (usually) use `docc start ...` to make it active again.
-However if the container stopped because of a problem then `start` will often not work. 
-
 [##] Containers communicating with the outside world
 
-Because containers are isolated and changes made to the container file system
-are temporary Docker needs to provide specific ways to get information into out of
+Because containers are isolated, and any changes made to the container file system
+are temporary, Docker needs to provide specific ways to get information into and out of
 containers at run time. Broadly these are:
 
 * Publishing Network Ports
@@ -294,7 +319,7 @@ The files are not needed to complete the task, but are provided for later
 reference.
 
 During this workshop we don't have time to cover
-[Docker networking](https://docs.docker.com/network/), but
+[[Docker networking]](https://docs.docker.com/network/), but
 it's important to have a basic understanding of how to use port mapping.
 
 Port Mapping allows a container to expose a network end point by publishing
@@ -303,31 +328,27 @@ An example should help make this clear
 
 I've created a simple Docker image that runs a Go API server.
 
-(Side Note: the Dockefile for this example shows how to use
 
-1. The  [multi stage builds](https://docs.docker.com/develop/develop-images/multistage-build/)
-to substantially reduce the final image size
-2. A [HEALTHCHECK](https://docs.docker.com/engine/reference/builder/#healthcheck) command)
-
-The API server code responds to API calls on port 8080.
+The API server code responds to API calls on port 8000.
 So we can
 get an interesting result by running the API server in a container, on our local
 workstation, and then hitting the server with HTML GET request on the correct URL. For example
 
 Pull and run the API container as follows
 
-`docker container run -p 8089:8000 --rm -d --name myAPIserver alecthegeek/api-server:latest`
+```
+docc run -p 8089:8000 --rm -d --name myAPIserver alecthegeek/api-server:latest
+```
 
-The Docker engine exposes the API on port 8000.
+The Docker engine exposes the API on port 8089 on the **host** interface.
 
-The `-p` option maps the container port to port 8000 on the host interfaces
-(use IP address 0.0.0.0. which is everyone network interface on the system).
+The `-p` option maps the **host** port 8089 to **container** port 8000.
+(use IP address 0.0.0.0. which is every network interface on the system).
 
 Generally when we are mapping a container resource
 (e.g. a tcp port  using `-p`, or a storage volume using `-v`)
-to an external entity the external description comes first, then a `:` followed by the
-container resource. I remember the correct order with "external thing -> internal thing"
-
+to an external entity the external description is on the left, then a `:` followed by the
+container resource.
 
 Test this by running curl or your browser against the url `http://0.0.0.0:8089/people`.
 For example with curl
@@ -349,12 +370,23 @@ You can also test the API with a browser on the same URL.
 
 Extra Bonus -- skip on 1st reading.
 
+<!-- #TODO Make sure the URL link works after code merge -->
+
+
+Side Note for later consumption: the Dockefile for this example has a couple of more advanced features.
+
+1. The  [[multi stage builds]](https://docs.docker.com/develop/develop-images/multistage-build/)
+to substantially reduce the final image size
+
+2. A [[HEALTHCHECK]](https://docs.docker.com/engine/reference/builder/#healthcheck) command.
 The `api-server` has some extra Docker magic in the
-[Dockerfile](https://github.com/alecthegeek/DockerSimpleDemo/blob/lca2019/FileSetA/Dockerfile#L20)
+[[Dockerfile]](https://github.com/alecthegeek/DockerSimpleDemo/blob/lca2019/FileSetA/Dockerfile#L20)
 to create a container health check. You can see the current health
 of the container with the `inspect` command. For instance
 
-`docc inspect --format '{{.State.Health.Status}}' myAPIserver
+```
+docc inspect --format '{{.State.Health.Status}}' myAPIserver
+```
 
 [###] A note about Bind Mounts and Volumes
 
@@ -377,10 +409,11 @@ systems.
 but the `--mount` option is now the preferred option.
 
     "Tip: New users should use the --mount syntax.
-    Experienced users may be more familiar with the -v or --volume syntax,
-    but are encouraged to use --mount, because research has shown it to be easier to use."
+    Experienced users may be more familiar with the "-v"
+    or "--volume" syntax, but are encouraged to use "
+    --mount", because research has shown it to be easier to use."
 
-[[The Docker Docs website]](https://docs.docker.com/storage/bind-mounts/#choosing-the--v-or---mount-flag)
+from the [[The Docker Docs website]](https://docs.docker.com/storage/bind-mounts/#choosing-the--v-or---mount-flag)
 
 We will use the `--mount` option in the following examples, but you will still frequently see the `-v` (`--volume`)
 option used.
@@ -404,7 +437,7 @@ if you are in the root of the project repo the following commands should work "a
 with the `--mount` parameter
 
     ```
-    docker container run --rm -it --mount type=bind,source=$PWD/FileSetB/luaCode,destination=/code --name myLuadev alecthegeek/lua-dev:latest
+    docc run --rm -it --mount type=bind,source=$PWD/FileSetB/luaCode,destination=/code --name myLuadev alecthegeek/lua-dev:latest
     ```
 
 4. On your workstation (not in your container) start up your favourite code editor so you edit the Lua code
@@ -442,9 +475,9 @@ but if a string is supplied it will execute that inside the SQLite command proce
 1. First let's just confirm what happens when we don't use volumes
 
     ```
-    docker container run --rm -it alecthegeek/sqlite:0.1 'create table t1  (c1 varchar(20));'
+    docc run --rm -it alecthegeek/sqlite:0.1 'create table t1  (c1 varchar(20));'
 
-    docker container run --rm -it alecthegeek/sqlite:0.1 'insert into t1 values ('hello');'
+    docc run --rm -it alecthegeek/sqlite:0.1 'insert into t1 values ('hello');'
     ```
 
     We've run the container twice, once to create a table and then again to insert data. But the changes are thrown
@@ -508,7 +541,7 @@ Type `lua -v` at the container to see the currently active version, and then `ex
 * Start an image
 
 ```
-docker container run -d --name myAlpine alpine /bin/sh -c 'while echo $(( i += 1)) ; do sleep 5 ; done'
+docc run -d --name myAlpine alpine /bin/sh -c 'while echo $(( i += 1)) ; do sleep 5 ; done'
 ```
 
 This container will keep going "forever", printing out integers every five seconds to
@@ -619,29 +652,93 @@ and then verify that the correct version has been configured with
 docker container run --rm -it --name myLuadev luadev3 lua -v
 ```
 
-[###] m4_ExNumber. Tagging builds and pushing to Docker Hub 
+[###] m4_ExNumber. Tagging builds and pushing to Docker Hub
+
+Note: If short of time consider skipping this task
+
+Every Docker image can be identified by a sha1 hash, which can be handy, but is not very user friendly.
+To see the sha1 ID of an image use the `doci ls` command.
+
+As well as the ID, images can be tagged with "aliases". The term aliases is not generally used,
+but the commonnly use term tag is misleading as it is a specific sub field of the alias. Let's look at an example
+
+* Create a local image
+
+```
+doci build -f FileSetB/luaDev/lua.dockerfile -t myimage:0.1 .
+doci ls
+```
+and see something like
+
+```
+REPOSITORY                                 TAG                 IMAGE ID            CREATED             SIZE
+myimage                                    0.1                 7a1a8dbdbcfd        3 minutes ago       4.7MB
+```
+As you can see the alias consists of two fields, the **repository** and **tag**
+
+we can run a container from the image
+
+```
+docc run --rm -it myimage:0.1 /usr/bin/lua -v
+```
+
+However the second reason for using an alias is to push and pull images to and from
+Docker registry over the network.
+
+I have an account on Docker Hub called alecthegeek and I can push this image
+
+1. Give the image the correct alias that includes my account name
+2. Push using the new alias
+
+As images can have multiple aliases we don't need to rebuilt
+
+```
+doci tag myimage:0.1  alecthegeek/myimage:0.1
+```
+Notice how the in both cases it's the same image (look at the ID), but shows up for each alias.
+
+```
+REPOSITORY                                 TAG                 IMAGE ID            CREATED             SIZE
+alecthegeek/myimage                        0.1                 7a1a8dbdbcfd        17 minutes ago      4.7MB
+myimage                                    0.1                 7a1a8dbdbcfd        17 minutes ago      4.7MB
+```
+
+I can now push this image to Docker Hub, assuming I already have an account
+
+2. At the Docker command line
+
+    ```
+    docker login
+    doci push alecthegeek/myimage:0.1 
+    ``
 
 
-TIP: GitLab provides Docker private registry services for free https://docs.gitlab.com/ee/user/project/container_registry.html
+Docker Hub is not the only registry you can use. You just need to add extra information to the alias
+to reference different providers (including your own private local registries).
 
+TIP: GitLab provides Docker private registry services free of cost.
+See [[https://docs.gitlab.com/ee/user/project/container_registry.html]](https://docs.gitlab.com/ee/user/project/container_registry.html)
 
-[###] m4_ExNumber. Tagging builds and pushing to other registries
-
-As previously mentioned there are other alternatives to Docker Hub.
-For instance GitLib provide free of cost Docker registries on both
-public and private projects (projects correspond to Git repositories).
-
-For example
+For example you download one my images from the GitLab registry as follows
 
 ```
 docker run -it --rm --name mySQLite registry.gitlab.com/alecthegeek/dockerimages/sqlite:0.1
 ```
 
 There can be variations on the way that different registries specify the name space
-containing the Docker image.
+containing the Docker image, but the basic layout is as follows:
+
+<host-name><:port-number></namespace>/<repo-name>:<tag>
+
+everything but the repo-name will default.
+
+Side Note: It is possible, but not common, to transfer Docker images using
+[[Sneakernet]](https://en.wikipedia.org/wiki/Sneakernet)
+as explained
+[[here]](https://stackoverflow.com/questions/23935141/how-to-copy-docker-images-from-one-host-to-another-without-using-a-repository)
+(basically use the `docker image save ...` and `docker image load ...` commands).
 
 [###] m4_ExNumber. Using ARG and ENV together during Docker build
-
 
 By default the value of any build args (ARG in the dockerfile) do not
 make it into the container runtime (although can find them with `docker container inspect`)

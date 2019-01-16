@@ -53,7 +53,7 @@ master branch soon.
 
 Command to run:
 
-`docker image pull alpine:latest`
+    docker image pull alpine:latest
 
 This will download the official image for [Alpine
 Linux](https://alpinelinux.org/) from [Docker
@@ -80,7 +80,7 @@ Notes:
 
 Command to run:
 
-`docker image inspect alpine|less`
+    docker image inspect alpine|less
 
 There is a lot of information, so it can be confusing, but as an example
 look for the values for `Cmd` and `Env` metadata.
@@ -94,9 +94,10 @@ up from layers. The commands below resolve this ambiguity.
 
 Some handy versions of the inspect command
 
-`docker image inspect alpine --format '{{.ContainerConfig.Cmd}}'`
+    docker image inspect alpine --format '{{.ContainerConfig.Cmd}}'
+    docker image inspect alpine --format '{{.ContainerConfig.Env}}'
 
-`docker image inspect alpine --format '{{.ContainerConfig.Env}}'`
+More on the `inspect` command later on.
 
 ### Task 3. Run a container
 
@@ -170,44 +171,6 @@ For now let’s just shut down the running container called `myAlpine`.
     
         docker container rm myAlpine
 
-<!--
-* Run the container in interactive mode
-
-    ```
-    docker container run -it --name myAlpine alpine
-    ```
-
-* At the container shell prompt type `exit`
-
-* What is the state of our container? Running the command
-
-    ```
-    docker container ls
-    ```
-    
-    apparently shows no container, except that is not true
-
-* Try the `-a` (all) flag, as follows
-
-    ```
-    docker container ls -a
-    ```
-    
-    Our container exited as soon as we typed `exit` at the shell prompt
-
-* Let's move the container to the run state with
-
-    ```
-    docker container start  myAlpine
-    ```
-
-* Now, in another terminal session, inspect the running container with
-
-    ```
-    docker container inspect myAlpine|less
-    ```
--->
-
 It’s tedious to keep typing `docker container ...` and `docker image
 ...` so let’s make life easier with some aliases.
 
@@ -220,7 +183,7 @@ The rest of these examples assume you have created these aliases.
 
 ### Task 5. Run state
 
-  - Tidy up from last task
+  - Tidy up from last task, just in case.
     
         docc rm -f myApline
     
@@ -266,12 +229,35 @@ useful things we can do with a stopped container:
 
   - Access the contents of the container’s modified file system. For
     example see the `docker container export` command.
-  - Look at the logs `docc logs myAlpine`
-  - Restart the container with `docc start myAlpine`
-  - Attach to the container and see the terminal output. `docc attach
-    myAlpine` (hit Ctrl-C when finished)
+  - Look at the logs `docc logs ...`
+  - Restart the container with `docc start ...`
+  - Attach to the container and see the terminal output with `docc
+    attach ....`
 
-### Task 7. Remove the container
+Let’s try some of those things on our stopped container
+
+### Task 7. Start a stopped container
+
+    docc start -it myAlpine
+
+This time we used the `-it` option to attach the container to our
+terminal.
+
+Now switch to second teminal and see the state of the container low
+
+    docc inspect --format {{.State.Status}} myAlpine
+
+We can even execute a new process in the container.
+
+    docc exec myAlpine /bin/sh
+
+Type exit when you bored
+
+TIP: After stopping a container with `docc stop ...` you can (usually)
+use `docc start ...` to make it active again. However if the container
+stopped because of a problem then `start` will not work.
+
+### Task 8. Remove the container
 
 Now let’s really get rid of the container
 
@@ -291,10 +277,6 @@ The container has no command to run so it should exit immediately and
 the container removed. You can verify this with the `inspect` and `ls
 -a` commands
 
-TIP: After stopping a container with `docc stop ...` you can (usually)
-use `docc start ...` to make it active again. However if the container
-stopped because of a problem then `start` will not work.
-
 ## Containers communicating with the outside world
 
 Because containers are isolated, and any changes made to the container
@@ -307,7 +289,7 @@ information into and out of containers at run time. Broadly these are:
   - Passing environment values when starting a container
   - Writing information in the container log
 
-### Task 8. Network Ports
+### Task 9. Network Ports
 
 Note the files for this task are located in the subdirectory `FileSetA`.
 The files are not needed to complete the task, but are provided for
@@ -356,7 +338,7 @@ Test this by running curl or your browser against the url
 
 You can also test the API with a browser on the same URL.
 
-#### Task 8.1. Check health of a container.
+#### Task 9.1. Check health of a container.
 
 Extra Bonus – skip on 1st reading.
 
@@ -403,16 +385,17 @@ Docker `-v` option, but the `--mount` option is now the preferred
 option.
 
     "Tip: New users should use the --mount syntax.
-    Experienced users may be more familiar with the -v or --volume syntax,
-    but are encouraged to use --mount, because research has shown it to be easier to use."
+    Experienced users may be more familiar with the "-v"
+    or "--volume" syntax, but are encouraged to use "
+    --mount", because research has shown it to be easier to use."
 
-[The Docker Docs
+from the [The Docker Docs
 website](https://docs.docker.com/storage/bind-mounts/#choosing-the--v-or---mount-flag)
 
 We will use the `--mount` option in the following examples, but you will
 still frequently see the `-v` (`--volume`) option used.
 
-### Task 9. Bind Mounts
+### Task 10. Bind Mounts
 
 Note the files for this task are located in the subdirectory `FileSetB`.
 
@@ -445,7 +428,7 @@ So let’s use a very simple Lua development environment and start coding.
     (using `docker container ls -a`) that the container did exit
     immediately, because we passed the `--rm` on container start-up.
 
-### Task 10. Named Volumes
+### Task 11. Named Volumes
 
 **NOTE**: Depending on time pressure consider completing this task after
 the workshop is finished.
@@ -512,7 +495,7 @@ that inside the SQLite command processor instead.
     (We can use the `docker volume rm db-demo` command to remove when
     finished)
 
-### Task 11. Environment Values
+### Task 12. Environment Values
 
 Next we are going to use a slightly more complicated image that will
 allow us to test our Lua code under different versions of the Lua
@@ -533,7 +516,7 @@ We can see this by running the image as
 Type `lua -v` at the container to see the currently active version, and
 then `exit`
 
-### Task 12. Container logs
+### Task 13. Container logs
 
   - Tidy up from previous activities `docc rm -f myApline`
   - Start an
@@ -566,9 +549,9 @@ log to stdout after starting the main container process.
 There are lots and lots of Docker images around the Internet. But
 sometimes you need something different. Let’s build our own images
 
-### Task 13. Building Images
+### Task 14. Building Images
 
-Let’s build the image from task Task 11
+Let’s build the image from task Task 12
 
 to the last three major versions of Lua. We can create one by building
 our own image and then select the Lua version we need when we start the
@@ -656,7 +639,7 @@ There are a few things that are not optimal with this build
     work
 3.  Everything is done under the root account
 
-### Task 14. Images and Docker files on Docker Hub
+### Task 15. Images and Docker files on Docker Hub
 
 Browse [Docker Hub](https://hub.docker.com/) were you can find lots of
 pre-build images ready for you to use.
@@ -667,7 +650,7 @@ to create the image. For example this
 [Alejandro Baez](https://github.com/abaez) will build Lua from source,
 which is a common pattern when creating images.
 
-### Task 15. Using ARG during Docker build
+### Task 16. Using ARG during Docker build
 
 We already looked at how to use environment values in a running
 container via the `-e` option.
@@ -692,7 +675,7 @@ and then verify that the correct version has been configured with
 
     docker container run --rm -it --name myLuadev luadev3 lua -v
 
-### Task 16. Tagging builds and pushing to Docker Hub
+### Task 17. Tagging builds and pushing to Docker Hub
 
 Note: If short of time consider skipping this task
 
@@ -779,7 +762,7 @@ explained
 (basically use the `docker image save ...` and `docker image load ...`
 commands).
 
-### Task 17. Using ARG and ENV together during Docker build
+### Task 18. Using ARG and ENV together during Docker build
 
 By default the value of any build args (ARG in the dockerfile) do not
 make it into the container runtime (although can find them with `docker
@@ -800,7 +783,7 @@ had multiple Lua versions installed and the default version was hard
 coded in the `.profile` file. Let’s allow the default version to be
 configured at build time
 
-### Task 18. Tying it all together with Docker Compose
+### Task 19. Tying it all together with Docker Compose
 
 **NOTE**: You are not expected to carry out this task as part of the
 workshop. Running this service pulls down a few different Docker images.
