@@ -162,7 +162,9 @@ For now let’s just shut down the running container called `myAlpine`.
     
         docker container ls -a
     
-    or `docker container ps -a`
+    or
+    
+        docker container ps -a
 
   - Remove the container with
     
@@ -321,16 +323,7 @@ host. An example should help make this clear
 
 I’ve created a simple Docker image that runs a Go API server.
 
-(Side Note: the Dockefile for this example shows how to use
-
-1.  The [multi stage
-    builds](https://docs.docker.com/develop/develop-images/multistage-build/)
-    to substantially reduce the final image size
-2.  A
-    [HEALTHCHECK](https://docs.docker.com/engine/reference/builder/#healthcheck)
-    command)
-
-The API server code responds to API calls on port 8080. So we can get an
+The API server code responds to API calls on port 8000. So we can get an
 interesting result by running the API server in a container, on our
 local workstation, and then hitting the server with HTML GET request on
 the correct URL. For example
@@ -340,17 +333,17 @@ Pull and run the API container as
 
     docc run -p 8089:8000 --rm -d --name myAPIserver alecthegeek/api-server:latest
 
-The Docker engine exposes the API on port 8000.
+The Docker engine exposes the API on port 8089 on the **host**
+interface.
 
-The `-p` option maps the container port to port 8000 on the host
-interfaces (use IP address 0.0.0.0. which is everyone network interface
-on the system).
+The `-p` option maps the **host** port 8089 to **container** port 8000.
+(use IP address 0.0.0.0. which is every network interface on the
+system).
 
 Generally when we are mapping a container resource (e.g. a tcp port
 using `-p`, or a storage volume using `-v`) to an external entity the
-external description comes first, then a `:` followed by the container
-resource. I remember the correct order with “external thing -\> internal
-thing”
+external description is on the left, then a `:` followed by the
+container resource.
 
 Test this by running curl or your browser against the url
 `http://0.0.0.0:8089/people`. For example with curl
@@ -369,12 +362,23 @@ Extra Bonus – skip on 1st reading.
 
 <!-- #TODO Make sure the URL link works after code merge -->
 
-The `api-server` has some extra Docker magic in the
-Dockerfile(https://github.com/alecthegeek/DockerSimpleDemo/blob/lca2019/FileSetA/Dockerfile\#L20)
-to create a container health check. You can see the current health of
-the container with the `inspect` command. For instance
+Side Note for later consumption: the Dockefile for this example has a
+couple of more advanced features.
 
-\`docc inspect –format ‘{{.State.Health.Status}}’ myAPIserver
+1.  The [multi stage
+    builds](https://docs.docker.com/develop/develop-images/multistage-build/)
+    to substantially reduce the final image size
+
+2.  A
+    [HEALTHCHECK](https://docs.docker.com/engine/reference/builder/#healthcheck)
+    command. The `api-server` has some extra Docker magic in the
+    [Dockerfile](https://github.com/alecthegeek/DockerSimpleDemo/blob/lca2019/FileSetA/Dockerfile#L20)
+    to create a container health check. You can see the current health
+    of the container with the `inspect` command. For instance
+
+<!-- end list -->
+
+    docc inspect --format '{{.State.Health.Status}}' myAPIserver
 
 ### A note about Bind Mounts and Volumes
 
@@ -767,6 +771,13 @@ follows:
 <host-name>\<:port-number\></namespace>/<repo-name>:<tag>
 
 everything but the repo-name will default.
+
+Side Note: It is possible, but not common, to transfer Docker images
+using [Sneakernet](https://en.wikipedia.org/wiki/Sneakernet) as
+explained
+[here](https://stackoverflow.com/questions/23935141/how-to-copy-docker-images-from-one-host-to-another-without-using-a-repository)
+(basically use the `docker image save ...` and `docker image load ...`
+commands).
 
 ### Task 17. Using ARG and ENV together during Docker build
 
