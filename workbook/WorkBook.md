@@ -148,40 +148,63 @@ If the image is not in our local cache then it will get automatically
 downloaded, in simple development environments we don’t often use
 `docker image pull ...`
 
-### Task 4. Start a container & look inside
+### Task 4. Stop a container
 
-  - Make sure the container does not exist with
-    
-        docker container rm -f myAlpine
-    
-    (assuming you started the container with the option `--name
-    myAlpine`)
+Note: We will look at the lifecycles of containers in the next section.
+For now let’s just shut down the running container called `myAlpine`.
 
-  - Run the container in interactive mode
+  - Stop the container with
     
-        docker container run -it --name myAlpine alpine
+        docker container stop myAlpine
 
-  - At the container shell prompt type `exit`
-
-  - What is the state of our container? Running the command
-    
-        docker container ls
-    
-    apparently shows no container, except that is not true
-
-  - Try the `-a` (all) flag, as follows
+  - The container still exists and could be restarted if needed. You can
+    see this with
     
         docker container ls -a
     
+    or `docker container ps -a`
+
+  - Remove the container with
+    
+        docker container rm myAlpine
+
+<!--
+* Run the container in interactive mode
+
+    ```
+    docker container run -it --name myAlpine alpine
+    ```
+
+* At the container shell prompt type `exit`
+
+* What is the state of our container? Running the command
+
+    ```
+    docker container ls
+    ```
+    
+    apparently shows no container, except that is not true
+
+* Try the `-a` (all) flag, as follows
+
+    ```
+    docker container ls -a
+    ```
+    
     Our container exited as soon as we typed `exit` at the shell prompt
 
-  - Let’s move the container to the run state with
-    
-        docker container start  myAlpine
+* Let's move the container to the run state with
 
-  - Now, in another terminal session, inspect the running container with
-    
-        docker container inspect myAlpine|less
+    ```
+    docker container start  myAlpine
+    ```
+
+* Now, in another terminal session, inspect the running container with
+
+    ```
+    docker container inspect myAlpine|less
+    ```
+-->
 
 It’s tedious to keep typing `docker container ...` and `docker image
 ...` so let’s make life easier with some aliases.
@@ -198,6 +221,8 @@ The rest of these examples assume you have created these aliases.
   - Tidy up from last task
     
         docc rm -f myApline
+    
+    Note: Use the `-f` option with care.
 
   - Let’s see what’s running
     
@@ -248,7 +273,7 @@ useful things we can do with a stopped container:
 
 Now let’s really get rid of the container
 
-`docc rm -f myAlpine`
+    docc rm -f myAlpine
 
 Now `docc ls -a` and `docc inspect myAlpine` show the container really
 has gone. **This includes any changes the container made to the file
@@ -258,7 +283,7 @@ TIP: One we are happy we don’t need to access to the container after
 it’s stopped we can pass the `--rm` option to `docc run ...`. For
 example
 
-`docc run -d --rm --name myAlpine alpine`
+    docc run -d --rm --name myAlpine alpine
 
 The container has no command to run so it should exit immediately and
 the container removed. You can verify this with the `inspect` and `ls
@@ -270,9 +295,9 @@ stopped because of a problem then `start` will often not work.
 
 ## Containers communicating with the outside world
 
-Because containers are isolated and changes made to the container file
-system are temporary Docker needs to provide specific ways to get
-information into out of containers at run time. Broadly these are:
+Because containers are isolated, and any changes made to the container
+file system are temporary, Docker needs to provide specific ways to get
+information into and out of containers at run time. Broadly these are:
 
   - Publishing Network Ports
   - Bind Mounts
