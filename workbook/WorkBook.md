@@ -688,8 +688,8 @@ and then verify that the correct version has been configured with
 
 ### Task 16. Tagging builds and pushing to Docker Hub
 
-TIP: GitLab provides Docker private registry services for free
-https://docs.gitlab.com/ee/user/project/container\_registry.html
+TIP: GitLab provides Docker private registry services free of cost. See
+<https://docs.gitlab.com/ee/user/project/container_registry.html>
 
 ### Task 17. Tagging builds and pushing to other registries
 
