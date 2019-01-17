@@ -591,7 +591,9 @@ default directory**.
     but I’ll use the name `lua.dockerfile` (using the `.dockerfile`
     suffix convention is always recommended) with the following contents
     
-    \`\`\` FROM alpine:latest
+    \`\`\`
+    
+    FROM alpine:latest
 
 \#Build this image with “docker image build -f lua.dockerfile –tag
 luadev2 .” \#then run with “docker container run –rm -it –name myLuadev
