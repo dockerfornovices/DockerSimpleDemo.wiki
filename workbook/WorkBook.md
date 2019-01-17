@@ -590,13 +590,16 @@ default directory**.
 1.  Create a dockerfile, you could use the default name (`Dockerfile`),
     but I’ll use the name `lua.dockerfile` (using the `.dockerfile`
     suffix convention is always recommended) with the following contents
-    
-        some text
-    
-    This docker file is very simple, but does include the the important
-    commands you will in most files
 
 <!-- end list -->
+
+    # Setup Lua version. Default to 5.3
+    
+    rm /usr/bin/lua /usr/bin/luac
+    ln -s /usr/bin/luac${LUA_VERSION:-5.3} /usr/bin/luac
+    ln -s /usr/bin/lua${LUA_VERSION:-5.3} /usr/bin/lua
+
+    This docker file is very simple, but does include the the important commands you will in most files
 
 1.  The `FROM` directive is the base image we are building on
 
