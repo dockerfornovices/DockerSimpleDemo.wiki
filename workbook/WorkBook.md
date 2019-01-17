@@ -363,6 +363,9 @@ for this example has a couple of more advanced features.
 
     docc inspect --format '{{.State.Health.Status}}' myAPIserver
 
+**NOTE**: After completing task Task 9 make sure to remove you container
+with `docc rm -f myAPIserver`
+
 ### A note about Bind Mounts and Volumes
 
 Bind Mounts and Volume Mounts are very similar, but they serve different
@@ -402,9 +405,9 @@ still frequently see the `-v` (`--volume`) option used.
 Note the files for this task are located in the subdirectory `FileSetB`.
 
 If you have downloaded or cloned the repo to your local machine then
-make `FileSetB` your current working directory, these commands will then
-work without change as the directory and files have been created for
-you.
+make the repository root your current working directory, these commands
+will then work without change as the directory and files have been
+created for you.
 
 So let’s use a very simple Lua development environment and start coding.
 
@@ -422,12 +425,18 @@ So let’s use a very simple Lua development environment and start coding.
         docc run --rm -it --mount type=bind,source=$PWD/FileSetB/luaCode,destination=/code --name myLuadev alecthegeek/lua-dev:latest
 
 4.  On your workstation (not in your container) start up your favourite
-    code editor so you edit the Lua code in `FileSetB/luaCode`
+    code editor so you edit the Lua code,
+    e.g. `FileSetB/luaCode/example1.lua`
 
-5.  Run the the Lua code on the container (`./example1.lua`) and fix the
-    bug in your editor, save and retest.
+5.  Run the the Lua code on the container (`./example1.lua`) and see the
+    bug
 
-6.  Type exit at the container shell prompt when finished and verify
+6.  Fix the bug in your editor, save
+
+7.  Run the the Lua code on the container (`./example1.lua`) again and
+    the bug should be fixed
+
+8.  Type exit at the container shell prompt when finished and verify
     (using `docker container ls -a`) that the container did remove
     itself immediately, because we passed the `--rm` on container
     start-up.
@@ -440,11 +449,6 @@ the workshop is finished.
 Volumes are an important and potentially complex topic, this task shows
 how to create and use Named Volumes only. More information on volumes
 and how to manage them at https://docs.docker.com/storage/volumes/.
-
-Note the files for this task are located in the subdirectory `FileSetC`.
-If you have downloaded or cloned the repo to your local machine then
-make `FileSetC` your current working directory, these commands will work
-without change.
 
 This task uses Docker Volumes to preserve a database file. For speed and
 convenience we are using SQLite, however the principles are identical
@@ -459,13 +463,12 @@ that inside the SQLite command processor instead.
 1.  First let’s just confirm what happens when we don’t use
         volumes
     
-        docc run --rm -it alecthegeek/sqlite:0.1 'create table t1  (c1 varchar(20));'
-        
-        docc run --rm -it alecthegeek/sqlite:0.1 'insert into t1 values ('hello');'
+        docc run --rm -it alecthegeek/sqlite:0.1 $'create table t1  (c1 varchar(20));'
+        docc run --rm -it alecthegeek/sqlite:0.1 $'insert into t1 values (\'hello\');'
     
     We’ve run the container twice, once to create a table and then again
     to insert data. But the changes are thrown away each time the
-    container is removed, so the SQL `insert` failed.
+    container is removed, so the SQL insert failed.
     
     So let’s fix that with a named volume. (Note: the `/data` directory
     is the data directory set up in the Docker file)
@@ -474,18 +477,19 @@ that inside the SQLite command processor instead.
     hanging around already
     
         docker volume ls
-
-    (We can use the `docker volume rm db-demo` command to remove if
-    needed)
+    
+    We can use the `docker volume rm db-demo` command to remove if
+    needed.
+    
+    DANGER: If you want to remove every volume on your machine try
+    `docker volume rm $(docker volume ls -q)`
 
 3.  Run the image three times (so a different container each time) and
     access our persistent
         database.
     
         docc run --rm -it --mount type=volume,source=db-demo,target=/data alecthegeek/sqlite:0.1 $'create table t1  (c1 varchar(20));'
-        
         docc run --rm -it --mount type=volume,source=db-demo,target=/data alecthegeek/sqlite:0.1 $'insert into t1 values (\'hello\');'
-        
         docc run --rm -it --mount type=volume,source=db-demo,target=/data alecthegeek/sqlite:0.1 $'select * from t1;'
     
     (the `$'...'` is fancy Bash quoting so that the “`'`” single quote
@@ -495,28 +499,42 @@ that inside the SQLite command processor instead.
     
         docker volume ls
     
-    and `docker volume inspect db-demo`
+    and
     
-    (We can use the `docker volume rm db-demo` command to remove when
-    finished)
+        docker volume inspect db-demo
+    
+    (Ue the `docker volume rm db-demo` command to remove when finished)
+
+For you convience after the workshop the Dockerfile used to build the
+image used in this task is located in the directory `FileSetC`.
 
 ### Task 12. Environment Values
+
+(The files for this task are located in the directory `FileSetD` for
+later reference).
 
 Next we are going to use a slightly more complicated image that will
 allow us to test our Lua code under different versions of the Lua
 interpreter.
-
-The files for this task are located in the directory `FileSetD`
 
 The container takes an “argument” in the form of a environment variable
 that configures the Lua version we need when the container starts. This
 configuration takes place in the developer’s login profile, so when the
 container starts the shell must start as a login shell.
 
+``` 
+# Setup Lua version. Default to 5.3
+
+rm /usr/bin/lua /usr/bin/luac
+ln -s /usr/bin/luac${LUA_VERSION:-5.3} /usr/bin/luac
+ln -s /usr/bin/lua${LUA_VERSION:-5.3} /usr/bin/lua
+
+```
+
 We can see this by running the image as
     follows
 
-    docc run -rm -it -e "LUA_VERSION=5.2" --name myLuaDev alecthegeek/luadev2:latest
+    docc run --rm -it -e "LUA_VERSION=5.2" --name myLuaDev alecthegeek/luadev2:latest
 
 Type `lua -v` at the container prompt to see the currently active
 version, and then `exit`
@@ -544,6 +562,9 @@ But we can see the log output with the `docker container logs` command,
 
     docc logs --follow myAlpine
 
+Hit `<ctrl-c>` to exit the log display and then remove the image with
+`docc rm -f myAlpine`
+
 NOTE: Becasue Docker expects containers to write log messages to stdout
 or stderr. Docker startup script (started by the CMD or ENTRYPOINT
 entries) should connect the application log to stdout after starting the
@@ -556,49 +577,34 @@ sometimes you need something different. Let’s build our own images
 
 ### Task 14. Building Images
 
-Let’s build the image from task Task 12
+Let’s build the image from task Task 12, that image contains muiltple
+versions of Lua.
 
-to the last three major versions of Lua. We can create one by building
-our own image and then select the Lua version we need when we start the
-container.
+As well installing the different versions of Lua we will also need to
+copy over the custom `.profile` script.
 
-The example files for this activity are located in `FileSetB`.
+The example files for this activity are located in `FileSetD`. If you
+have a copy of the repository locally then **make FileSetD your current
+default directory**.
 
 1.  Create a dockerfile, you could use the default name (`Dockerfile`),
     but I’ll use the name `lua.dockerfile` (using the `.dockerfile`
     suffix convention is always recommended) with the following contents
     
-    \`\`\` FROM
-alpine:latest
+    \`\`\` FROM alpine:latest
 
-# Build this image with “docker image build -f lua.dockerfile –tag luadev .”
-
-# then run with “docker container run –rm -it –name myLuadev luadev”
+\#Build this image with “docker image build -f lua.dockerfile –tag
+luadev2 .” \#then run with “docker container run –rm -it –name myLuadev
+luadev”
 
 LABEL maintainer “Alec Clews <alecclews@gmail.com>” LABEL description
 “Linux with Lua”
 
-# RUN apk add –update lua-dev luarocks expat-dev gcc libc-dev
+RUN apk add –no-cache lua5.1 lua5.2 lua5.3
 
-RUN apk add –update lua-dev luarocks
+COPY lua.profile /root/.profile
 
-RUN ln /usr/bin/luarocks-5.1 /usr/bin/luarocks
-
-# RUN luarocks install luaxmlrpc mqtt
-
-RUN luarocks install LuaSocket PenLight mqtt
-
-# Create a user account inside the container
-
-RUN (echo password; echo password) | adduser -h code developer
-
-# make the new user the default user when the container start
-
-USER developer:developer
-
-# Add in the
-
-CMD “/bin/sh”, “-i”
+CMD “/bin/sh”, “-l”
 
     ```
     
