@@ -592,8 +592,8 @@ default directory**.
     suffix convention is always recommended) with the following contents
     
     \`\`\`
-
-FROM alpine:latest
+    
+    FROM alpine:latest
 
 \#Build this image with “docker image build -f lua.dockerfile –tag
 luadev2 .” \#then run with “docker container run –rm -it –name myLuadev
