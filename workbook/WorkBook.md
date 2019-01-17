@@ -590,6 +590,7 @@ default directory**.
 1.  Create a dockerfile, you could use the default name (`Dockerfile`),
     but I’ll use the name `lua.dockerfile` (using the `.dockerfile`
     suffix convention is always recommended) with the following contents
+    
     \`\`\` FROM alpine:latest
 
 \#Build this image with “docker image build -f lua.dockerfile –tag
