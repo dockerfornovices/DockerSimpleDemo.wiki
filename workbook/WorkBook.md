@@ -587,11 +587,9 @@ The example files for this activity are located in `FileSetD`. If you
 have a copy of the repository locally then **make FileSetD your current
 default directory**.
 
-1.  Create a dockerfile, you could use the default name (`Dockerfile`),
-    but I’ll use the name `lua.dockerfile` (using the `.dockerfile`
-    suffix convention is always recommended) with the following contents
-
-<!-- end list -->
+Create a dockerfile, you could use the default name (`Dockerfile`), but
+I’ll use the name `lua.dockerfile` (using the `.dockerfile` suffix
+convention is always recommended) with the following contents
 
     FROM alpine:latest
     
@@ -608,7 +606,7 @@ default directory**.
     CMD "/bin/sh", "-l"
 
 This docker file is very simple, but does include the the important
-commands you will in most files
+commands you will see in most Docker files:
 
   - The `FROM` directive is the base image we are building on
 
@@ -625,18 +623,28 @@ commands you will in most files
   - The `ENTRYPOINT` (or `CMD`) entry defines the command that will be
     run (by default) when the container starts.
 
+  - The ‘VOLUME’ documents a volume or bin mount that will be configured
+    at run time.
+
 <!-- end list -->
 
 2.  Create a new empty directory that will contain **only** the files
-    needed to build your container e.g. `mkdir luaV2`
+    needed to build your container e.g. `mkdir FileSetD`
 
 3.  At run time we want a .profile file that will set up the correct lua
     version depending on the environment variable `$LUA_VERSION`.
     
-    That file needs to be in the `luav2` directory
+    That file needs to be in the `FileSetD` directory along with our
+    Docker file.
 
-4.  Now build `docker image build -f luaV2.dockerfile --tag luadev:0.1
-    luadevContext`
+4.  Now build
+
+<!-- end list -->
+
+    docker image build -f lua.dockerfile  --tag luadev:0.1 .`
+
+TIP: Notice the build context (`.`) at the end of the command. Very easy
+to miss\!
 
 5.  Use the `docker image inspect ...` to verify the value of the labels
     `maintainer` and `description`
