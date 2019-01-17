@@ -593,29 +593,39 @@ default directory**.
 
 <!-- end list -->
 
-    # Setup Lua version. Default to 5.3
+    FROM alpine:latest
     
-    rm /usr/bin/lua /usr/bin/luac
-    ln -s /usr/bin/luac${LUA_VERSION:-5.3} /usr/bin/luac
-    ln -s /usr/bin/lua${LUA_VERSION:-5.3} /usr/bin/lua
-
-    This docker file is very simple, but does include the the important commands you will in most files
+    #Build this image with "docker image build -f lua.dockerfile  --tag luadev2 ."
+    #then run with "docker container run --rm -it --name myLuadev luadev"
     
-    * The `FROM` directive is the base image we are building on
+    LABEL maintainer  "Alec Clews <alecclews@gmail.com>"
+    LABEL description "Linux with Lua"
     
-    * `LABEL` inserts information in the image that can be retrieved with the `docker image inspect ...` command.
-
-These two examples are the very bare minimum expected in an
-    image
-
-    * The `RUN` command executes Linux shell commands (e.g. package management)
+    RUN apk add --no-cache lua5.1 lua5.2 lua5.3
     
-    * `COPY` transfers files from the build context (the directory listed as the end of the `docker build` command)
+    COPY lua.profile /root/.profile
+    
+    CMD "/bin/sh", "-l"
 
-into the
-    image.
+This docker file is very simple, but does include the the important
+commands you will in most files
 
-    * The `ENTRYPOINT` (or `CMD`) entry defines the command that will be run (by default) when the container starts.
+  - The `FROM` directive is the base image we are building on
+
+  - `LABEL` inserts information in the image that can be retrieved with
+    the `docker image inspect ...` command. These two examples are the
+    very bare minimum expected in an image
+
+  - The `RUN` command executes Linux shell commands (e.g. package
+    management)
+
+  - `COPY` transfers files from the build context (the directory listed
+    as the end of the `docker build` command) into the image.
+
+  - The `ENTRYPOINT` (or `CMD`) entry defines the command that will be
+    run (by default) when the container starts.
+
+<!-- end list -->
 
 2.  Create a new empty directory that will contain **only** the files
     needed to build your container e.g. `mkdir luaV2`
