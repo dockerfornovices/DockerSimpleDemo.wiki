@@ -600,23 +600,22 @@ default directory**.
     ln -s /usr/bin/lua${LUA_VERSION:-5.3} /usr/bin/lua
 
     This docker file is very simple, but does include the the important commands you will in most files
+    
+    * The `FROM` directive is the base image we are building on
+    
+    * `LABEL` inserts information in the image that can be retrieved with the `docker image inspect ...` command.
 
-1.  The `FROM` directive is the base image we are building on
+These two examples are the very bare minimum expected in an
+    image
 
-2.  `LABEL` inserts information in the image that can be retrieved with
-    the `docker image inspect ...` command. These two examples are the
-    very bare minimum expected in an image
+    * The `RUN` command executes Linux shell commands (e.g. package management)
+    
+    * `COPY` transfers files from the build context (the directory listed as the end of the `docker build` command)
 
-3.  The `RUN` command executes Linux shell commands (e.g. package
-    management)
+into the
+    image.
 
-4.  `COPY` transfers files from the build context (the directory listed
-    as the end of the `docker build` command) into the image.
-
-5.  The `ENTRYPOINT` (or `CMD`) entry defines the command that will be
-    run (by default) when the container starts.
-
-<!-- end list -->
+    * The `ENTRYPOINT` (or `CMD`) entry defines the command that will be run (by default) when the container starts.
 
 2.  Create a new empty directory that will contain **only** the files
     needed to build your container e.g. `mkdir luaV2`
