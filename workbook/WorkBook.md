@@ -591,24 +591,12 @@ default directory**.
     but I’ll use the name `lua.dockerfile` (using the `.dockerfile`
     suffix convention is always recommended) with the following contents
     
-    \`\`\` some text FROM alpine:latest
-
-\#Build this image with “docker image build -f lua.dockerfile –tag
-luadev2 .” \#then run with “docker container run –rm -it –name myLuadev
-luadev”
-
-LABEL maintainer “Alec Clews <alecclews@gmail.com>” LABEL description
-“Linux with Lua”
-
-RUN apk add –no-cache lua5.1 lua5.2 lua5.3
-
-COPY lua.profile /root/.profile
-
-CMD “/bin/sh”, “-l”
-
-    ```
+        some text
     
-    This docker file is very simple, but does include the the important commands you will in most files
+    This docker file is very simple, but does include the the important
+    commands you will in most files
+
+<!-- end list -->
 
 1.  The `FROM` directive is the base image we are building on
 
