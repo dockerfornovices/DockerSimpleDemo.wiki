@@ -4,7 +4,7 @@
 
 # Docker Workbook
 
-Publication Date: 16-Jan-2019
+Publication Date: 17-Jan-2019
 
 You can find up to date versions of this workbook and supporting
 material at https://github.com/alecthegeek/DockerSimpleDemo
@@ -344,16 +344,17 @@ Extra Bonus – skip on 1st reading.
 
 <!-- #TODO Make sure the URL link works after code merge -->
 
-Side Note for later consumption: the Dockefile for this example has a
-couple of more advanced features.
+Side Note for later consumption: the
+[Dockefile](https://github.com/alecthegeek/DockerSimpleDemo/blob/lca2019/FileSetA/Dockerfile)
+for this example has a couple of more advanced features.
 
-1.  The [multi stage
+1.  [Multi stage
     builds](https://docs.docker.com/develop/develop-images/multistage-build/)
     to substantially reduce the final image size
 
 2.  A
     [HEALTHCHECK](https://docs.docker.com/engine/reference/builder/#healthcheck)
-    command. The `api-server` has some extra Docker magic in the
+    command in the
     [Dockerfile](https://github.com/alecthegeek/DockerSimpleDemo/blob/lca2019/FileSetA/Dockerfile#L20)
     to create a container health check. You can see the current health
     of the container with the `inspect` command. For instance
@@ -370,15 +371,16 @@ are both configured using the `--mount` or `-v` option, so it can be
 confusing.
 
   - Volume Mounts are used to provide persistent data storage for
-    containers. For example data files/databases, configuration files
-    etc. Any information that needs to survive across container restarts
-    should be stored in a volume. Volume mounts should now be configured
-    with the `--mount` option
+    containers. For example data files, database storage, configuration
+    files etc. Any information that needs to survive across container
+    restarts should be stored in a volume. Volume mounts should now be
+    configured with the `--mount` option
 
   - Bind Mounts allow the container to see files located on the host
     file system. They are useful for giving containers access to source
-    code or other resources during development. Bin Mounts should
-    **not** be used in production systems.
+    code or other resources during development. Generally bind mounts
+    should **not** be used in production systems. Bind mounts should now
+    be configured with the `--mount` option
 
 **Note**: Most examples of Bind Mounts and Volume you will see use the
 Docker `-v` option, but the `--mount` option is now the preferred
@@ -401,7 +403,8 @@ Note the files for this task are located in the subdirectory `FileSetB`.
 
 If you have downloaded or cloned the repo to your local machine then
 make `FileSetB` your current working directory, these commands will then
-work without change.
+work without change as the directory and files have been created for
+you.
 
 So let’s use a very simple Lua development environment and start coding.
 
@@ -412,7 +415,7 @@ So let’s use a very simple Lua development environment and start coding.
     done in the supplied examples, so if you are in the root of the
     project repo the following commands should work “as is”)
 
-3.  Start your development container (build with a simple Lua
+3.  Start your development container (built with a simple Lua
     development environment) with the `--mount`
         parameter
     
@@ -425,8 +428,9 @@ So let’s use a very simple Lua development environment and start coding.
     bug in your editor, save and retest.
 
 6.  Type exit at the container shell prompt when finished and verify
-    (using `docker container ls -a`) that the container did exit
-    immediately, because we passed the `--rm` on container start-up.
+    (using `docker container ls -a`) that the container did remove
+    itself immediately, because we passed the `--rm` on container
+    start-up.
 
 ### Task 11. Named Volumes
 
@@ -474,16 +478,15 @@ that inside the SQLite command processor instead.
     (We can use the `docker volume rm db-demo` command to remove if
     needed)
 
-3.  Run a container three times (so a different container each time) and
-    access our persistent database. \`\`\` docc run –rm -it –mount
-    type=volume,source=db-demo,target=/data alecthegeek/sqlite:0.1
-    $‘create table t1 (c1 varchar(20));’
+3.  Run the image three times (so a different container each time) and
+    access our persistent
+        database.
     
-    docc run –rm -it –mount type=volume,source=db-demo,target=/data
-    alecthegeek/sqlite:0.1 $‘insert into t1 values ('hello');’
-    
-    docc run –rm -it –mount type=volume,source=db-demo,target=/data
-    alecthegeek/sqlite:0.1 $‘select \* from t1;’ \`\`\`
+        docc run --rm -it --mount type=volume,source=db-demo,target=/data alecthegeek/sqlite:0.1 $'create table t1  (c1 varchar(20));'
+        
+        docc run --rm -it --mount type=volume,source=db-demo,target=/data alecthegeek/sqlite:0.1 $'insert into t1 values (\'hello\');'
+        
+        docc run --rm -it --mount type=volume,source=db-demo,target=/data alecthegeek/sqlite:0.1 $'select * from t1;'
     
     (the `$'...'` is fancy Bash quoting so that the “`'`” single quote
     charactor can be passed through to the SQL processor)
@@ -491,7 +494,9 @@ that inside the SQLite command processor instead.
 4.  and we can see our new volume `db-demo` with
     
         docker volume ls
-
+    
+    and `docker volume inspect db-demo`
+    
     (We can use the `docker volume rm db-demo` command to remove when
     finished)
 
@@ -503,31 +508,33 @@ interpreter.
 
 The files for this task are located in the directory `FileSetD`
 
-The image takes an “argument” in the form of a environment variable that
-configures the Lua version we need when the container starts. This
-configuration takes place in the developer’s login profile, so the when
-the container starts the shell must start as a login shell.
+The container takes an “argument” in the form of a environment variable
+that configures the Lua version we need when the container starts. This
+configuration takes place in the developer’s login profile, so when the
+container starts the shell must start as a login shell.
 
 We can see this by running the image as
     follows
 
     docc run -rm -it -e "LUA_VERSION=5.2" --name myLuaDev alecthegeek/luadev2:latest
 
-Type `lua -v` at the container to see the currently active version, and
-then `exit`
+Type `lua -v` at the container prompt to see the currently active
+version, and then `exit`
 
 ### Task 13. Container logs
 
-  - Tidy up from previous activities `docc rm -f myApline`
+In Docker the container’s stdout and stderr streams are treated as the
+log and can viewed with the `docker container logs ...` command.
+
   - Start an
     image
 
 <!-- end list -->
 
-    docc run -d --name myAlpine alpine /bin/sh -c 'while echo $(( i += 1)) ; do sleep 5 ; done'
+    docc run -d --name myAlpine alpine /bin/sh -c 'while echo $(( i += 1));do sleep 5;done'
 
-This container will keep going “forever”, printing out integers every
-five seconds to the container standard out (`stdout`).
+This container keep printing out integers every five seconds to the
+container standard out (`stdout`).
 
 But we started the container in detached mode (`-d` option), so we can’t
 see the logs.
@@ -537,12 +544,10 @@ But we can see the log output with the `docker container logs` command,
 
     docc logs --follow myAlpine
 
-NOTE: Docker expects containers to write log messages to stdout or
-stderr.
-
-It’s a common pattern for the last command in a Docker startup script
-(started by the CMD or ENTRYPOINT entries) to connect the application
-log to stdout after starting the main container process.
+NOTE: Becasue Docker expects containers to write log messages to stdout
+or stderr. Docker startup script (started by the CMD or ENTRYPOINT
+entries) should connect the application log to stdout after starting the
+main container process.
 
 ## Creating our own custom Docker images
 
@@ -562,41 +567,42 @@ The example files for this activity are located in `FileSetB`.
 1.  Create a dockerfile, you could use the default name (`Dockerfile`),
     but I’ll use the name `lua.dockerfile` (using the `.dockerfile`
     suffix convention is always recommended) with the following contents
+    
+    \`\`\` FROM
+alpine:latest
 
-<!-- end list -->
+# Build this image with “docker image build -f lua.dockerfile –tag luadev .”
 
-``` 
-FROM alpine:latest
+# then run with “docker container run –rm -it –name myLuadev luadev”
 
-# Build this image with "docker image build -f lua.dockerfile  --tag luadev ."
-# then run with "docker container run --rm -it --name myLuadev luadev"
+LABEL maintainer “Alec Clews <alecclews@gmail.com>” LABEL description
+“Linux with Lua”
 
-LABEL maintainer  "Alec Clews <alecclews@gmail.com>"
-LABEL description "Linux with Lua"
+# RUN apk add –update lua-dev luarocks expat-dev gcc libc-dev
 
-# RUN apk add --update lua-dev luarocks expat-dev gcc libc-dev 
-RUN apk add --update lua-dev luarocks
-
+RUN apk add –update lua-dev luarocks
 
 RUN ln /usr/bin/luarocks-5.1 /usr/bin/luarocks
 
-# RUN luarocks install luaxmlrpc  mqtt
+# RUN luarocks install luaxmlrpc mqtt
+
 RUN luarocks install LuaSocket PenLight mqtt
 
 # Create a user account inside the container
+
 RUN (echo password; echo password) | adduser -h code developer
 
 # make the new user the default user when the container start
+
 USER developer:developer
 
-# Add in the 
+# Add in the
 
-CMD "/bin/sh", "-i"
+CMD “/bin/sh”, “-i”
 
-```
-
-This docker file is very simple, but does include the the important
-commands you will in most files
+    ```
+    
+    This docker file is very simple, but does include the the important commands you will in most files
 
 1.  The `FROM` directive is the base image we are building on
 
@@ -620,13 +626,17 @@ commands you will in most files
 
 3.  At run time we want a .profile file that will set up the correct lua
     version depending on the environment variable `$LUA_VERSION`.
+    
+    That file needs to be in the `luav2` directory
 
-That file needs to be in the `luav2` directory 4. Now build `docker
-image build -f luaV2.dockerfile --tag luadev:0.1 luadevContext` 5. Use
-the `docker image inspect ...` to verify the value of the labels
-`maintainer` and `description` 6. Test the image with `docker container
-run --rm -it -v $PWD/luaCode:/code -e "LUA_VERSION=5.2" --name myLuaDev
-luadev:0.1`
+4.  Now build `docker image build -f luaV2.dockerfile --tag luadev:0.1
+    luadevContext`
+
+5.  Use the `docker image inspect ...` to verify the value of the labels
+    `maintainer` and `description`
+
+6.  Test the image with `docker container run --rm -it -v
+    $PWD/luaCode:/code -e "LUA_VERSION=5.2" --name myLuaDev luadev:0.1`
 
 So you created a custom Docker image for your specific requirements
 which you can run whenever you need it.
@@ -685,9 +695,9 @@ but is not very user friendly. To see the sha1 ID of an image use the
 
 As well as the ID, images can be tagged with “aliases”. The term aliases
 is not generally used, but the commonnly use term tag is misleading as
-it is a specific sub field of the alias. Let’s look at an example
+it is also a specific sub field of the alias. Let’s look at an example
 
-  - Create a local image
+  - Create a local image and then run ls to the details of
 
 <!-- end list -->
 
@@ -703,15 +713,22 @@ and see something
 As you can see the alias consists of two fields, the **repository** and
 **tag**
 
-we can run a container from the image
+we can run a container from the image using either the alias or the ID
 
     docc run --rm -it myimage:0.1 /usr/bin/lua -v
+    docc run --rm -it 7a1a8dbdbcfd /usr/bin/lua -v
+
+TIP: When using the ID, only enough of the ID string is required to be
+unique. So this also works. This is often a lot easier than typing in
+the alias.
+
+    docc run --rm -it 7a1 /usr/bin/lua -v
 
 However the second reason for using an alias is to push and pull images
 to and from Docker registry over the network.
 
-I have an account on Docker Hub called alecthegeek and I can push this
-image
+I have an account on Docker Hub called alecthegeek and I can push my new
+image to Hub.
 
 1.  Give the image the correct alias that includes my account name
 2.  Push using the new alias
@@ -721,7 +738,7 @@ As images can have multiple aliases we don’t need to rebuilt
     doci tag myimage:0.1  alecthegeek/myimage:0.1
 
 Notice how the in both cases it’s the same image (look at the ID), but
-shows up for each
+an entryshows up for each
     alias.
 
     REPOSITORY                                 TAG                 IMAGE ID            CREATED             SIZE
@@ -733,7 +750,8 @@ account
 
 2.  At the Docker command line
     
-    \``docker login doci push alecthegeek/myimage:0.1`
+        docker login
+        doci push alecthegeek/myimage:0.1 
 
 Docker Hub is not the only registry you can use. You just need to add
 extra information to the alias to reference different providers
@@ -751,9 +769,13 @@ There can be variations on the way that different registries specify the
 name space containing the Docker image, but the basic layout is as
 follows:
 
-<host-name>\<:port-number\></namespace>/<repo-name>:<tag>
+    <host-name><:port-number></namespace>/<repo-name>:<tag>
 
-everything but the repo-name will default.
+Everything but the repo-name will default.
+
+`host-name`: Docker Hub `port-number`: Docker default port `namespace`:
+blank – for any images you need to push you will need to supply a value
+here `repo-name`: Must be supplied `tag`: “`latest`”
 
 Side Note: It is possible, but not common, to transfer Docker images
 using [Sneakernet](https://en.wikipedia.org/wiki/Sneakernet) as
@@ -765,8 +787,8 @@ commands).
 ### Task 18. Using ARG and ENV together during Docker build
 
 By default the value of any build args (ARG in the dockerfile) do not
-make it into the container runtime (although can find them with `docker
-container inspect`)
+make it into the container runtime, although can find them with the
+comand `docker container inspect`.
 
 However we can create ENV values during the build which will appear in
 the container’s environment.
@@ -790,20 +812,20 @@ workshop. Running this service pulls down a few different Docker images.
 You should wait until you have a reasonable internet connection before
 trying this for yourself.
 
-`docker-compose` it a Docker provided tool that builds, provisions and
-starts the images that are required to create a service.
+`docker-compose` is a Docker tool that builds, provisions and starts
+multiple images that may be required to create a service.
 
 Note: `docker-compose` can be be considered as high level wrapper around
-the various `docker ...` commands. You should be familiar with how they
-work before you start using `docker-compose` in earnest. Also Do not
-confuse `docker-compose` with container-orchestration tools such as
-Kubernetes.
+the various `docker ...` commands. You should be familiar with how the
+lower level comands work before you start using `docker-compose` in
+earnest. Also Do not confuse `docker-compose` with
+container-orchestration tools such as Kubernetes.
 
 The details of docker-compose are beyond the scope of this workshop, but
 a short demonstration might be useful.
 
-This demonstration is taken from the “Docker
-Mastery(http://dockermastery.com/)” course by @brettfisher. Running it
+This demonstration is taken from the “[Docker
+Mastery](http://dockermastery.com/)” course by @brettfisher. Running it
 is very simple:
 
 1.  Before you start make sure there is no service currently running on
@@ -834,5 +856,9 @@ application with
 1.  A persistent configuration file, supplied on a bind mount
 2.  Server via a MYSQL database cluster
 
-Note however that there is no persistent storage volumes for the
-database.
+Note however that:
+
+  - There is no persistent storage volumes for the database. However
+    they are easy to add.
+
+  - The demostration does bind mount the configuration file.
