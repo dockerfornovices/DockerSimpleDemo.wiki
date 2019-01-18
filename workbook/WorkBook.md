@@ -677,35 +677,41 @@ which is a common pattern when creating images.
 
 ### Task 16. Using ARG during Docker build
 
+Note: If short of time consider skipping this task
+
 The files for this task are located in the directory `FileSetE` for
 later reference.
 
-In task Task 12 we already looked at how to use environment values in a
-running container via the `-e` option.
+In task Task 12 we looked at how to use environment values in a running
+container via the `-e` option.
 
 It’s also possible to pass configuration values to an image at build
 time. Let’s modify our previous Lua development environment. Instead of
 passing on the required Lua version at run time, we’ll pass it in at
 build time and create an image with only the single required version of
-LUA
+Lua
 
-There is an example Docker file, `luadev.dockerfile` which expects a Lua
-version string at **build** time. We can then reference this as a
-variable during the Docker build process. **But** the value of
-`{LUA_VERSION}` is not available to the Docker container at run time.
+In the example Docker file, `luadev.dockerfile`, the value of the build
+argument `LUA_VERSION` is used when installaing Lua. A default value is
+also supplied if no value is supplied during the build.
 
-Let’s try it (make sire `FileSetE` is youur current working
+Note: We can then reference this as a argument during the Docker build.
+But the value of `LUA_VERSION` is **not** available to the Docker
+container at run time.
+
+Let’s try it (make sure `FileSetE` is the current working
     directory)
 
-    docker image build -f lua.dockerfile --build-arg LUA_VERSION=5.2 --tag luadev:5.2 .
+    docker image build -f lua.dockerfile --build-arg LUA_VERSION=5.2 --tag luadev:local-5.2 .
 
 Note he version tag is used to identify the image, compared to other
-`luadev` images, and don’t forget the “`.`” at the end to (the build
-context)
+`luadev` images we may have, and don’t forget the “`.`” at the end to
+(the build context)
 
-and then verify that the correct version has been configured with
+and then verify that the correct version has been configured
+    with
 
-    docker container run --rm -it --name myLuadev luadev:5.2 lua -v
+    docker container run --rm -it --name myLuadev luadev:local-5.2 lua -v
 
 (Note: The default command (in this image has been ovridden at the
 command line
@@ -716,7 +722,7 @@ Note: If short of time consider skipping this task
 
 Every Docker image can be identified by a sha1 hash, which can be handy,
 but is not very user friendly. To see the sha1 ID of an image use the
-`doci ls` command.
+`docker image ls` command.
 
 As well as the ID, images can be tagged with “aliases”. The term aliases
 is not generally used, but the commonnly use term tag is misleading as
