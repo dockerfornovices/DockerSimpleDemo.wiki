@@ -4,7 +4,7 @@
 
 # Docker Workbook
 
-Publication Date: 17-Jan-2019
+Publication Date: 18-Jan-2019
 
 You can find up to date versions of this workbook and supporting
 material at https://github.com/alecthegeek/DockerSimpleDemo
@@ -132,7 +132,8 @@ debian:testing-slim` will pull down 27Mb compared to 49Mb for the
 
 #### Task 3.1. Run an image not pulled into the local cache?
 
-Note: This task should be skipped if short of time.
+**Note: This task should be skipped if short of time or you have limited
+network access.**
 
   - Delete the image we downloaded
     
@@ -676,8 +677,11 @@ which is a common pattern when creating images.
 
 ### Task 16. Using ARG during Docker build
 
-We already looked at how to use environment values in a running
-container via the `-e` option.
+The files for this task are located in the directory `FileSetE` for
+later reference.
+
+In task Task 12 we already looked at how to use environment values in a
+running container via the `-e` option.
 
 It’s also possible to pass configuration values to an image at build
 time. Let’s modify our previous Lua development environment. Instead of
@@ -685,19 +689,26 @@ passing on the required Lua version at run time, we’ll pass it in at
 build time and create an image with only the single required version of
 LUA
 
-There is an example Docker file, `luadev3.dockerfile` which expects a
-Lua version string at build time. We can then reference this as a
-environment variable during the Docker build process. **But** the value
-of `{LUA_VERSION}` is not available to the Docker container at run time.
+There is an example Docker file, `luadev.dockerfile` which expects a Lua
+version string at **build** time. We can then reference this as a
+variable during the Docker build process. **But** the value of
+`{LUA_VERSION}` is not available to the Docker container at run time.
 
-You can use the this Docker file to experiment. Build it
-    with
+Let’s try it (make sire `FileSetE` is youur current working
+    directory)
 
-    docker image build -f luaV3.dockerfile --build-arg LUA_VERSION=5.2 --tag luadev3 .
+    docker image build -f lua.dockerfile --build-arg LUA_VERSION=5.2 --tag luadev:5.2 .
+
+Note he version tag is used to identify the image, compared to other
+`luadev` images, and don’t forget the “`.`” at the end to (the build
+context)
 
 and then verify that the correct version has been configured with
 
-    docker container run --rm -it --name myLuadev luadev3 lua -v
+    docker container run --rm -it --name myLuadev luadev:5.2 lua -v
+
+(Note: The default command (in this image has been ovridden at the
+command line
 
 ### Task 17. Tagging builds and pushing to Docker Hub
 
