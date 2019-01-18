@@ -877,8 +877,8 @@ is very simple:
 1.  Before you start make sure there is no service currently running on
     port 80 (e.g. `netstat -tuplen`)
 
-2.  Download the Docker Compose YAML
-    file(https://github.com/BretFisher/udemy-docker-mastery/blob/master/compose-sample-1/compose-3.yml)
+2.  Download the Docker Compose [YAML
+    file](https://github.com/BretFisher/udemy-docker-mastery/blob/master/compose-sample-1/compose-3.yml)
     into a directory (`/tmp` will
     do)
 
