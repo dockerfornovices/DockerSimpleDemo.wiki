@@ -42,8 +42,6 @@ with access to the `docker` command. Some tasks will require two terminals to be
 Before starting the workbook download the files from the companion
 [[Git repo]](https://github.com/alecthegeek/DockerSimpleDemo)
 (you can clone the repo or download a zip version).
-At the current time make sure you are using the `lca2019` branch.
-Note: The material will be merged to the master branch soon.
 
 [##] Basic operations
 
@@ -71,6 +69,11 @@ the version tag should always be present.
 and by convention it is usually the latest production version of a container image.
 But this is not a guarantee and you should check that latest really is the correct version for
 your purposes, or specify a different tag.
+
+* In order to save people typing effort when doing these tasks we will
+often omit the tag and assume the default latest. That also means
+that in the later build exercices we use the `lastest` tag to reduce
+image downloads.
 
 [###] m4_ExNumber. Contents of a Docker image
 
@@ -256,7 +259,7 @@ Let's try some of those things on our stopped container
 
 
 ```
-docc start -it myAlpine
+docc start -a myAlpine
 ```
 
 This time we used the `-it` option to attach the container to our terminal.
@@ -370,18 +373,15 @@ You can also test the API with a browser on the same URL.
 
 Extra Bonus -- skip on 1st reading.
 
-<!-- #TODO Make sure the URL link works after code merge -->
-
-
 Side Note for later consumption:
-the [[Dockefile]](https://github.com/alecthegeek/DockerSimpleDemo/blob/lca2019/FileSetA/Dockerfile)
+the [[Dockefile]](https://github.com/alecthegeek/DockerSimpleDemo/blob/master/FileSetA/Dockerfile)
 for this example has a couple of more advanced features.
 
 1. [[Multi stage builds]](https://docs.docker.com/develop/develop-images/multistage-build/)
 to substantially reduce the final image size
 
 2. A [[HEALTHCHECK]](https://docs.docker.com/engine/reference/builder/#healthcheck) command in the
-[[Dockerfile]](https://github.com/alecthegeek/DockerSimpleDemo/blob/lca2019/FileSetA/Dockerfile#L20)
+[[Dockerfile]](https://github.com/alecthegeek/DockerSimpleDemo/blob/master/FileSetA/Dockerfile#L20)
 to create a container health check. You can see the current health
 of the container with the `inspect` command. For instance
 
@@ -636,7 +636,7 @@ environment variable `$LUA_VERSION`.
 4. Now build
 
 ```
-docker image build -f lua.dockerfile  --tag luadev:0.1 .`
+docker image build -f lua.dockerfile  --tag luadev:0.1 .
 ```
 
 TIP: Notice the build context (`.`) at the end of the command. Very easy to miss!
@@ -708,6 +708,8 @@ docker container run --rm -it --name myLuadev luadev:local-5.2 lua -v
 
 Note: If short of time consider skipping this task
 
+Note: This example assumes that directory `FileSetE` is your current default directory.
+
 Every Docker image can be identified by a sha1 hash, which can be handy, but is not very user friendly.
 To see the sha1 ID of an image use the `docker image ls` command.
 
@@ -716,8 +718,16 @@ but the commonnly use term tag is misleading as it is also a specific sub field 
 
 * Create a local image and then run ls to the details of 
 
+Before starting You can remove any previous builds of these image
+
 ```
-doci build -f FileSetB/luaDev/lua.dockerfile -t myimage:0.1 .
+doci rm myimage:0.1
+```
+
+Now build the image
+
+```
+doci build -f lua.dockerfile -t myimage:0.1 .
 doci ls
 ```
 and see something like
@@ -748,6 +758,8 @@ Docker registry over the network.
 I have an account on Docker Hub called alecthegeek and I can push my new image
 to Hub.
 
+Note: In these examples you will need to supply your own Docker Hub account name
+
 1. Give the image the correct alias that includes my account name
 2. Push using the new alias
 
@@ -770,7 +782,7 @@ I can now push this image to Docker Hub, assuming I already have an account
 2. At the Docker command line
 
     ```
-    docker login
+    docker login -u alecthegeek
     doci push alecthegeek/myimage:0.1 
     ```
 
@@ -778,8 +790,6 @@ I can now push this image to Docker Hub, assuming I already have an account
 Docker Hub is not the only registry you can use. You just need to add extra information to the alias
 to reference different providers (including your own private local registries).
 
-TIP: GitLab provides Docker private registry services free of cost.
-See [[https://docs.gitlab.com/ee/user/project/container_registry.html]](https://docs.gitlab.com/ee/user/project/container_registry.html)
 
 For example you download one my images from the GitLab registry as follows
 
@@ -796,12 +806,14 @@ containing the Docker image, but the basic layout is as follows:
 
 Everything but the repo-name will default.
 
-`host-name`: Docker Hub
-`port-number`: Docker default port
-`namespace`: blank -- for any images you need to push you will need to supply a value here
-`repo-name`: Must be supplied
-`tag`: "`latest`"
+* `host-name`: Docker Hub
+* `port-number`: Docker default port
+* `namespace`: blank -- for any images you need to push you will need to supply a value here. For pulls a blank will pull from the Hub default repositories
+* `repo-name`: Must be supplied
+* `tag`: "`latest`"
 
+TIP: GitLab provides Docker private registry services free of cost.
+See [[https://docs.gitlab.com/ee/user/project/container_registry.html]](https://docs.gitlab.com/ee/user/project/container_registry.html)
 
 Side Note: It is possible, but not common, to transfer Docker images using
 [[Sneakernet]](https://en.wikipedia.org/wiki/Sneakernet)
@@ -855,14 +867,18 @@ course by @brettfisher. Running it is very simple:
 
 1. Before you start make sure there is no service currently running on port 80 (e.g. `netstat -tuplen`)
 
-2. Download the Docker Compose [YAML file](https://github.com/BretFisher/udemy-docker-mastery/blob/master/compose-sample-1/compose-3.yml)
+2. Download the Docker Compose [[YAML file]](https://github.com/BretFisher/udemy-docker-mastery/blob/master/compose-sample-1/compose-3.yml)
 into a directory (`/tmp` will do)
 
 ```
 wget -P /tmp https://raw.githubusercontent.com/BretFisher/udemy-docker-mastery/master/compose-sample-1/compose-3.yml
 ```
 
-3. Run the command `docker-compose -f /tmp/compose-3.yml up`
+3. Run the command
+
+```
+docker-compose -f /tmp/compose-3.yml up
+```
 
 4. Once the messages stop streaming past on your terminal open the URL `http://0.0.0.0`
 
