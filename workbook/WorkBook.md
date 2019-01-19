@@ -4,7 +4,7 @@
 
 # Docker Workbook
 
-Publication Date: 18-Jan-2019
+Publication Date: 19-Jan-2019
 
 You can find up to date versions of this workbook and supporting
 material at https://github.com/alecthegeek/DockerSimpleDemo
@@ -223,10 +223,10 @@ In both cases the state should be `run`
   - What is the state? Run the two commands (`inspect` and `ls`) we ran
     previously. We get different results
 
-  - Try the `-a` option on `docc ls`, i.e. `docc ls -a` and we can see
+  - Try the `-a` option on `docc ls`, i.e. `docc ls -a` and we can see
     the stopped container.
 
-So generally always use the `-a` option to `ls`, i.e. `docc ls -a`.
+So generally always use the `-a` option to `ls`, i.e. `docc ls -a`.
 
 Why doesn’t the container just vanish when we stop it? There are a few
 useful things we can do with a stopped container:
@@ -414,7 +414,7 @@ created for you.
 So let’s use a very simple Lua development environment and start coding.
 
 1.  On your work station operating system create a development
-    directory, e.g. `mkdir luaCode`
+    directory, e.g. `mkdir luaCode`
 
 2.  Copy some Lua code into your new directory (this has already been
     done in the supplied examples, so if you are in the root of the
@@ -427,8 +427,8 @@ So let’s use a very simple Lua development environment and start coding.
         docc run --rm -it --mount type=bind,source=$PWD/FileSetB/luaCode,destination=/code --name myLuadev alecthegeek/lua-dev:latest
 
 4.  On your workstation (not in your container) start up your favourite
-    code editor so you edit the Lua code,
-    e.g. `FileSetB/luaCode/example1.lua`
+    code editor so you edit the Lua code, e.g.
+    `FileSetB/luaCode/example1.lua`
 
 5.  Run the the Lua code on the container (`./example1.lua`) and see the
     bug
@@ -631,7 +631,7 @@ commands you will see in most Docker files:
 <!-- end list -->
 
 2.  Create a new empty directory that will contain **only** the files
-    needed to build your container e.g. `mkdir FileSetD`
+    needed to build your container e.g. `mkdir FileSetD`
 
 3.  At run time we want a .profile file that will set up the correct lua
     version depending on the environment variable `$LUA_VERSION`.
@@ -875,7 +875,7 @@ Mastery](http://dockermastery.com/)” course by @brettfisher. Running it
 is very simple:
 
 1.  Before you start make sure there is no service currently running on
-    port 80 (e.g. `netstat -tuplen`)
+    port 80 (e.g. `netstat -tuplen`)
 
 2.  Download the Docker Compose [YAML
     file](https://github.com/BretFisher/udemy-docker-mastery/blob/master/compose-sample-1/compose-3.yml)
