@@ -65,7 +65,7 @@ Notes:
     many, images you can download and use.
 
   - When pulling images from the command line, it’s common to omit the
-    tag and assume the default `latest`. However when specifiying images
+    tag and assume the default `latest`. However when specifying images
     for deployment (e.g. in a Docker file) then the version tag should
     always be present.
 
@@ -77,7 +77,7 @@ Notes:
 
   - In order to save people typing effort when doing these tasks we will
     often omit the tag and assume the default latest. That also means
-    that in the later build exercices we use the `lastest` tag to reduce
+    that in the later build exercises we use the `lastest` tag to reduce
     image downloads.
 
 ### Task 2. Contents of a Docker image
@@ -91,7 +91,7 @@ look for the values for `Cmd` and `Env` metadata.
 
 (Remember the search command in `less` is the `/` character.)
 
-Note: Passing value via the Environment (Env metadata) is one of the
+Note: Passing value via the environment (Env metadata) is one of the
 ways we pass config information into a container at start-up. There are
 multiple values for Cmd and Env because of the way that images are build
 up from layers. The commands below resolve this ambiguity.
@@ -114,7 +114,9 @@ your terminal session. Refer to the
 [documentation](https://docs.docker.com/v17.09/edge/engine/reference/commandline/container_run/#options)
 for more details.
 
-You can now type Linux shell commands at the container shell prompt.
+You can now type Linux shell commands at the container shell prompt. For
+instance get a list of every process running in the container with `ps
+-ef` (it’s a very short list\!)
 
 Type `exit` to stop the container and then type `docker container rm
 myAlpine` to remove the container.
@@ -123,10 +125,11 @@ Note: Many Linux images for Docker, by default, do not contain the usual
 full featured shell program you a are probably used to (for example Bash
 or Zsh). Instead a smaller programs such as
 [Dash](https://wiki.archlinux.org/index.php/Dash) or
-[BusyBox](https://busybox.net/about.html) is installed. In most
+[BusyBox](https://busybox.net/about.html) is installed. For many
 environments this should not be a problem, but be aware that your
-favourite advanced sheel features may not the available “out of the
-box”.
+favourite advanced shell features may not the available “out of the
+box”. You can always build an image with your favourite tools
+installed – more in building images later.
 
 TIP: Alpine Linux is a very small and useful Linux distro. However if it
 is too limited for your needs and you want to use Debian then consider
@@ -152,11 +155,11 @@ network access.**
 
 If the image is not in our local cache then it will get automatically
 downloaded, in simple development environments we don’t often use
-`docker image pull ...`
+`docker image pull ...` explicitly.
 
 ### Task 4. Stop a container
 
-Note: We will look at the lifecycles of containers in the next section.
+Note: We will look at the life cycles of containers in the next section.
 For now let’s just shut down the running container called `myAlpine`.
 
   - Stop the container with
@@ -176,15 +179,16 @@ For now let’s just shut down the running container called `myAlpine`.
     
         docker container rm myAlpine
 
+## Basic container life cycle
+
 It’s tedious to keep typing `docker container ...` and `docker image
 ...` so let’s make life easier with some aliases.
 
     alias doci="docker image"
     alias docc="docker container"
 
-The rest of these examples assume you have created these aliases.
-
-## Basic container life cycle
+****The rest of these examples assume you have created these
+aliases.****
 
 ### Task 5. Run state
 
@@ -248,7 +252,7 @@ Let’s try some of those things on our stopped container
 This time we used the `-it` option to attach the container to our
 terminal.
 
-Now switch to second teminal and see the state of the container low
+Now switch to second terminal and see the state of the container low
 
     docc inspect --format {{.State.Status}} myAlpine
 
@@ -332,7 +336,7 @@ using `-p`, or a storage volume using `-v`) to an external entity the
 external description is on the left, then a `:` followed by the
 container resource.
 
-Test this by running curl or your browser against the url
+Test this by running curl or your browser against the URL
 `http://0.0.0.0:8089/people`. For example with curl
 
     curl -v http://0.0.0.0:8089/people
@@ -506,9 +510,9 @@ execute that inside the SQLite command processor instead.
     
         docker volume inspect db-demo
     
-    (Ue the `docker volume rm db-demo` command to remove when finished)
+    (Use the `docker volume rm db-demo` command to remove when finished)
 
-For you convience after the workshop the Dockerfile used to build the
+For you convenience after the workshop the Dockerfile used to build the
 image used in this task is located in the directory `FileSetC`.
 
 ### Task 12. Environment Values
@@ -568,8 +572,8 @@ But we can see the log output with the `docker container logs` command,
 Hit `<ctrl-c>` to exit the log display and then remove the image with
 `docc rm -f myAlpine`
 
-NOTE: Becasue Docker expects containers to write log messages to stdout
-or stderr. Docker startup script (started by the CMD or ENTRYPOINT
+NOTE: Because Docker expects containers to write log messages to stdout
+or stderr. Docker start up script (started by the CMD or ENTRYPOINT
 entries) should connect the application log to stdout after starting the
 main container process.
 
@@ -580,7 +584,7 @@ sometimes you need something different. Let’s build our own images
 
 ### Task 14. Building Images
 
-Let’s build the image from task Task 12, that image contains muiltple
+Let’s build the image from task Task 12, that image contains multiple
 versions of Lua.
 
 As well installing the different versions of Lua we will also need to
@@ -694,7 +698,7 @@ build time and create an image with only the single required version of
 Lua
 
 In the example Docker file, `luadev.dockerfile`, the value of the build
-argument `LUA_VERSION` is used when installaing Lua. A default value is
+argument `LUA_VERSION` is used when installing Lua. A default value is
 also supplied if no value is supplied during the build.
 
 Note: We can then reference this as a argument during the Docker build.
@@ -715,7 +719,7 @@ and then verify that the correct version has been configured
 
     docker container run --rm -it --name myLuadev luadev:local-5.2 lua -v
 
-(Note: The default command (in this image has been ovridden at the
+(Note: The default command (in this image has been over-ridden at the
 command line
 
 ### Task 17. Tagging builds and pushing to Docker Hub
@@ -730,8 +734,8 @@ but is not very user friendly. To see the sha1 ID of an image use the
 `docker image ls` command.
 
 As well as the ID, images can be tagged with “aliases”. The term aliases
-is not generally used, but the commonnly use term tag is misleading as
-it is also a specific sub field of the alias. Let’s look at an example
+is not generally used, but the commonly use term tag is misleading as it
+is also a specific sub field of the alias. Let’s look at an example
 
   - Create a local image and then run ls to the details of
 
@@ -835,7 +839,7 @@ commands).
 
 By default the value of any build args (ARG in the dockerfile) do not
 make it into the container runtime, although can find them with the
-comand `docker container inspect`.
+command `docker container inspect`.
 
 However we can create ENV values during the build which will appear in
 the container’s environment.
@@ -864,7 +868,7 @@ multiple images that may be required to create a service.
 
 Note: `docker-compose` can be be considered as high level wrapper around
 the various `docker ...` commands. You should be familiar with how the
-lower level comands work before you start using `docker-compose` in
+lower level commands work before you start using `docker-compose` in
 earnest. Also Do not confuse `docker-compose` with
 container-orchestration tools such as Kubernetes.
 
@@ -912,4 +916,4 @@ Note however that:
   - There is no persistent storage volumes for the database. However
     they are easy to add.
 
-  - The demostration does bind mount the configuration file.
+  - The demonstration does bind mount the configuration file.
