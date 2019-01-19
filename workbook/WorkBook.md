@@ -7,7 +7,7 @@
 Publication Date: 19-Jan-2019
 
 You can find up to date versions of this workbook and supporting
-material at https://github.com/alecthegeek/DockerSimpleDemo
+material at https://github.com/dockerfornovices/DockerSimpleDemo
 
 A copy of this workbook is also available on Google Drive. Feel free to
 make a copy and add your own
@@ -24,11 +24,12 @@ networks.
 This workbook is written for people attending the related “Docker for
 Novices” workshop. It may be useful as a stand-alone resource, but it
 will be useful to review the
-[slides](https://raw.githubusercontent.com/wiki/alecthegeek/DockerSimpleDemo/novicesguidetodocker.odp)
+[slides](https://raw.githubusercontent.com/wiki/dockerfornovices/DockerSimpleDemo/novicesguidetodocker.odp)
 as well.
 
 You will need a working Docker environment. Follow the instructions in
-the [SetUp](https://github.com/alecthegeek/DockerSimpleDemo/wiki/SetUp)
+the
+[SetUp](https://github.com/dockerfornovices/DockerSimpleDemo/wiki/SetUp)
 section.
 
 **NOTE**: These examples do not show all the options or uses of Docker,
@@ -42,8 +43,8 @@ need to open a terminal with access to the `docker` command. Some tasks
 will require two terminals to be open.
 
 Before starting the workbook download the files from the companion [Git
-repo](https://github.com/alecthegeek/DockerSimpleDemo) (you can clone
-the repo or download a zip version).
+repo](https://github.com/dockerfornovices/DockerSimpleDemo) (you can
+clone the repo or download a zip version).
 
 ## Basic operations
 
@@ -317,7 +318,7 @@ the correct URL. For example
 Pull and run the API container as
     follows
 
-    docc run -p 8089:8000 --rm -d --name myAPIserver alecthegeek/api-server:latest
+    docc run -p 8089:8000 --rm -d --name myAPIserver dockerfornovices/api-server:latest
 
 The Docker engine exposes the API on port 8089 on the **host**
 interface.
@@ -347,7 +348,7 @@ You can also test the API with a browser on the same URL.
 Extra Bonus – skip on 1st reading.
 
 Side Note for later consumption: the
-[Dockefile](https://github.com/alecthegeek/DockerSimpleDemo/blob/master/FileSetA/Dockerfile)
+[Dockefile](https://github.com/dockerfornovices/DockerSimpleDemo/blob/master/FileSetA/Dockerfile)
 for this example has a couple of more advanced features.
 
 1.  [Multi stage
@@ -357,7 +358,7 @@ for this example has a couple of more advanced features.
 2.  A
     [HEALTHCHECK](https://docs.docker.com/engine/reference/builder/#healthcheck)
     command in the
-    [Dockerfile](https://github.com/alecthegeek/DockerSimpleDemo/blob/master/FileSetA/Dockerfile#L20)
+    [Dockerfile](https://github.com/dockerfornovices/DockerSimpleDemo/blob/master/FileSetA/Dockerfile#L20)
     to create a container health check. You can see the current health
     of the container with the `inspect` command. For instance
 
@@ -424,7 +425,7 @@ So let’s use a very simple Lua development environment and start coding.
     development environment) with the `--mount`
         parameter
     
-        docc run --rm -it --mount type=bind,source=$PWD/FileSetB/luaCode,destination=/code --name myLuadev alecthegeek/lua-dev:latest
+        docc run --rm -it --mount type=bind,source=$PWD/FileSetB/luaCode,destination=/code --name myLuadev dockerfornovices/lua-dev:latest
 
 4.  On your workstation (not in your container) start up your favourite
     code editor so you edit the Lua code, e.g.
@@ -458,15 +459,15 @@ for all data storage methods.
 
 Let’s see volumes in action
 
-By default the alecthegeek/sqlite image will display the output from
-SQLite `.schema` command, but if a string is supplied it will execute
-that inside the SQLite command processor instead.
+By default the dockerfornovices/sqlite image will display the output
+from SQLite `.schema` command, but if a string is supplied it will
+execute that inside the SQLite command processor instead.
 
 1.  First let’s just confirm what happens when we don’t use
         volumes
     
-        docc run --rm -it alecthegeek/sqlite:0.1 $'create table t1  (c1 varchar(20));'
-        docc run --rm -it alecthegeek/sqlite:0.1 $'insert into t1 values (\'hello\');'
+        docc run --rm -it dockerfornovices/sqlite:0.1 $'create table t1  (c1 varchar(20));'
+        docc run --rm -it dockerfornovices/sqlite:0.1 $'insert into t1 values (\'hello\');'
     
     We’ve run the container twice, once to create a table and then again
     to insert data. But the changes are thrown away each time the
@@ -490,9 +491,9 @@ that inside the SQLite command processor instead.
     access our persistent
         database.
     
-        docc run --rm -it --mount type=volume,source=db-demo,target=/data alecthegeek/sqlite:0.1 $'create table t1  (c1 varchar(20));'
-        docc run --rm -it --mount type=volume,source=db-demo,target=/data alecthegeek/sqlite:0.1 $'insert into t1 values (\'hello\');'
-        docc run --rm -it --mount type=volume,source=db-demo,target=/data alecthegeek/sqlite:0.1 $'select * from t1;'
+        docc run --rm -it --mount type=volume,source=db-demo,target=/data dockerfornovices/sqlite:0.1 $'create table t1  (c1 varchar(20));'
+        docc run --rm -it --mount type=volume,source=db-demo,target=/data dockerfornovices/sqlite:0.1 $'insert into t1 values (\'hello\');'
+        docc run --rm -it --mount type=volume,source=db-demo,target=/data dockerfornovices/sqlite:0.1 $'select * from t1;'
     
     (the `$'...'` is fancy Bash quoting so that the “`'`” single quote
     charactor can be passed through to the SQL processor)
@@ -536,7 +537,7 @@ ln -s /usr/bin/lua${LUA_VERSION:-5.3} /usr/bin/lua
 We can see this by running the image as
     follows
 
-    docc run --rm -it -e "LUA_VERSION=5.2" --name myLuaDev alecthegeek/luadev2:latest
+    docc run --rm -it -e "LUA_VERSION=5.2" --name myLuaDev dockerfornovices/luadev2:latest
 
 Type `lua -v` at the container prompt to see the currently active
 version, and then `exit`
@@ -766,8 +767,8 @@ the alias.
 However the second reason for using an alias is to push and pull images
 to and from Docker registry over the network.
 
-I have an account on Docker Hub called alecthegeek and I can push my new
-image to Hub.
+I have an account on Docker Hub called dockerfornovices and I can push
+my new image to Hub.
 
 Note: In these examples you will need to supply your own Docker Hub
 account name
@@ -777,14 +778,14 @@ account name
 
 As images can have multiple aliases we don’t need to rebuilt
 
-    doci tag myimage:0.1  alecthegeek/myimage:0.1
+    doci tag myimage:0.1  dockerfornovices/myimage:0.1
 
 Notice how the in both cases it’s the same image (look at the ID), but
-an entryshows up for each
+an entry shows up for each
     alias.
 
     REPOSITORY                                 TAG                 IMAGE ID            CREATED             SIZE
-    alecthegeek/myimage                        0.1                 7a1a8dbdbcfd        17 minutes ago      4.7MB
+    #TODO fix alecthegeek/myimage                        0.1                 7a1a8dbdbcfd        17 minutes ago      4.7MB
     myimage                                    0.1                 7a1a8dbdbcfd        17 minutes ago      4.7MB
 
 I can now push this image to Docker Hub, assuming I already have an
@@ -793,7 +794,7 @@ account
 2.  At the Docker command line
     
         docker login -u alecthegeek
-        doci push alecthegeek/myimage:0.1 
+        doci push dockerfornovices/myimage:0.1 
 
 Docker Hub is not the only registry you can use. You just need to add
 extra information to the alias to reference different providers
