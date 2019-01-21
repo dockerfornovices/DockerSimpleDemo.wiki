@@ -5,14 +5,14 @@ I'm just a happy student.
 
 More about the container commands at  https://docs.docker.com/engine/reference/commandline/container/
 
-Liz Rice's video for insight on how it works under the hood (https://youtu.be/_TsSmSu57Zo), or less condensed, slightly simpler version (https://youtu.be/Utf-A4rODH8))
+Liz Rice's video for insight on how Docker works under the hood (https://youtu.be/_TsSmSu57Zo), or less condensed, slightly simpler version (https://youtu.be/Utf-A4rODH8))
 
 Examples used in the demos can be found here
 https://github.com/PaperCutSoftware/DockerSimpleDemo
 
 Example shell aliases and functions at https://gist.github.com/f3l1x/4c3bb59397d976ac83f0 and https://github.com/tcnksm/docker-alias
 
-Writing Dockerfiles and related topics
+Writing Dockerfiles, Running Images and related topics
 
 * Dockerfile Best Practices  https://docs.docker.com/develop/develop-images/dockerfile_best-practices/
 
@@ -24,11 +24,6 @@ Writing Dockerfiles and related topics
 
 * Container Labels  http://label-schema.org/rc1/
 
-
-
-
-[5 Patterns for Success for Application Transformation](https://dockercon.docker.com/watch/w1gCK5PSt3JuGBLLELH9WG) Some good tips on running legacy applications in Docker
-
 Adding health checks to containers  https://howchoo.com/g/zwjhogrkywe/how-to-add-a-health-check-to-your-docker-container
 
 Docking logging https://docs.docker.com/config/containers/logging/
@@ -37,6 +32,11 @@ https://docs.docker.com/compose/startup-order/
 
 https://docs.docker.com/engine/reference/commandline/login/#credentials-store
 
+Docker Volumes: https://docs.docker.com/storage/volumes/
+
+[5 Patterns for Success for Application Transformation](https://dockercon.docker.com/watch/w1gCK5PSt3JuGBLLELH9WG) Some good tips on running legacy applications in Docker
+
+More Conceptual information
 
 https://medium.com/@kelseyhightower/12-fractured-apps-1080c73d481c
 
@@ -44,4 +44,3 @@ https://medium.com/@kelseyhightower/12-fractured-apps-1080c73d481c
 https://12factor.net/
 
 
-Docker Volumes: https://docs.docker.com/storage/volumes/

@@ -8,7 +8,7 @@ m4_define([m4_ExNumberNoBump],Task [m4_counter])m4_dnl
 Publication Date: m4_syscmd([date +%d-%b-%Y])
 
 You can find up to date versions of this workbook and supporting material
-at https://github.com/alecthegeek/DockerSimpleDemo
+at https://github.com/dockerfornovices/DockerSimpleDemo
 
 A copy of this workbook is also available on Google Drive.
 Feel free to make a copy and add your own notes.
@@ -24,11 +24,11 @@ This workbook is written for  people attending the related
 "Docker for Novices" workshop.
 It may be useful as a stand-alone resource,
 but it will be useful to review the
-[[slides]](https://raw.githubusercontent.com/wiki/alecthegeek/DockerSimpleDemo/novicesguidetodocker.odp)
+[[slides]](https://raw.githubusercontent.com/wiki/dockerfornovices/DockerSimpleDemo/novicesguidetodocker.odp)
 as well.
 
 You will need a working Docker environment.
-Follow the instructions in the [[SetUp]](https://github.com/alecthegeek/DockerSimpleDemo/wiki/SetUp) section.
+Follow the instructions in the [[SetUp]](https://github.com/dockerfornovices/DockerSimpleDemo/wiki/SetUp) section.
 
 __NOTE__: These examples do not show all the  options or uses of Docker,
 and the explanations are not exhaustive.
@@ -40,7 +40,7 @@ All these examples use the Docker command line interface and you will need to op
 with access to the `docker` command. Some tasks will require two terminals to be open.
 
 Before starting the workbook download the files from the companion
-[[Git repo]](https://github.com/alecthegeek/DockerSimpleDemo)
+[[Git repo]](https://github.com/dockerfornovices/DockerSimpleDemo)
 (you can clone the repo or download a zip version).
 
 [##] Basic operations
@@ -62,7 +62,7 @@ Notes:
 * [[Docker Hub]](https://hub.docker.com/) is a public registry of many, many, images you can download and use.
 
 * When pulling images from the command line, it's common to omit the tag and assume the
-default `latest`. However when specifiying images for deployment (e.g. in a Docker file) then
+default `latest`. However when specifying images for deployment (e.g. in a Docker file) then
 the version tag should always be present.
 
 * The tag `latest` is not guaranteed to be the latest version. It's just the default tag,
@@ -72,7 +72,7 @@ your purposes, or specify a different tag.
 
 * In order to save people typing effort when doing these tasks we will
 often omit the tag and assume the default latest. That also means
-that in the later build exercices we use the `lastest` tag to reduce
+that in the later build exercises we use the `lastest` tag to reduce
 image downloads.
 
 [###] m4_ExNumber. Contents of a Docker image
@@ -88,7 +88,7 @@ but as an example look for the values for `Cmd` and `Env` metadata.
 
 (Remember the search command in `less` is the `/` character.)
 
-Note: Passing value via the Environment (Env metadata) is one of the ways we pass config information
+Note: Passing value via the environment (Env metadata) is one of the ways we pass config information
 into a container at start-up. There are multiple values for Cmd and Env because
 of the way that images are build up from layers. The commands below resolve this ambiguity.
 
@@ -113,6 +113,8 @@ Refer to the
 for more details.
 
 You can now type Linux shell commands at the container shell prompt.
+For instance get a list of every process running in the container with
+`ps -ef` (it's a very short list!)
 
 Type `exit` to stop the container and then type `docker container rm myAlpine` to remove the container.
 
@@ -120,8 +122,9 @@ Note: Many Linux images for Docker, by default, do not contain the usual full fe
 you a are probably used to
 (for example Bash or Zsh).
 Instead a smaller programs such as [[Dash]](https://wiki.archlinux.org/index.php/Dash)
-or [[BusyBox]](https://busybox.net/about.html) is installed. In most environments this should not be a problem,
-but be aware that your favourite advanced sheel features may not the available "out of the box".
+or [[BusyBox]](https://busybox.net/about.html) is installed. For many environments this should not be a problem,
+but be aware that your favourite advanced shell features may not the available "out of the box". You can always
+build an image with your favourite tools installed -- more in building images later.
 
 TIP: Alpine Linux is a very small and useful Linux distro. However if it is too limited for
 your needs and you want to use Debian then consider using a `*slim` tag. For instance 
@@ -149,10 +152,11 @@ the `testing` tag.
 
 If the image is not in our local cache then it will get automatically downloaded,
 in simple development environments we don't often use `docker image pull ...`
+explicitly.
 
 [###] m4_ExNumber. Stop a container
 
-Note: We will look at the lifecycles of containers in the next section. For now let's just shut
+Note: We will look at the life cycles of containers in the next section. For now let's just shut
 down the running container called `myAlpine`.
 
 
@@ -179,7 +183,8 @@ down the running container called `myAlpine`.
     ```
     docker container rm myAlpine
     ```
-    
+
+[##] Basic container life cycle
 
 It's tedious to keep typing `docker container ...` and `docker image ...`
 so let's make life easier with some aliases.
@@ -189,9 +194,7 @@ alias doci="docker image"
 alias docc="docker container"
 ```
 
-The rest of these examples assume you have created these aliases.
-
-[##] Basic container life cycle
+**__The rest of these examples assume you have created these aliases.__**
 
 [###] m4_ExNumber. Run state
 
@@ -264,7 +267,7 @@ docc start -a myAlpine
 
 This time we used the `-it` option to attach the container to our terminal.
 
-Now switch to second teminal and see the state of the container low 
+Now switch to second terminal and see the state of the container low 
 
 ```
 docc inspect --format {{.State.Status}} myAlpine
@@ -340,7 +343,7 @@ workstation, and then hitting the server with HTML GET request on the correct UR
 Pull and run the API container as follows
 
 ```
-docc run -p 8089:8000 --rm -d --name myAPIserver alecthegeek/api-server:latest
+docc run -p 8089:8000 --rm -d --name myAPIserver dockerfornovices/api-server:latest
 ```
 
 The Docker engine exposes the API on port 8089 on the **host** interface.
@@ -353,7 +356,7 @@ Generally when we are mapping a container resource
 to an external entity the external description is on the left, then a `:` followed by the
 container resource.
 
-Test this by running curl or your browser against the url `http://0.0.0.0:8089/people`.
+Test this by running curl or your browser against the URL `http://0.0.0.0:8089/people`.
 For example with curl
 
 ```
@@ -374,14 +377,14 @@ You can also test the API with a browser on the same URL.
 Extra Bonus -- skip on 1st reading.
 
 Side Note for later consumption:
-the [[Dockefile]](https://github.com/alecthegeek/DockerSimpleDemo/blob/master/FileSetA/Dockerfile)
+the [[Dockefile]](https://github.com/dockerfornovices/DockerSimpleDemo/blob/master/FileSetA/Dockerfile)
 for this example has a couple of more advanced features.
 
 1. [[Multi stage builds]](https://docs.docker.com/develop/develop-images/multistage-build/)
 to substantially reduce the final image size
 
 2. A [[HEALTHCHECK]](https://docs.docker.com/engine/reference/builder/#healthcheck) command in the
-[[Dockerfile]](https://github.com/alecthegeek/DockerSimpleDemo/blob/master/FileSetA/Dockerfile#L20)
+[[Dockerfile]](https://github.com/dockerfornovices/DockerSimpleDemo/blob/master/FileSetA/Dockerfile#L20)
 to create a container health check. You can see the current health
 of the container with the `inspect` command. For instance
 
@@ -445,7 +448,7 @@ if you are in the root of the project repo the following commands should work "a
 with the `--mount` parameter
 
     ```
-    docc run --rm -it --mount type=bind,source=$PWD/FileSetB/luaCode,destination=/code --name myLuadev alecthegeek/lua-dev:latest
+    docc run --rm -it --mount type=bind,source=$PWD/FileSetB/luaCode,destination=/code --name myLuadev dockerfornovices/lua-dev:latest
     ```
 
 4. On your workstation (not in your container) start up your favourite code editor so you edit the Lua code,
@@ -476,15 +479,15 @@ however the principles are identical for all data storage methods.
 
 Let's see volumes in action
 
-By default the alecthegeek/sqlite image will display the output from SQLite `.schema` command,
+By default the dockerfornovices/sqlite image will display the output from SQLite `.schema` command,
 but if a string is supplied it will execute that inside the SQLite command processor instead. 
 
 
 1. First let's just confirm what happens when we don't use volumes
 
     ```
-    docc run --rm -it alecthegeek/sqlite:0.1 $'create table t1  (c1 varchar(20));'
-    docc run --rm -it alecthegeek/sqlite:0.1 $'insert into t1 values (\'hello\');'
+    docc run --rm -it dockerfornovices/sqlite:0.1 $'create table t1  (c1 varchar(20));'
+    docc run --rm -it dockerfornovices/sqlite:0.1 $'insert into t1 values (\'hello\');'
     ```
 
     We've run the container twice, once to create a table and then again to insert data. But the changes are thrown
@@ -504,9 +507,9 @@ away each time the container is removed, so the SQL insert failed.
 3. Run the image three times (so a different container each time) and access our persistent database.
 
     ```
-    docc run --rm -it --mount type=volume,source=db-demo,target=/data alecthegeek/sqlite:0.1 $'create table t1  (c1 varchar(20));'
-    docc run --rm -it --mount type=volume,source=db-demo,target=/data alecthegeek/sqlite:0.1 $'insert into t1 values (\'hello\');'
-    docc run --rm -it --mount type=volume,source=db-demo,target=/data alecthegeek/sqlite:0.1 $'select * from t1;'
+    docc run --rm -it --mount type=volume,source=db-demo,target=/data dockerfornovices/sqlite:0.1 $'create table t1  (c1 varchar(20));'
+    docc run --rm -it --mount type=volume,source=db-demo,target=/data dockerfornovices/sqlite:0.1 $'insert into t1 values (\'hello\');'
+    docc run --rm -it --mount type=volume,source=db-demo,target=/data dockerfornovices/sqlite:0.1 $'select * from t1;'
     ```
 
     (the `$'...'` is fancy Bash quoting so that the "`'`" single quote charactor can be passed through to the SQL processor)
@@ -523,9 +526,9 @@ away each time the container is removed, so the SQL insert failed.
     docker volume inspect db-demo
     ```
 
-    (Ue the `docker volume rm db-demo` command to remove when finished)
+    (Use the `docker volume rm db-demo` command to remove when finished)
 
-For you convience after the workshop the Dockerfile used to build the image used in this task is
+For you convenience after the workshop the Dockerfile used to build the image used in this task is
 located in the directory `FileSetC`.
 
 [###]  m4_ExNumber. Environment Values
@@ -550,7 +553,7 @@ m4_include([../filerepo/FileSetD/lua.profile])
 We can see this by running the image as follows
 
 ```
-docc run --rm -it -e "LUA_VERSION=5.2" --name myLuaDev alecthegeek/luadev2:latest
+docc run --rm -it -e "LUA_VERSION=5.2" --name myLuaDev dockerfornovices/luadev2:latest
 ```
 
 Type `lua -v` at the container prompt to see the currently active version, and then `exit`
@@ -582,8 +585,8 @@ Hit `<ctrl-c>` to exit the log display and then remove the image with
 `docc rm -f myAlpine`
 
 
-NOTE: Becasue Docker expects containers to write log messages to stdout or stderr.
-Docker startup script
+NOTE: Because Docker expects containers to write log messages to stdout or stderr.
+Docker start up script
 (started by the CMD or ENTRYPOINT entries)
 should connect the application log to stdout after starting the main container process.
  
@@ -594,7 +597,7 @@ different. Let's build our own images
 
 [###] m4_ExNumber. Building Images
 
-Let's build the image from task m4_env_task, that image contains muiltple versions of Lua.
+Let's build the image from task m4_env_task, that image contains multiple versions of Lua.
 
 As well installing the different versions of Lua we will also need to copy over
 the custom `.profile` script.
@@ -679,7 +682,7 @@ Lua development environment. Instead of passing on the required Lua version at r
 pass it in at build time and create an image with only the single required version of Lua
 
 In the example Docker file, `luadev.dockerfile`, the value of the build argument
-`LUA_VERSION` is used when installaing Lua. A default value is also supplied
+`LUA_VERSION` is used when installing Lua. A default value is also supplied
 if no value is supplied during the build.
 
 Note: We can then reference this as a argument during the
@@ -702,7 +705,7 @@ and then verify that the correct version has been configured with
 docker container run --rm -it --name myLuadev luadev:local-5.2 lua -v
 ```
 
-(Note: The default command (in this image has been ovridden at the command line
+(Note: The default command (in this image has been over-ridden at the command line
 
 [###] m4_ExNumber. Tagging builds and pushing to Docker Hub
 
@@ -714,7 +717,7 @@ Every Docker image can be identified by a sha1 hash, which can be handy, but is 
 To see the sha1 ID of an image use the `docker image ls` command.
 
 As well as the ID, images can be tagged with "aliases". The term aliases is not generally used,
-but the commonnly use term tag is misleading as it is also a specific sub field of the alias. Let's look at an example
+but the commonly use term tag is misleading as it is also a specific sub field of the alias. Let's look at an example
 
 * Create a local image and then run ls to the details of 
 
@@ -755,7 +758,7 @@ docc run --rm -it 7a1 /usr/bin/lua -v
 However the second reason for using an alias is to push and pull images to and from
 Docker registry over the network.
 
-I have an account on Docker Hub called alecthegeek and I can push my new image
+I have an account on Docker Hub called dockerfornovices and I can push my new image
 to Hub.
 
 Note: In these examples you will need to supply your own Docker Hub account name
@@ -766,14 +769,14 @@ Note: In these examples you will need to supply your own Docker Hub account name
 As images can have multiple aliases we don't need to rebuilt
 
 ```
-doci tag myimage:0.1  alecthegeek/myimage:0.1
+doci tag myimage:0.1  dockerfornovices/myimage:0.1
 ```
 Notice how the in both cases it's the same image (look at the ID),
-but an entryshows up for each alias.
+but an entry shows up for each alias.
 
 ```
 REPOSITORY                                 TAG                 IMAGE ID            CREATED             SIZE
-alecthegeek/myimage                        0.1                 7a1a8dbdbcfd        17 minutes ago      4.7MB
+dockerfornovices/myimage                   0.1                 7a1a8dbdbcfd        17 minutes ago      4.7MB
 myimage                                    0.1                 7a1a8dbdbcfd        17 minutes ago      4.7MB
 ```
 
@@ -783,7 +786,7 @@ I can now push this image to Docker Hub, assuming I already have an account
 
     ```
     docker login -u alecthegeek
-    doci push alecthegeek/myimage:0.1 
+    doci push dockerfornovices/myimage:0.1 
     ```
 
 
@@ -824,7 +827,7 @@ as explained
 [###] m4_ExNumber. Using ARG and ENV together during Docker build
 
 By default the value of any build args (ARG in the dockerfile) do not
-make it into the container runtime, although can find them with the comand `docker container inspect`.
+make it into the container runtime, although can find them with the command `docker container inspect`.
 
 However we can create ENV values during the build which will appear in the
 container's environment.
@@ -854,7 +857,7 @@ that may be required to create a service.
 
 Note: `docker-compose` can be be considered as high level wrapper around
 the various `docker ...` commands. You should be familiar with how the
-lower level comands work
+lower level commands work
 before you start using `docker-compose` in earnest.
 Also Do not confuse `docker-compose`
 with  container-orchestration tools such as Kubernetes.
@@ -897,4 +900,4 @@ with
  * There is no persistent storage volumes for the database.
  However they are easy to add.
 
- * The demostration does bind mount the configuration file.
+ * The demonstration does bind mount the configuration file.
