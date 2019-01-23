@@ -4,7 +4,7 @@
 
 # Docker Workbook
 
-Publication Date: 23-Jan-2019
+Publication Date: 24-Jan-2019
 
 You can find up to date versions of this workbook and supporting
 material at https://github.com/dockerfornovices/DockerSimpleDemo
@@ -107,7 +107,7 @@ More on the `inspect` command later on.
 
 Command to run:
 
-`docker container run -it --name myAlpine alpine`
+    docker container run -it --name myAlpine alpine
 
 The `-it` options (interactive and terminal) connect the container to
 your terminal session. Refer to the
