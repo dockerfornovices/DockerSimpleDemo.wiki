@@ -1,14 +1,20 @@
 # Further Reading and Viewing
 
-I learned a lot from this [Udemy](http://dockermastery.com/) course. Note that I don't get anything from this link,
-I'm just a happy student.
+Examples used in the demos can be found here
+https://github.com/PaperCutSoftware/DockerSimpleDemo
+
+I learned a lot from this [Udemy](http://dockermastery.com/) course.
+(Please note: that I don't get anything from this link, I'm just a happy student.)
+
+More about the image commands at
+https://docs.docker.com/engine/reference/commandline/images/
 
 More about the container commands at  https://docs.docker.com/engine/reference/commandline/container/
 
-Liz Rice's video for insight on how Docker works under the hood (https://youtu.be/_TsSmSu57Zo), or less condensed, slightly simpler version (https://youtu.be/Utf-A4rODH8))
+Information on different container states in the Docker API docs
+https://docs.docker.com/engine/api/v1.37/#operation/ContainerInspect
 
-Examples used in the demos can be found here
-https://github.com/PaperCutSoftware/DockerSimpleDemo
+Liz Rice's video for insight on how Docker works under the hood (https://youtu.be/_TsSmSu57Zo), or less condensed, slightly simpler version (https://youtu.be/Utf-A4rODH8))
 
 Example shell aliases and functions at https://gist.github.com/f3l1x/4c3bb59397d976ac83f0 and https://github.com/tcnksm/docker-alias
 
@@ -28,9 +34,11 @@ Adding health checks to containers  https://howchoo.com/g/zwjhogrkywe/how-to-add
 
 Docking logging https://docs.docker.com/config/containers/logging/
 
+Using Docker Compose
+
 https://docs.docker.com/compose/startup-order/
 
-https://docs.docker.com/engine/reference/commandline/login/#credentials-store
+https://docs.docker.com/engine/reference/commandline/lo gin/#credentials-store
 
 Docker Volumes: https://docs.docker.com/storage/volumes/
 

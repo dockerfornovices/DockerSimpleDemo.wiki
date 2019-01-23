@@ -105,7 +105,9 @@ More on the `inspect` command later on.
 
 Command to run:
 
-`docker container run -it --name myAlpine alpine`
+```
+docker container run -it --name myAlpine alpine
+```
 
 The `-it` options (interactive and terminal) connect the container to your terminal session.
 Refer to the

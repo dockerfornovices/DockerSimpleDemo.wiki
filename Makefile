@@ -84,6 +84,6 @@ workbook/_Sidebar.md: workbook/$(PROJECT).md
 
 preview: wiki
 	-git commit -m "Committed for preview"
-	docker run --rm -dp 8080:8080 --mount type=bind,source="${PWD}",destination="/wiki" adtac/gollum-alpine
+	-docker run --rm -dp 8080:8080 --name gollum --mount type=bind,source="${PWD}",destination="/wiki" adtac/gollum-alpine
 	$(OPEN) http://localhost:8080/workbook/WorkBook
 

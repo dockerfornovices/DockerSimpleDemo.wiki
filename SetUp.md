@@ -1,8 +1,12 @@
 # Setup
 
+
+TIP: If you can't follow the workstation instructions you can run Docker on the Google Cloud Platform (GCP),
+see below.
+
+## Workstation install
+
 Install Docker Community Edition on your workstation by following the following guides for your operating system:
-
-
 
 * Linux: Install Docker CE for your Linux distribution  from https://store.docker.com/search?offering=community&operating_system=linux&q=&type=edition (NOTE: don't use default pkg)
 
@@ -26,6 +30,12 @@ These setup instruction adapted from https://velocityconf18.bretfisher.com/intro
 
 Thanks to @bretfisher and @jpetazzo for writing these setup instructions and saving me a lot of time.
 
+### Google Cloud Platform
+
+Docker and Git are supplied be default in the GCP Cloud Shell,
+no need to run a dedicated cloud virtual machine for this workshop.
+You will need to login to the GCP Console at https://console.cloud.google.com and then follow the instructions
+at https://cloud.google.com/shell/docs/starting-cloud-shell
 
 ## Test your setup
 
@@ -38,3 +48,9 @@ __Note: This command need to an active network connection to connect to the Dock
 * `docker run hello-world`
 
 If you get errors ask your partner or the workshop facilitators for help
+
+## Get the Workshop files
+
+```
+git clone https://github.com/dockerfornovices/DockerSimpleDemo
+```
