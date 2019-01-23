@@ -1,6 +1,3 @@
-# Setup
-
-
 TIP: If you can't follow the workstation instructions you can run Docker on the Google Cloud Platform (GCP),
 see below.
 
@@ -30,14 +27,14 @@ These setup instruction adapted from https://velocityconf18.bretfisher.com/intro
 
 Thanks to @bretfisher and @jpetazzo for writing these setup instructions and saving me a lot of time.
 
-### Google Cloud Platform
+## Google Cloud Platform
 
 Docker and Git are supplied be default in the GCP Cloud Shell,
 no need to run a dedicated cloud virtual machine for this workshop.
 You will need to login to the GCP Console at https://console.cloud.google.com and then follow the instructions
 at https://cloud.google.com/shell/docs/starting-cloud-shell
 
-## Test your setup
+# Test your setup
 
 From the command prompt run the following commands
 
@@ -49,7 +46,7 @@ __Note: This command need to an active network connection to connect to the Dock
 
 If you get errors ask your partner or the workshop facilitators for help
 
-## Get the Workshop files
+# Get the Workshop files
 
 ```
 git clone https://github.com/dockerfornovices/DockerSimpleDemo
