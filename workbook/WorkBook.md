@@ -4,7 +4,7 @@
 
 # Docker Workbook
 
-Publication Date: 19-Jan-2019
+Publication Date: 23-Jan-2019
 
 You can find up to date versions of this workbook and supporting
 material at https://github.com/dockerfornovices/DockerSimpleDemo
@@ -789,7 +789,7 @@ an entry shows up for each
     alias.
 
     REPOSITORY                                 TAG                 IMAGE ID            CREATED             SIZE
-    #TODO fix alecthegeek/myimage                        0.1                 7a1a8dbdbcfd        17 minutes ago      4.7MB
+    dockerfornovices/myimage                   0.1                 7a1a8dbdbcfd        17 minutes ago      4.7MB
     myimage                                    0.1                 7a1a8dbdbcfd        17 minutes ago      4.7MB
 
 I can now push this image to Docker Hub, assuming I already have an
