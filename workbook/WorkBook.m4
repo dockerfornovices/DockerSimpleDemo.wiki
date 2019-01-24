@@ -379,7 +379,7 @@ You can also test the API with a browser on the same URL.
 Extra Bonus -- skip on 1st reading.
 
 Side Note for later consumption:
-the [[Dockefile]](https://github.com/dockerfornovices/DockerSimpleDemo/blob/master/FileSetA/Dockerfile)
+the [[Dockerfile]](https://github.com/dockerfornovices/DockerSimpleDemo/blob/master/FileSetA/Dockerfile)
 for this example has a couple of more advanced features.
 
 1. [[Multi stage builds]](https://docs.docker.com/develop/develop-images/multistage-build/)
@@ -514,7 +514,7 @@ away each time the container is removed, so the SQL insert failed.
     docc run --rm -it --mount type=volume,source=db-demo,target=/data dockerfornovices/sqlite:0.1 $'select * from t1;'
     ```
 
-    (the `$'...'` is fancy Bash quoting so that the "`'`" single quote charactor can be passed through to the SQL processor)
+    (the `$'...'` is fancy Bash quoting so that the "`'`" single quote character can be passed through to the SQL processor)
 
 4. and we can see our new volume `db-demo` with
 
@@ -671,43 +671,6 @@ by [[Alejandro Baez]](https://github.com/abaez) will build Lua
 from source, which is a common pattern when creating images.
 
 
-[###] m4_ExNumber. Using ARG during Docker build
-
-Note: If short of time consider skipping this task
-
-The files for this task are located in the directory `FileSetE` for later reference.
-
-In task m4_env_task we looked at how to use environment values in a running container via the `-e` option.
-
-It's also possible to pass configuration values to an image at build time. Let's modify our previous
-Lua development environment. Instead of passing on the required Lua version at run time, we'll
-pass it in at build time and create an image with only the single required version of Lua
-
-In the example Docker file, `luadev.dockerfile`, the value of the build argument
-`LUA_VERSION` is used when installing Lua. A default value is also supplied
-if no value is supplied during the build.
-
-Note: We can then reference this as a argument during the
-Docker build.
-But the value of `LUA_VERSION` is **not** available to the Docker
-container at run time.
-
-Let's try it (make sure `FileSetE` is the current working directory)
-
-```
-docker image build -f lua.dockerfile --build-arg LUA_VERSION=5.2 --tag luadev:local-5.2 .
-```
-
-Note he version tag is used to identify the image, compared to other `luadev` images we may have,
-and don't forget the  "`.`" at the end to (the build context)
-
-and then verify that the correct version has been configured with 
-
-```
-docker container run --rm -it --name myLuadev luadev:local-5.2 lua -v
-```
-
-(Note: The default command (in this image has been over-ridden at the command line
 
 [###] m4_ExNumber. Tagging builds and pushing to Docker Hub
 
@@ -825,6 +788,44 @@ Side Note: It is possible, but not common, to transfer Docker images using
 as explained
 [[here]](https://stackoverflow.com/questions/23935141/how-to-copy-docker-images-from-one-host-to-another-without-using-a-repository)
 (basically use the `docker image save ...` and `docker image load ...` commands).
+
+[###] m4_ExNumber. Using ARG during Docker build
+
+Note: If short of time consider skipping this task
+
+The files for this task are located in the directory `FileSetE` for later reference.
+
+In task m4_env_task we looked at how to use environment values in a running container via the `-e` option.
+
+It's also possible to pass configuration values to an image at build time. Let's modify our previous
+Lua development environment. Instead of passing on the required Lua version at run time, we'll
+pass it in at build time and create an image with only the single required version of Lua
+
+In the example Docker file, `luadev.dockerfile`, the value of the build argument
+`LUA_VERSION` is used when installing Lua. A default value is also supplied
+if no value is supplied during the build.
+
+Note: We can then reference this as a argument during the
+Docker build.
+But the value of `LUA_VERSION` is **not** available to the Docker
+container at run time.
+
+Let's try it (make sure `FileSetE` is the current working directory)
+
+```
+docker image build -f lua.dockerfile --build-arg LUA_VERSION=5.2 --tag luadev:local-5.2 .
+```
+
+Note he version tag is used to identify the image, compared to other `luadev` images we may have,
+and don't forget the  "`.`" at the end to (the build context)
+
+and then verify that the correct version has been configured with 
+
+```
+docker container run --rm -it --name myLuadev luadev:local-5.2 lua -v
+```
+
+(Note: The default command (in this image has been over-ridden at the command line
 
 [###] m4_ExNumber. Using ARG and ENV together during Docker build
 
