@@ -13,7 +13,7 @@ at https://github.com/dockerfornovices/DockerSimpleDemo
 A copy of this workbook is also available on Google Drive.
 Feel free to make a copy and add your own notes.
 
-https://docs.google.com/document/d/11iyiWYhJMXtPJ_pydMUQWUNrEyUpxR34QJxrjovKs6A/edit?usp=sharing
+https://docs.google.com/document/d/17-dCcFRiuy1gASV5mfP5JrAq3AQfNuPjImoxL4G727I/edit?usp=sharing
 
 All of the Docker images used in this workbook have been designed to be as small as possible
 so that they will useful on congested or slow networks.
