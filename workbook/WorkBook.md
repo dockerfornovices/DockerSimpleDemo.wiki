@@ -13,7 +13,7 @@ A copy of this workbook is also available on Google Drive. Feel free to
 make a copy and add your own
 notes.
 
-https://docs.google.com/document/d/11iyiWYhJMXtPJ\_pydMUQWUNrEyUpxR34QJxrjovKs6A/edit?usp=sharing
+https://docs.google.com/document/d/17-dCcFRiuy1gASV5mfP5JrAq3AQfNuPjImoxL4G727I/edit?usp=sharing
 
 All of the Docker images used in this workbook have been designed to be
 as small as possible so that they will useful on congested or slow
@@ -352,7 +352,7 @@ You can also test the API with a browser on the same URL.
 Extra Bonus – skip on 1st reading.
 
 Side Note for later consumption: the
-[Dockefile](https://github.com/dockerfornovices/DockerSimpleDemo/blob/master/FileSetA/Dockerfile)
+[Dockerfile](https://github.com/dockerfornovices/DockerSimpleDemo/blob/master/FileSetA/Dockerfile)
 for this example has a couple of more advanced features.
 
 1.  [Multi stage
@@ -500,7 +500,7 @@ execute that inside the SQLite command processor instead.
         docc run --rm -it --mount type=volume,source=db-demo,target=/data dockerfornovices/sqlite:0.1 $'select * from t1;'
     
     (the `$'...'` is fancy Bash quoting so that the “`'`” single quote
-    charactor can be passed through to the SQL processor)
+    character can be passed through to the SQL processor)
 
 4.  and we can see our new volume `db-demo` with
     
