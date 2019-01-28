@@ -373,6 +373,9 @@ curl -v http://127.0.0.1:8089/people
 
 You can also test the API with a browser on the same URL.
 
+Note that the Dockerfile for this image uses the
+[[`EXPOSE`]](https://github.com/dockerfornovices/DockerSimpleDemo/blob/master/FileSetA/Dockerfile#L19)
+instruction for port 8000
 
 [####] m4_ExNumberNoBump.1. Check health of a container.
 
@@ -532,6 +535,12 @@ away each time the container is removed, so the SQL insert failed.
 
 For you convenience after the workshop the Dockerfile used to build the image used in this task is
 located in the directory `FileSetC`.
+
+
+Note that the Dockerfile for this image uses the
+[[`VOLUME`]](https://github.com/dockerfornovices/DockerSimpleDemo/blob/master/FileSetC/sqlite3.dockerfile#L22)
+instruction for the `/data` database location.
+
 
 [###]  m4_ExNumber. Environment Values
 

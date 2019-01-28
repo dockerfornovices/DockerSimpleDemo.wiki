@@ -11,7 +11,7 @@ Along the way  attendees will learn how to build images, run containers, map por
 * Activity [[Workbook]]
 * [[Further Reading]]
 
-The slides can be downloaded from [here](https://raw.githubusercontent.com/wiki/alecthegeek/DockerSimpleDemo/novicesguidetodocker.pdf)
+The slides can be downloaded from [here](https://raw.githubusercontent.com/wiki/dockerfornovices/DockerSimpleDemo/novicesguidetodocker.pdf)
 
 [![Join the chat at https://gitter.im/DockerSimpleDemo/community](https://badges.gitter.im/DockerSimpleDemo/community.svg)](https://gitter.im/DockerSimpleDemo/community?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
 

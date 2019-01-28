@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <office:document xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:meta="urn:oasis:names:tc:opendocument:xmlns:meta:1.0" xmlns:number="urn:oasis:names:tc:opendocument:xmlns:datastyle:1.0" xmlns:presentation="urn:oasis:names:tc:opendocument:xmlns:presentation:1.0" xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0" xmlns:chart="urn:oasis:names:tc:opendocument:xmlns:chart:1.0" xmlns:dr3d="urn:oasis:names:tc:opendocument:xmlns:dr3d:1.0" xmlns:math="http://www.w3.org/1998/Math/MathML" xmlns:form="urn:oasis:names:tc:opendocument:xmlns:form:1.0" xmlns:script="urn:oasis:names:tc:opendocument:xmlns:script:1.0" xmlns:config="urn:oasis:names:tc:opendocument:xmlns:config:1.0" xmlns:ooo="http://openoffice.org/2004/office" xmlns:ooow="http://openoffice.org/2004/writer" xmlns:oooc="http://openoffice.org/2004/calc" xmlns:dom="http://www.w3.org/2001/xml-events" xmlns:xforms="http://www.w3.org/2002/xforms" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:smil="urn:oasis:names:tc:opendocument:xmlns:smil-compatible:1.0" xmlns:anim="urn:oasis:names:tc:opendocument:xmlns:animation:1.0" xmlns:rpt="http://openoffice.org/2005/report" xmlns:of="urn:oasis:names:tc:opendocument:xmlns:of:1.2" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:grddl="http://www.w3.org/2003/g/data-view#" xmlns:officeooo="http://openoffice.org/2009/office" xmlns:tableooo="http://openoffice.org/2009/table" xmlns:drawooo="http://openoffice.org/2010/draw" xmlns:calcext="urn:org:documentfoundation:names:experimental:calc:xmlns:calcext:1.0" xmlns:loext="urn:org:documentfoundation:names:experimental:office:xmlns:loext:1.0" xmlns:field="urn:openoffice:names:experimental:ooo-ms-interop:xmlns:field:1.0" xmlns:formx="urn:openoffice:names:experimental:ooxml-odf-interop:xmlns:form:1.0" xmlns:css3t="http://www.w3.org/TR/css3-text/" office:version="1.2" office:mimetype="application/vnd.oasis.opendocument.presentation">
- <office:meta><meta:generator>LibreOffice/6.1.4.2$Linux_X86_64 LibreOffice_project/10$Build-2</meta:generator><dc:date>2019-01-25T14:23:24.649984797</dc:date><meta:editing-duration>P2DT6H15M21S</meta:editing-duration><meta:editing-cycles>70</meta:editing-cycles><meta:print-date>2018-12-10T17:56:28.452828077</meta:print-date><meta:document-statistic meta:object-count="465"/></office:meta>
+ <office:meta><meta:generator>LibreOffice/6.1.4.2$Linux_X86_64 LibreOffice_project/10$Build-2</meta:generator><dc:date>2019-01-28T12:50:28.743416107</dc:date><meta:editing-duration>P2DT6H29M10S</meta:editing-duration><meta:editing-cycles>74</meta:editing-cycles><meta:print-date>2018-12-10T17:56:28.452828077</meta:print-date><meta:document-statistic meta:object-count="465"/></office:meta>
  <office:settings>
   <config:config-item-set config:name="ooo:view-settings">
    <config:config-item config:name="VisibleAreaTop" config:type="int">517</config:config-item>
@@ -29,16 +29,16 @@
      <config:config-item config:name="NoColors" config:type="boolean">true</config:config-item>
      <config:config-item config:name="RulerIsVisible" config:type="boolean">false</config:config-item>
      <config:config-item config:name="PageKind" config:type="short">0</config:config-item>
-     <config:config-item config:name="SelectedPage" config:type="short">37</config:config-item>
+     <config:config-item config:name="SelectedPage" config:type="short">55</config:config-item>
      <config:config-item config:name="IsLayerMode" config:type="boolean">false</config:config-item>
      <config:config-item config:name="IsDoubleClickTextEdit" config:type="boolean">true</config:config-item>
      <config:config-item config:name="IsClickChangeRotation" config:type="boolean">true</config:config-item>
      <config:config-item config:name="SlidesPerRow" config:type="short">4</config:config-item>
      <config:config-item config:name="EditMode" config:type="int">0</config:config-item>
-     <config:config-item config:name="VisibleAreaTop" config:type="int">517</config:config-item>
-     <config:config-item config:name="VisibleAreaLeft" config:type="int">152</config:config-item>
-     <config:config-item config:name="VisibleAreaWidth" config:type="int">22719</config:config-item>
-     <config:config-item config:name="VisibleAreaHeight" config:type="int">15663</config:config-item>
+     <config:config-item config:name="VisibleAreaTop" config:type="int">-2064</config:config-item>
+     <config:config-item config:name="VisibleAreaLeft" config:type="int">1085</config:config-item>
+     <config:config-item config:name="VisibleAreaWidth" config:type="int">23284</config:config-item>
+     <config:config-item config:name="VisibleAreaHeight" config:type="int">18390</config:config-item>
      <config:config-item config:name="GridCoarseWidth" config:type="int">2000</config:config-item>
      <config:config-item config:name="GridCoarseHeight" config:type="int">2000</config:config-item>
      <config:config-item config:name="GridFineWidth" config:type="int">200</config:config-item>
@@ -103,7 +103,7 @@
    <config:config-item config:name="PrinterIndependentLayout" config:type="string">low-resolution</config:config-item>
    <config:config-item config:name="PrinterName" config:type="string">OIffice</config:config-item>
    <config:config-item config:name="PrinterPaperFromSetup" config:type="boolean">false</config:config-item>
-   <config:config-item config:name="PrinterSetup" config:type="base64Binary">mwH+/09JZmZpY2UAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ1VQUzpPSWZmaWNlAAAAAAAAAAAAAAAAAAAAAAAAAAAWAAMAvAAAAAAAAAAIAFZUAAAkbQAASm9iRGF0YSAxCnByaW50ZXI9T0lmZmljZQpvcmllbnRhdGlvbj1Qb3J0cmFpdApjb3BpZXM9MQpjb2xsYXRlPWZhbHNlCm1hcmdpbmRhanVzdG1lbnQ9MCwwLDAsMApjb2xvcmRlcHRoPTI0CnBzbGV2ZWw9MApwZGZkZXZpY2U9MQpjb2xvcmRldmljZT0wClBQRENvbnRleERhdGEKRHVwbGV4Ok5vbmUAUGFnZVNpemU6TGV0dGVyAAASAENPTVBBVF9EVVBMRVhfTU9ERQ8ARHVwbGV4TW9kZTo6T2Zm</config:config-item>
+   <config:config-item config:name="PrinterSetup" config:type="base64Binary">mwH+/09JZmZpY2UAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ1VQUzpPSWZmaWNlAAAAAAAAAAAAAAAAAAAAAAAAAAAWAAMAvAAAAAAAAAAIAFZUAAAkbQAASm9iRGF0YSAxCnByaW50ZXI9T0lmZmljZQpvcmllbnRhdGlvbj1Qb3J0cmFpdApjb3BpZXM9MQpjb2xsYXRlPWZhbHNlCm1hcmdpbmRhanVzdG1lbnQ9MCwwLDAsMApjb2xvcmRlcHRoPTI0CnBzbGV2ZWw9MApwZGZkZXZpY2U9MQpjb2xvcmRldmljZT0wClBQRENvbnRleERhdGEKUGFnZVNpemU6TGV0dGVyAER1cGxleDpOb25lAAASAENPTVBBVF9EVVBMRVhfTU9ERQ8ARHVwbGV4TW9kZTo6T2Zm</config:config-item>
    <config:config-item config:name="SaveVersionOnClose" config:type="boolean">false</config:config-item>
    <config:config-item config:name="SlidesPerHandout" config:type="short">6</config:config-item>
    <config:config-item config:name="UpdateFromTemplate" config:type="boolean">true</config:config-item>
@@ -2667,60 +2667,63 @@
    <style:text-properties fo:font-variant="normal" fo:text-transform="none" fo:color="#58595b" style:text-line-through-style="none" style:text-line-through-type="none" style:text-position="0% 100%" style:font-name="Tahoma" fo:font-size="12pt" fo:letter-spacing="normal" fo:font-style="normal" style:text-underline-style="none" fo:font-weight="normal" style:font-name-asian="Tahoma" style:font-size-asian="12pt" style:font-style-asian="normal" style:font-weight-asian="normal" style:font-name-complex="Tahoma" style:font-size-complex="12pt" style:font-style-complex="normal" style:font-weight-complex="normal"/>
   </style:style>
   <style:style style:name="T67" style:family="text">
-   <style:text-properties fo:font-variant="normal" fo:text-transform="none" fo:color="#58595b" style:text-line-through-style="none" style:text-line-through-type="none" style:text-position="0% 100%" style:font-name="Tahoma" fo:font-size="14pt" fo:letter-spacing="normal" fo:font-style="normal" style:text-underline-style="none" fo:font-weight="normal" style:font-name-asian="Tahoma" style:font-size-asian="14pt" style:font-style-asian="normal" style:font-weight-asian="normal" style:font-name-complex="Tahoma" style:font-size-complex="14pt" style:font-style-complex="normal" style:font-weight-complex="normal"/>
+   <style:text-properties fo:font-size="13pt" style:font-size-asian="13pt" style:font-size-complex="13pt"/>
   </style:style>
   <style:style style:name="T68" style:family="text">
-   <style:text-properties fo:font-variant="normal" fo:text-transform="none" fo:color="#58595b" style:text-line-through-style="none" style:text-line-through-type="none" style:text-position="0% 100%" style:font-name="DejaVu Sans Condensed" fo:font-size="14pt" fo:letter-spacing="normal" fo:font-style="normal" style:text-underline-style="none" fo:font-weight="bold" style:font-name-asian="Tahoma" style:font-size-asian="14pt" style:font-style-asian="normal" style:font-weight-asian="bold" style:font-name-complex="Tahoma" style:font-size-complex="14pt" style:font-style-complex="normal" style:font-weight-complex="bold"/>
+   <style:text-properties fo:font-variant="normal" fo:text-transform="none" fo:color="#58595b" style:text-line-through-style="none" style:text-line-through-type="none" style:text-position="0% 100%" style:font-name="Tahoma" fo:font-size="14pt" fo:letter-spacing="normal" fo:font-style="normal" style:text-underline-style="none" fo:font-weight="normal" style:font-name-asian="Tahoma" style:font-size-asian="14pt" style:font-style-asian="normal" style:font-weight-asian="normal" style:font-name-complex="Tahoma" style:font-size-complex="14pt" style:font-style-complex="normal" style:font-weight-complex="normal"/>
   </style:style>
   <style:style style:name="T69" style:family="text">
-   <style:text-properties fo:font-variant="normal" fo:text-transform="none" fo:color="#ffffff" style:text-line-through-style="none" style:text-line-through-type="none" style:text-position="0% 100%" style:font-name="Arial" fo:font-size="11pt" fo:letter-spacing="normal" fo:font-style="normal" style:text-underline-style="none" fo:font-weight="normal" style:font-name-asian="Arial" style:font-size-asian="11pt" style:font-style-asian="normal" style:font-weight-asian="normal" style:font-name-complex="Arial" style:font-size-complex="11pt" style:font-style-complex="normal" style:font-weight-complex="normal"/>
+   <style:text-properties fo:font-variant="normal" fo:text-transform="none" fo:color="#58595b" style:text-line-through-style="none" style:text-line-through-type="none" style:text-position="0% 100%" style:font-name="DejaVu Sans Condensed" fo:font-size="14pt" fo:letter-spacing="normal" fo:font-style="normal" style:text-underline-style="none" fo:font-weight="bold" style:font-name-asian="Tahoma" style:font-size-asian="14pt" style:font-style-asian="normal" style:font-weight-asian="bold" style:font-name-complex="Tahoma" style:font-size-complex="14pt" style:font-style-complex="normal" style:font-weight-complex="bold"/>
   </style:style>
   <style:style style:name="T70" style:family="text">
-   <style:text-properties fo:font-variant="normal" fo:text-transform="none" fo:color="#58595b" style:text-line-through-style="none" style:text-line-through-type="none" style:text-position="0% 100%" style:font-name="DejaVu Sans Condensed" fo:font-size="18pt" fo:letter-spacing="normal" fo:font-style="normal" style:text-underline-style="none" fo:font-weight="bold" style:font-name-asian="Tahoma" style:font-size-asian="18pt" style:font-style-asian="normal" style:font-weight-asian="bold" style:font-name-complex="Tahoma" style:font-size-complex="18pt" style:font-style-complex="normal" style:font-weight-complex="bold"/>
+   <style:text-properties fo:font-variant="normal" fo:text-transform="none" fo:color="#ffffff" style:text-line-through-style="none" style:text-line-through-type="none" style:text-position="0% 100%" style:font-name="Arial" fo:font-size="11pt" fo:letter-spacing="normal" fo:font-style="normal" style:text-underline-style="none" fo:font-weight="normal" style:font-name-asian="Arial" style:font-size-asian="11pt" style:font-style-asian="normal" style:font-weight-asian="normal" style:font-name-complex="Arial" style:font-size-complex="11pt" style:font-style-complex="normal" style:font-weight-complex="normal"/>
   </style:style>
   <style:style style:name="T71" style:family="text">
-   <style:text-properties fo:font-variant="normal" fo:text-transform="none" fo:color="#58595b" style:text-line-through-style="none" style:text-line-through-type="none" style:text-position="0% 100%" style:font-name="DejaVu Sans Condensed" fo:font-size="18pt" fo:letter-spacing="normal" fo:font-style="normal" style:text-underline-style="none" fo:font-weight="bold" style:font-name-asian="Courier New" style:font-size-asian="18pt" style:font-style-asian="normal" style:font-weight-asian="bold" style:font-name-complex="Courier New" style:font-size-complex="18pt" style:font-style-complex="normal" style:font-weight-complex="bold"/>
+   <style:text-properties fo:font-variant="normal" fo:text-transform="none" fo:color="#58595b" style:text-line-through-style="none" style:text-line-through-type="none" style:text-position="0% 100%" style:font-name="DejaVu Sans Condensed" fo:font-size="18pt" fo:letter-spacing="normal" fo:font-style="normal" style:text-underline-style="none" fo:font-weight="bold" style:font-name-asian="Tahoma" style:font-size-asian="18pt" style:font-style-asian="normal" style:font-weight-asian="bold" style:font-name-complex="Tahoma" style:font-size-complex="18pt" style:font-style-complex="normal" style:font-weight-complex="bold"/>
   </style:style>
   <style:style style:name="T72" style:family="text">
-   <style:text-properties fo:font-variant="normal" fo:text-transform="none" fo:color="#58595b" style:text-outline="false" style:text-line-through-style="none" style:text-line-through-type="none" style:text-position="0% 100%" style:font-name="DejaVu Sans Condensed" fo:font-size="14pt" fo:letter-spacing="normal" fo:font-style="normal" fo:text-shadow="none" style:text-underline-style="none" fo:font-weight="bold" style:letter-kerning="true" fo:background-color="transparent" style:font-name-asian="Courier New" style:font-size-asian="14pt" style:font-style-asian="normal" style:font-weight-asian="bold" style:font-name-complex="Courier New" style:font-size-complex="14pt" style:font-style-complex="normal" style:font-weight-complex="bold" style:text-emphasize="none" style:font-relief="none" style:text-overline-style="none" style:text-overline-color="font-color"/>
+   <style:text-properties fo:font-variant="normal" fo:text-transform="none" fo:color="#58595b" style:text-line-through-style="none" style:text-line-through-type="none" style:text-position="0% 100%" style:font-name="DejaVu Sans Condensed" fo:font-size="18pt" fo:letter-spacing="normal" fo:font-style="normal" style:text-underline-style="none" fo:font-weight="bold" style:font-name-asian="Courier New" style:font-size-asian="18pt" style:font-style-asian="normal" style:font-weight-asian="bold" style:font-name-complex="Courier New" style:font-size-complex="18pt" style:font-style-complex="normal" style:font-weight-complex="bold"/>
   </style:style>
   <style:style style:name="T73" style:family="text">
-   <style:text-properties fo:font-variant="normal" fo:text-transform="none" fo:color="#58595b" style:text-line-through-style="none" style:text-line-through-type="none" style:text-position="0% 100%" style:font-name="DejaVu Sans" fo:font-size="18pt" fo:letter-spacing="normal" fo:font-style="normal" style:text-underline-style="none" fo:font-weight="bold" style:font-name-asian="Courier New" style:font-size-asian="18pt" style:font-style-asian="normal" style:font-weight-asian="bold" style:font-name-complex="Courier New" style:font-size-complex="18pt" style:font-style-complex="normal" style:font-weight-complex="bold"/>
+   <style:text-properties fo:font-variant="normal" fo:text-transform="none" fo:color="#58595b" style:text-outline="false" style:text-line-through-style="none" style:text-line-through-type="none" style:text-position="0% 100%" style:font-name="DejaVu Sans Condensed" fo:font-size="14pt" fo:letter-spacing="normal" fo:font-style="normal" fo:text-shadow="none" style:text-underline-style="none" fo:font-weight="bold" style:letter-kerning="true" fo:background-color="transparent" style:font-name-asian="Courier New" style:font-size-asian="14pt" style:font-style-asian="normal" style:font-weight-asian="bold" style:font-name-complex="Courier New" style:font-size-complex="14pt" style:font-style-complex="normal" style:font-weight-complex="bold" style:text-emphasize="none" style:font-relief="none" style:text-overline-style="none" style:text-overline-color="font-color"/>
   </style:style>
   <style:style style:name="T74" style:family="text">
-   <style:text-properties fo:font-variant="normal" fo:text-transform="none" fo:color="#000000" style:text-line-through-style="none" style:text-line-through-type="none" style:text-position="0% 100%" style:font-name="Arial" fo:font-size="14pt" fo:letter-spacing="normal" fo:font-style="normal" style:text-underline-style="none" fo:font-weight="normal" style:font-name-asian="Arial" style:font-size-asian="14pt" style:font-style-asian="normal" style:font-weight-asian="normal" style:font-name-complex="Arial" style:font-size-complex="14pt" style:font-style-complex="normal" style:font-weight-complex="normal"/>
+   <style:text-properties fo:font-variant="normal" fo:text-transform="none" fo:color="#58595b" style:text-line-through-style="none" style:text-line-through-type="none" style:text-position="0% 100%" style:font-name="DejaVu Sans" fo:font-size="18pt" fo:letter-spacing="normal" fo:font-style="normal" style:text-underline-style="none" fo:font-weight="bold" style:font-name-asian="Courier New" style:font-size-asian="18pt" style:font-style-asian="normal" style:font-weight-asian="bold" style:font-name-complex="Courier New" style:font-size-complex="18pt" style:font-style-complex="normal" style:font-weight-complex="bold"/>
   </style:style>
   <style:style style:name="T75" style:family="text">
-   <style:text-properties style:font-name="Courier 10 Pitch" fo:font-size="9pt" style:font-size-asian="9pt" style:font-size-complex="9pt"/>
+   <style:text-properties fo:font-variant="normal" fo:text-transform="none" fo:color="#000000" style:text-line-through-style="none" style:text-line-through-type="none" style:text-position="0% 100%" style:font-name="Arial" fo:font-size="14pt" fo:letter-spacing="normal" fo:font-style="normal" style:text-underline-style="none" fo:font-weight="normal" style:font-name-asian="Arial" style:font-size-asian="14pt" style:font-style-asian="normal" style:font-weight-asian="normal" style:font-name-complex="Arial" style:font-size-complex="14pt" style:font-style-complex="normal" style:font-weight-complex="normal"/>
   </style:style>
   <style:style style:name="T76" style:family="text">
-   <style:text-properties fo:font-weight="bold" style:font-weight-asian="bold" style:font-weight-complex="bold"/>
+   <style:text-properties style:font-name="Courier 10 Pitch" fo:font-size="9pt" style:font-size-asian="9pt" style:font-size-complex="9pt"/>
   </style:style>
   <style:style style:name="T77" style:family="text">
-   <style:text-properties style:font-name="Courier 10 Pitch"/>
+   <style:text-properties fo:font-weight="bold" style:font-weight-asian="bold" style:font-weight-complex="bold"/>
   </style:style>
   <style:style style:name="T78" style:family="text">
-   <style:text-properties fo:font-variant="normal" fo:text-transform="none" fo:color="#000000" style:text-outline="false" style:text-line-through-style="none" style:text-line-through-type="none" style:text-position="0% 100%" style:font-name="DejaVu Sans Condensed" fo:font-size="14pt" fo:letter-spacing="normal" fo:font-style="normal" fo:text-shadow="none" style:text-underline-style="none" fo:font-weight="bold" style:letter-kerning="true" fo:background-color="transparent" style:font-name-asian="Arial" style:font-size-asian="14pt" style:font-style-asian="normal" style:font-weight-asian="bold" style:font-name-complex="Arial" style:font-size-complex="14pt" style:font-style-complex="normal" style:font-weight-complex="bold" style:text-emphasize="none" style:font-relief="none" style:text-overline-style="none" style:text-overline-color="font-color"/>
+   <style:text-properties style:font-name="Courier 10 Pitch"/>
   </style:style>
   <style:style style:name="T79" style:family="text">
-   <style:text-properties fo:color="#000000" style:font-name="Arial" fo:font-size="14pt" style:letter-kerning="true" style:font-name-asian="Arial" style:font-size-asian="14pt" style:font-name-complex="Arial" style:font-size-complex="14pt"/>
+   <style:text-properties fo:font-variant="normal" fo:text-transform="none" fo:color="#000000" style:text-outline="false" style:text-line-through-style="none" style:text-line-through-type="none" style:text-position="0% 100%" style:font-name="DejaVu Sans Condensed" fo:font-size="14pt" fo:letter-spacing="normal" fo:font-style="normal" fo:text-shadow="none" style:text-underline-style="none" fo:font-weight="bold" style:letter-kerning="true" fo:background-color="transparent" style:font-name-asian="Arial" style:font-size-asian="14pt" style:font-style-asian="normal" style:font-weight-asian="bold" style:font-name-complex="Arial" style:font-size-complex="14pt" style:font-style-complex="normal" style:font-weight-complex="bold" style:text-emphasize="none" style:font-relief="none" style:text-overline-style="none" style:text-overline-color="font-color"/>
   </style:style>
   <style:style style:name="T80" style:family="text">
-   <style:text-properties fo:color="#000000" style:font-name="DejaVu Sans Condensed" fo:font-size="14pt" fo:font-weight="bold" style:letter-kerning="true" style:font-name-asian="Arial" style:font-size-asian="14pt" style:font-weight-asian="bold" style:font-name-complex="Arial" style:font-size-complex="14pt" style:font-weight-complex="bold"/>
+   <style:text-properties fo:color="#000000" style:font-name="Arial" fo:font-size="14pt" style:letter-kerning="true" style:font-name-asian="Arial" style:font-size-asian="14pt" style:font-name-complex="Arial" style:font-size-complex="14pt"/>
   </style:style>
   <style:style style:name="T81" style:family="text">
-   <style:text-properties fo:color="#000000" style:font-name="Arial" fo:font-size="13pt" fo:font-weight="bold" style:letter-kerning="true" style:font-name-asian="Arial" style:font-size-asian="13pt" style:font-weight-asian="bold" style:font-name-complex="Arial" style:font-size-complex="13pt" style:font-weight-complex="bold"/>
+   <style:text-properties fo:color="#000000" style:font-name="DejaVu Sans Condensed" fo:font-size="14pt" fo:font-weight="bold" style:letter-kerning="true" style:font-name-asian="Arial" style:font-size-asian="14pt" style:font-weight-asian="bold" style:font-name-complex="Arial" style:font-size-complex="14pt" style:font-weight-complex="bold"/>
   </style:style>
   <style:style style:name="T82" style:family="text">
-   <style:text-properties fo:color="#000000" style:font-name="Arial" fo:font-size="14pt" fo:font-weight="normal" style:letter-kerning="true" style:font-name-asian="Arial" style:font-size-asian="14pt" style:font-weight-asian="normal" style:font-name-complex="Arial" style:font-size-complex="14pt" style:font-weight-complex="normal"/>
+   <style:text-properties fo:color="#000000" style:font-name="Arial" fo:font-size="13pt" fo:font-weight="bold" style:letter-kerning="true" style:font-name-asian="Arial" style:font-size-asian="13pt" style:font-weight-asian="bold" style:font-name-complex="Arial" style:font-size-complex="13pt" style:font-weight-complex="bold"/>
   </style:style>
   <style:style style:name="T83" style:family="text">
-   <style:text-properties fo:color="#000000" style:font-name="Arial" fo:font-size="14pt" style:text-underline-style="solid" style:text-underline-width="auto" style:text-underline-color="font-color" fo:font-weight="bold" style:letter-kerning="true" style:font-name-asian="Arial" style:font-size-asian="14pt" style:font-weight-asian="bold" style:font-name-complex="Arial" style:font-size-complex="14pt" style:font-weight-complex="bold"/>
+   <style:text-properties fo:color="#000000" style:font-name="Arial" fo:font-size="14pt" fo:font-weight="normal" style:letter-kerning="true" style:font-name-asian="Arial" style:font-size-asian="14pt" style:font-weight-asian="normal" style:font-name-complex="Arial" style:font-size-complex="14pt" style:font-weight-complex="normal"/>
   </style:style>
   <style:style style:name="T84" style:family="text">
-   <style:text-properties fo:color="#000000" fo:font-size="14pt" style:letter-kerning="true" style:font-name-asian="Arial" style:font-size-asian="14pt" style:font-name-complex="Arial" style:font-size-complex="14pt"/>
+   <style:text-properties fo:color="#000000" style:font-name="Arial" fo:font-size="14pt" style:text-underline-style="solid" style:text-underline-width="auto" style:text-underline-color="font-color" fo:font-weight="bold" style:letter-kerning="true" style:font-name-asian="Arial" style:font-size-asian="14pt" style:font-weight-asian="bold" style:font-name-complex="Arial" style:font-size-complex="14pt" style:font-weight-complex="bold"/>
   </style:style>
   <style:style style:name="T85" style:family="text">
+   <style:text-properties fo:color="#000000" fo:font-size="14pt" style:letter-kerning="true" style:font-name-asian="Arial" style:font-size-asian="14pt" style:font-name-complex="Arial" style:font-size-complex="14pt"/>
+  </style:style>
+  <style:style style:name="T86" style:family="text">
    <style:text-properties fo:font-variant="normal" fo:text-transform="none" fo:color="#58595b" style:text-line-through-style="none" style:text-line-through-type="none" style:text-position="0% 100%" style:font-name="Courier New" fo:font-size="18pt" fo:letter-spacing="normal" fo:font-style="normal" style:text-underline-style="none" fo:font-weight="bold" style:font-name-asian="Courier New" style:font-size-asian="18pt" style:font-style-asian="normal" style:font-weight-asian="bold" style:font-name-complex="Courier New" style:font-size-complex="18pt" style:font-style-complex="normal" style:font-weight-complex="bold"/>
   </style:style>
   <text:list-style style:name="L1">
@@ -8825,8 +8828,8 @@
   </style:master-page>
   <style:master-page style:name="_31__5f_Divider_20_Slide_20_3" style:display-name="1_Divider Slide 3" style:page-layout-name="PM1" draw:style-name="dp2">
    <draw:custom-shape draw:name="Google Shape;90;p22" draw:style-name="gr4" draw:text-style-name="P8" draw:layer="backgroundobjects" svg:width="10cm" svg:height="7.526cm" svg:x="7.263cm" svg:y="1.936cm">
-    <text:p text:style-name="P7"><text:span text:style-name="T2">T</text:span><text:span text:style-name="T2">h</text:span><text:span text:style-name="T2">a</text:span><text:span text:style-name="T2">n</text:span><text:span text:style-name="T2">k</text:span></text:p>
-    <text:p text:style-name="P7"><text:span text:style-name="T2">y</text:span><text:span text:style-name="T2">o</text:span><text:span text:style-name="T2">u!</text:span></text:p>
+    <text:p text:style-name="P7"><text:span text:style-name="T2">Thank</text:span></text:p>
+    <text:p text:style-name="P7"><text:span text:style-name="T2">you!</text:span></text:p>
     <draw:enhanced-geometry draw:mirror-horizontal="true" draw:mirror-vertical="false" svg:viewBox="0 0 0 0" drawooo:sub-view-size="247 169" draw:text-areas="0 0 ?f0 ?f1" draw:type="ooxml-non-primitive" draw:enhanced-path="M 247 0 C 247 0 247 0 247 0 40 0 40 0 40 0 32 0 25 2 18 7 13 10 9 14 6 20 2 26 0 34 0 42 0 169 0 169 0 169 0 169 0 169 0 169 30 127 30 127 30 127 207 127 207 127 207 127 229 127 247 108 247 85 L 247 0 Z N">
      <draw:equation draw:name="f0" draw:formula="logwidth"/>
      <draw:equation draw:name="f1" draw:formula="logheight"/>
@@ -42798,8 +42801,8 @@
         <text:p text:style-name="P30"><text:span text:style-name="T17"/></text:p>
        </text:list-item>
       </text:list>
-      <text:p text:style-name="P31"><text:span text:style-name="T20">This material is based on my personal journey. These are things I </text:span><text:span text:style-name="T20">wish someone at told me, or had been easier to Google search.</text:span></text:p>
-      <text:p text:style-name="P31"><text:span text:style-name="T20">Hopefully this will bootstrap you enough to practice and become </text:span><text:span text:style-name="T20">dangerous</text:span></text:p>
+      <text:p text:style-name="P31"><text:span text:style-name="T20">This material is based on my personal journey. These are things I wish someone at told me, or had been easier to Google search.</text:span></text:p>
+      <text:p text:style-name="P31"><text:span text:style-name="T20">Hopefully this will bootstrap you enough to practice and become dangerous</text:span></text:p>
      </draw:text-box>
     </draw:frame>
     <presentation:notes draw:style-name="dp6">
@@ -42824,10 +42827,10 @@
         <text:p text:style-name="P33"><text:span text:style-name="T22">Why is it useful</text:span></text:p>
        </text:list-item>
        <text:list-item>
-        <text:p text:style-name="P33"><text:span text:style-name="T22">How to it use it by completing </text:span><text:span text:style-name="T22">the example tasks</text:span></text:p>
+        <text:p text:style-name="P33"><text:span text:style-name="T22">How to it use it by completing the example tasks</text:span></text:p>
        </text:list-item>
       </text:list>
-      <text:p text:style-name="P33"><text:span text:style-name="T22">Get enough confidence in the </text:span><text:span text:style-name="T22">mechanics to want to learn more </text:span><text:span text:style-name="T22">afterwards</text:span></text:p>
+      <text:p text:style-name="P33"><text:span text:style-name="T22">Get enough confidence in the mechanics to want to learn more afterwards</text:span></text:p>
      </draw:text-box>
     </draw:frame>
     <presentation:notes draw:style-name="dp6">
@@ -55305,13 +55308,13 @@
      <draw:text-box>
       <text:list text:style-name="L5">
        <text:list-item>
-        <text:p text:style-name="P41"><text:span text:style-name="T17">A software application is a collection of </text:span><text:span text:style-name="T17">processes and the resources they need to work </text:span><text:span text:style-name="T17">together to do something useful</text:span></text:p>
+        <text:p text:style-name="P41"><text:span text:style-name="T17">A software application is a collection of processes and the resources they need to work together to do something useful</text:span></text:p>
        </text:list-item>
        <text:list-item>
-        <text:p text:style-name="P41"><text:span text:style-name="T17">A process is software loaded into memory and </text:span><text:span text:style-name="T17">running on a processor with access to the </text:span><text:span text:style-name="T17">required resources</text:span></text:p>
+        <text:p text:style-name="P41"><text:span text:style-name="T17">A process is software loaded into memory and running on a processor with access to the required resources</text:span></text:p>
        </text:list-item>
        <text:list-item>
-        <text:p text:style-name="P42"><text:span text:style-name="T17">Resources are all the different things a process </text:span><text:span text:style-name="T17">needs. For example: users profiles; network </text:span><text:span text:style-name="T17">access; security permissions; files; process </text:span><text:span text:style-name="T17">space; CPU cycles; memory; …</text:span></text:p>
+        <text:p text:style-name="P42"><text:span text:style-name="T17">Resources are all the different things a process needs. For example: users profiles; network access; security permissions; files; process space; CPU cycles; memory; …</text:span></text:p>
        </text:list-item>
       </text:list>
      </draw:text-box>
@@ -55413,7 +55416,7 @@
      </draw:text-box>
     </draw:frame>
     <draw:custom-shape draw:name="Google Shape;133;p29" draw:style-name="gr49" draw:text-style-name="P52" draw:layer="layout" svg:width="2.657cm" svg:height="1.822cm" svg:x="1.981cm" svg:y="4.767cm">
-     <text:p text:style-name="P7"><text:span text:style-name="T34">Database server</text:span></text:p>
+     <text:p text:style-name="P7"><text:span text:style-name="T34">Database </text:span><text:span text:style-name="T34">server</text:span></text:p>
      <draw:enhanced-geometry draw:mirror-horizontal="false" draw:mirror-vertical="false" svg:viewBox="0 0 0 0" draw:text-areas="0 0 ?f3 ?f2" draw:type="ooxml-rect" draw:enhanced-path="M 0 0 L ?f3 0 ?f3 ?f2 0 ?f2 Z N">
       <draw:equation draw:name="f0" draw:formula="logwidth/2"/>
       <draw:equation draw:name="f1" draw:formula="logheight/2"/>
@@ -55794,7 +55797,7 @@
      <draw:text-box>
       <text:list text:style-name="L6">
        <text:list-item>
-        <text:p text:style-name="P69"><text:span text:style-name="T17">One big machine running everything, it works </text:span><text:span text:style-name="T17">but...</text:span></text:p>
+        <text:p text:style-name="P69"><text:span text:style-name="T17">One big machine running everything, it works but...</text:span></text:p>
        </text:list-item>
       </text:list>
       <text:list text:style-name="L7">
@@ -55804,16 +55807,16 @@
           <text:p text:style-name="P70"><text:span text:style-name="T36">Performance and scalability</text:span></text:p>
          </text:list-item>
          <text:list-item>
-          <text:p text:style-name="P70"><text:span text:style-name="T36">Wasted CPU resources (so shared amongst </text:span><text:span text:style-name="T36">multiple IT services)</text:span></text:p>
+          <text:p text:style-name="P70"><text:span text:style-name="T36">Wasted CPU resources (so shared amongst multiple IT services)</text:span></text:p>
          </text:list-item>
          <text:list-item>
-          <text:p text:style-name="P70"><text:span text:style-name="T36">One process can impact another and can see all </text:span><text:span text:style-name="T36">resources</text:span></text:p>
+          <text:p text:style-name="P70"><text:span text:style-name="T36">One process can impact another and can see all resources</text:span></text:p>
          </text:list-item>
          <text:list-item>
           <text:p text:style-name="P70"><text:span text:style-name="T36">Single point of failure</text:span></text:p>
          </text:list-item>
          <text:list-item>
-          <text:p text:style-name="P70"><text:span text:style-name="T36">Hard to develop and test on same configuration as </text:span><text:span text:style-name="T36">production</text:span></text:p>
+          <text:p text:style-name="P70"><text:span text:style-name="T36">Hard to develop and test on same configuration as production</text:span></text:p>
          </text:list-item>
         </text:list>
        </text:list-item>
@@ -56100,32 +56103,32 @@
      <draw:text-box>
       <text:list text:style-name="L8">
        <text:list-item>
-        <text:p text:style-name="P69"><text:span text:style-name="T17">Virtual Machines to isolate processes, better </text:span><text:span text:style-name="T17">but...</text:span></text:p>
+        <text:p text:style-name="P69"><text:span text:style-name="T17">Virtual Machines to isolate processes, better but...</text:span></text:p>
        </text:list-item>
       </text:list>
       <text:list text:style-name="L9">
        <text:list-item>
         <text:list>
          <text:list-item>
-          <text:p text:style-name="P70"><text:span text:style-name="T36">Complex to provision and maintain all the virtual </text:span><text:span text:style-name="T36">machines</text:span></text:p>
+          <text:p text:style-name="P70"><text:span text:style-name="T36">Complex to provision and maintain all the virtual machines</text:span></text:p>
          </text:list-item>
          <text:list-item>
           <text:p text:style-name="P70"><text:span text:style-name="T36">Hard to develop &amp; test on same configuration</text:span></text:p>
          </text:list-item>
          <text:list-item>
-          <text:p text:style-name="P70"><text:span text:style-name="T36">Complex to manage VM start up, migration, </text:span><text:span text:style-name="T36">scalability etc</text:span></text:p>
+          <text:p text:style-name="P70"><text:span text:style-name="T36">Complex to manage VM start up, migration, scalability etc</text:span></text:p>
          </text:list-item>
          <text:list-item>
           <text:p text:style-name="P70"><text:span text:style-name="T36">Slow to start</text:span></text:p>
          </text:list-item>
          <text:list-item>
-          <text:p text:style-name="P70"><text:span text:style-name="T36">Heavy machine overhead running multiple OS </text:span><text:span text:style-name="T36">images</text:span></text:p>
+          <text:p text:style-name="P70"><text:span text:style-name="T36">Heavy machine overhead running multiple OS images</text:span></text:p>
          </text:list-item>
         </text:list>
        </text:list-item>
       </text:list>
       <text:p text:style-name="P72"><text:span text:style-name="T40"/></text:p>
-      <text:p text:style-name="P72"><text:span text:style-name="T40">Note: Containerisation does </text:span><text:span text:style-name="T41">not</text:span><text:span text:style-name="T40"> obsolete VM </text:span><text:span text:style-name="T40">solutions.</text:span></text:p>
+      <text:p text:style-name="P72"><text:span text:style-name="T40">Note: Containerisation does </text:span><text:span text:style-name="T41">not</text:span><text:span text:style-name="T40"> obsolete VM solutions.</text:span></text:p>
      </draw:text-box>
     </draw:frame>
     <presentation:notes draw:style-name="dp6">
@@ -56379,10 +56382,10 @@
      <draw:text-box>
       <text:list text:style-name="L10">
        <text:list-item>
-        <text:p text:style-name="P69"><text:span text:style-name="T17">Containerisation isolates processes running on </text:span><text:span text:style-name="T17">single machine.</text:span></text:p>
+        <text:p text:style-name="P69"><text:span text:style-name="T17">Containerisation isolates processes running on single machine.</text:span></text:p>
        </text:list-item>
       </text:list>
-      <text:p text:style-name="P73"><text:span text:style-name="T17">Even better (but nothing is ever perfect of </text:span><text:span text:style-name="T17">course)</text:span></text:p>
+      <text:p text:style-name="P73"><text:span text:style-name="T17">Even better (but nothing is ever perfect of course)</text:span></text:p>
       <text:list text:style-name="L9">
        <text:list-item>
         <text:list>
@@ -56413,7 +56416,7 @@
     </draw:frame>
     <draw:frame draw:name="Google Shape;257;p36" presentation:style-name="pr32" draw:text-style-name="P14" draw:layer="layout" svg:width="16.82cm" svg:height="8.202cm" svg:x="1.698cm" svg:y="4.744cm" presentation:class="outline" presentation:user-transformed="true">
      <draw:text-box>
-      <text:p text:style-name="P42"><text:span text:style-name="T43">&quot;operating system feature in which the kernel allows the </text:span><text:span text:style-name="T43">existence of multiple isolated user-space instances. Such </text:span><text:span text:style-name="T43">instances, called containers, look like real computers from </text:span><text:span text:style-name="T43">the point of view of programs running in them. A program </text:span><text:span text:style-name="T43">running on an ordinary operating system can see all </text:span><text:span text:style-name="T43">resources (connected devices, files and folders, network </text:span><text:span text:style-name="T43">shares, CPU power, quantifiable hardware capabilities) of </text:span><text:span text:style-name="T43">that computer. However, </text:span><text:span text:style-name="T44">programs running inside a </text:span><text:span text:style-name="T44">container can only see the container&apos;s contents and </text:span><text:span text:style-name="T44">devices assigned to the container</text:span><text:span text:style-name="T43">.&quot; <text:s/></text:span><text:span text:style-name="T45"><text:a xlink:href="https://en.wikipedia.org/wiki/Operating-system-level_virtualization" xlink:type="simple">Wikipedia</text:a></text:span></text:p>
+      <text:p text:style-name="P42"><text:span text:style-name="T43">&quot;operating system feature in which the kernel allows the existence of multiple isolated user-space instances. Such instances, called containers, look like real computers from the point of view of programs running in them. A program running on an ordinary operating system can see all resources (connected devices, files and folders, network shares, CPU power, quantifiable hardware capabilities) of that computer. However, </text:span><text:span text:style-name="T44">programs running inside a container can only see the container&apos;s contents and devices assigned to the container</text:span><text:span text:style-name="T43">.&quot; <text:s/></text:span><text:span text:style-name="T45"><text:a xlink:href="https://en.wikipedia.org/wiki/Operating-system-level_virtualization" xlink:type="simple">Wikipedia</text:a></text:span></text:p>
      </draw:text-box>
     </draw:frame>
     <presentation:notes draw:style-name="dp6">
@@ -56434,13 +56437,13 @@
      <draw:text-box>
       <text:list text:style-name="L11">
        <text:list-item>
-        <text:p text:style-name="P69"><text:span text:style-name="T17">Scalability -- cheap and quick to provision more </text:span><text:span text:style-name="T17">workers (&amp; vice versa)</text:span></text:p>
+        <text:p text:style-name="P69"><text:span text:style-name="T17">Scalability -- cheap and quick to provision more workers (&amp; vice versa)</text:span></text:p>
        </text:list-item>
        <text:list-item>
-        <text:p text:style-name="P74"><text:span text:style-name="T17">Resilience -- Process are constrained. Failures </text:span><text:span text:style-name="T17">can be restarted</text:span></text:p>
+        <text:p text:style-name="P74"><text:span text:style-name="T17">Resilience -- Process are constrained. Failures can be restarted</text:span></text:p>
        </text:list-item>
        <text:list-item>
-        <text:p text:style-name="P74"><text:span text:style-name="T17">Lower costs -- Fewer resources, easy </text:span><text:span text:style-name="T17">deployment</text:span></text:p>
+        <text:p text:style-name="P74"><text:span text:style-name="T17">Lower costs -- Fewer resources, easy deployment</text:span></text:p>
        </text:list-item>
        <text:list-item>
         <text:p text:style-name="P74"><text:span text:style-name="T17">Easy to make dev &amp; test look like production</text:span></text:p>
@@ -56481,11 +56484,11 @@
      <draw:text-box>
       <text:list text:style-name="L11">
        <text:list-item>
-        <text:p text:style-name="P69"><text:span text:style-name="T17">Docker is the world&apos;s most popular </text:span><text:span text:style-name="T17">containerisation platform</text:span></text:p>
+        <text:p text:style-name="P69"><text:span text:style-name="T17">Docker is the world&apos;s most popular containerisation platform</text:span></text:p>
         <text:p text:style-name="P69"><text:span text:style-name="T17"/></text:p>
        </text:list-item>
        <text:list-item>
-        <text:p text:style-name="P74"><text:span text:style-name="T17">Works on the Linux Kernel. Uses kernel specific </text:span><text:span text:style-name="T17">feature</text:span></text:p>
+        <text:p text:style-name="P74"><text:span text:style-name="T17">Works on the Linux Kernel. Uses kernel specific feature</text:span></text:p>
        </text:list-item>
       </text:list>
       <text:list text:style-name="L12">
@@ -56499,20 +56502,20 @@
       </text:list>
       <text:list text:style-name="L3">
        <text:list-item>
-        <text:p text:style-name="P76"><text:span text:style-name="T17">Ecosystem of tools, orchestration technology </text:span><text:span text:style-name="T17">and info</text:span></text:p>
+        <text:p text:style-name="P76"><text:span text:style-name="T17">Ecosystem of tools, orchestration technology and info</text:span></text:p>
        </text:list-item>
       </text:list>
       <text:list text:style-name="L12">
        <text:list-item>
         <text:list>
          <text:list-item>
-          <text:p text:style-name="P70"><text:span text:style-name="T36">E.g. </text:span><text:span text:style-name="T46">Cubby Kittens</text:span><text:span text:style-name="T36"> Kubernetes, Swarm, training </text:span><text:span text:style-name="T36">courses, blogs, videos etc etc.</text:span></text:p>
+          <text:p text:style-name="P70"><text:span text:style-name="T36">E.g. </text:span><text:span text:style-name="T46">Cubby Kittens</text:span><text:span text:style-name="T36"> Kubernetes, Swarm, training courses, blogs, videos etc etc.</text:span></text:p>
           <text:p text:style-name="P70"><text:span text:style-name="T36"/></text:p>
          </text:list-item>
         </text:list>
        </text:list-item>
        <text:list-item>
-        <text:p text:style-name="P74"><text:span text:style-name="T17">Watch Liz Rice&apos;s video for insight on how it </text:span><text:span text:style-name="T17">works under the hood</text:span><text:span text:style-name="T47"><text:a xlink:href="https://youtu.be/_TsSmSu57Zo" xlink:type="simple">https://youtu.be/_TsSmSu57Zo</text:a></text:span></text:p>
+        <text:p text:style-name="P74"><text:span text:style-name="T17">Watch Liz Rice&apos;s video for insight on how it works under the hood</text:span><text:span text:style-name="T47"><text:a xlink:href="https://youtu.be/_TsSmSu57Zo" xlink:type="simple">https://youtu.be/_TsSmSu57Zo</text:a></text:span></text:p>
        </text:list-item>
       </text:list>
      </draw:text-box>
@@ -56549,7 +56552,7 @@
      <draw:text-box>
       <text:list text:style-name="L11">
        <text:list-item>
-        <text:p text:style-name="P69"><text:span text:style-name="T17">Files &amp; metadata needed to start &amp; run a </text:span><text:span text:style-name="T17">container</text:span></text:p>
+        <text:p text:style-name="P69"><text:span text:style-name="T17">Files &amp; metadata needed to start &amp; run a container</text:span></text:p>
        </text:list-item>
       </text:list>
       <text:list text:style-name="L12">
@@ -56559,7 +56562,7 @@
           <text:p text:style-name="P70"><text:span text:style-name="T36">Think &quot;file system + metadata&quot;</text:span></text:p>
          </text:list-item>
          <text:list-item>
-          <text:p text:style-name="P70"><text:span text:style-name="T48">No</text:span><text:span text:style-name="T36"> Linux kernel → Only the files needed for our </text:span><text:span text:style-name="T36">process</text:span></text:p>
+          <text:p text:style-name="P70"><text:span text:style-name="T48">No</text:span><text:span text:style-name="T36"> Linux kernel → Only the files needed for our process</text:span></text:p>
          </text:list-item>
         </text:list>
        </text:list-item>
@@ -56573,7 +56576,7 @@
           <text:p text:style-name="P70"><text:span text:style-name="T36">Your program and static config files</text:span></text:p>
          </text:list-item>
          <text:list-item>
-          <text:p text:style-name="P70"><text:span text:style-name="T36">Metadata about access to OS Level resources </text:span><text:span text:style-name="T36">(networking, persistent storage, ENV variables,..)</text:span></text:p>
+          <text:p text:style-name="P70"><text:span text:style-name="T36">Metadata about access to OS Level resources (networking, persistent storage, ENV variables,..)</text:span></text:p>
          </text:list-item>
          <text:list-item>
           <text:p text:style-name="P70"><text:span text:style-name="T36">Default startup command</text:span></text:p>
@@ -56584,7 +56587,7 @@
         <text:p text:style-name="P74"><text:span text:style-name="T49">NOT</text:span><text:span text:style-name="T17"> Running Processes</text:span></text:p>
         <text:list>
          <text:list-item>
-          <text:p text:style-name="P70"><text:span text:style-name="T36">Just the information you need to start and run </text:span><text:span text:style-name="T36">them</text:span></text:p>
+          <text:p text:style-name="P70"><text:span text:style-name="T36">Just the information you need to start and run them</text:span></text:p>
          </text:list-item>
         </text:list>
        </text:list-item>
@@ -56618,16 +56621,16 @@
         <text:p text:style-name="P74"><text:span text:style-name="T17">One or more processes using resources</text:span></text:p>
        </text:list-item>
        <text:list-item>
-        <text:p text:style-name="P74"><text:span text:style-name="T17">Can only access resources granted to it via </text:span><text:span text:style-name="T17">Docker</text:span></text:p>
+        <text:p text:style-name="P74"><text:span text:style-name="T17">Can only access resources granted to it via Docker</text:span></text:p>
        </text:list-item>
        <text:list-item>
-        <text:p text:style-name="P74"><text:span text:style-name="T17">A CONTAINER CANNOT MODIFY THE </text:span><text:span text:style-name="T17">UNDERLYING IMAGE</text:span></text:p>
+        <text:p text:style-name="P74"><text:span text:style-name="T17">A CONTAINER CANNOT MODIFY THE UNDERLYING IMAGE</text:span></text:p>
        </text:list-item>
        <text:list-item>
-        <text:p text:style-name="P74"><text:span text:style-name="T49">One image</text:span><text:span text:style-name="T17"> can be used to start </text:span><text:span text:style-name="T49">many </text:span><text:span text:style-name="T49">containers</text:span></text:p>
+        <text:p text:style-name="P74"><text:span text:style-name="T49">One image</text:span><text:span text:style-name="T17"> can be used to start </text:span><text:span text:style-name="T49">many containers</text:span></text:p>
        </text:list-item>
        <text:list-item>
-        <text:p text:style-name="P74"><text:span text:style-name="T17">A working application will require one or more </text:span><text:span text:style-name="T17">containers (perhaps spread across different </text:span><text:span text:style-name="T17">machines)</text:span></text:p>
+        <text:p text:style-name="P74"><text:span text:style-name="T17">A working application will require one or more containers (perhaps spread across different machines)</text:span></text:p>
        </text:list-item>
       </text:list>
      </draw:text-box>
@@ -56643,12 +56646,10 @@
     <office:forms form:automatic-focus="false" form:apply-design-mode="false"/>
     <draw:frame presentation:style-name="pr54" draw:layer="layout" svg:width="25.4cm" svg:height="14.288cm" svg:x="0cm" svg:y="0cm" presentation:class="outline" presentation:user-transformed="true">
      <draw:text-box>
-      <text:p text:style-name="P77"><text:span text:style-name="T50">SO WE</text:span></text:p>
+      <text:p text:style-name="P77"><text:span text:style-name="T50">So We</text:span></text:p>
       <text:p text:style-name="P77"><text:span text:style-name="T51"/></text:p>
       <text:p text:style-name="P77"><text:span text:style-name="T52">Build</text:span><text:span text:style-name="T53"> Images</text:span></text:p>
-      <text:p text:style-name="P77"><text:span text:style-name="T53"/></text:p>
       <text:p text:style-name="P77"><text:span text:style-name="T53">&amp;</text:span></text:p>
-      <text:p text:style-name="P77"><text:span text:style-name="T53"/></text:p>
       <text:p text:style-name="P77"><text:span text:style-name="T52">Run</text:span><text:span text:style-name="T53"> Containers</text:span></text:p>
       <text:list text:style-name="L3">
        <text:list-header>
@@ -56726,7 +56727,7 @@
       <text:p><text:span text:style-name="T18">--rm</text:span> – remove the container when it exits</text:p>
       <text:p/>
       <text:p>Details at </text:p>
-      <text:p><text:span text:style-name="T58">https://docs.docker.com/engine/reference/commandline/</text:span><text:span text:style-name="T58">container_run/</text:span></text:p>
+      <text:p><text:span text:style-name="T58">https://docs.docker.com/engine/reference/commandline/container_run/</text:span></text:p>
       <text:p>More to follow …..</text:p>
      </draw:text-box>
     </draw:frame>
@@ -56749,7 +56750,7 @@
       <text:p text:style-name="P41"><text:span text:style-name="T17">The very useful command</text:span></text:p>
       <text:p text:style-name="P41"><text:span text:style-name="T56">docker container inspect --format &apos;{{.State.Status}}&apos; …</text:span></text:p>
       <text:p text:style-name="P41"><text:span text:style-name="T17">is tedious to type. So create an alias</text:span></text:p>
-      <text:p text:style-name="P41"><text:span text:style-name="T56">alias doccs=&quot;docker container inspect --format </text:span><text:span text:style-name="T56">&apos;{{.State.Status}}&apos;&quot;</text:span></text:p>
+      <text:p text:style-name="P41"><text:span text:style-name="T56">alias doccs=&quot;docker container inspect --format &apos;{{.State.Status}}&apos;&quot;</text:span></text:p>
       <text:p text:style-name="P41"><text:span text:style-name="T17">Now we can say </text:span></text:p>
       <text:p text:style-name="P80"><text:span text:style-name="T56">doccs myAlpine</text:span></text:p>
       <text:p text:style-name="P41"><text:span text:style-name="T17">Even more basic </text:span></text:p>
@@ -56794,7 +56795,7 @@
     </draw:frame>
     <draw:frame draw:name="Google Shape;293;p42" presentation:style-name="pr32" draw:text-style-name="P14" draw:layer="layout" svg:width="16.82cm" svg:height="8.202cm" svg:x="1.698cm" svg:y="3.744cm" presentation:class="outline" presentation:user-transformed="true">
      <draw:text-box>
-      <text:p text:style-name="P41"><text:span text:style-name="T17">The </text:span><text:span text:style-name="T61">ls</text:span><text:span text:style-name="T17"> &amp; </text:span><text:span text:style-name="T61">inspect</text:span><text:span text:style-name="T17"> command displays the container </text:span><text:span text:style-name="T17">state</text:span></text:p>
+      <text:p text:style-name="P41"><text:span text:style-name="T17">The </text:span><text:span text:style-name="T61">ls</text:span><text:span text:style-name="T17"> &amp; </text:span><text:span text:style-name="T61">inspect</text:span><text:span text:style-name="T17"> command displays the container state</text:span></text:p>
       <text:p text:style-name="P41"><text:span text:style-name="T17">Usually </text:span><text:span text:style-name="T61">running</text:span><text:span text:style-name="T17">, </text:span><text:span text:style-name="T61">exited</text:span><text:span text:style-name="T17"> or not running</text:span></text:p>
       <text:p text:style-name="P41"><text:span text:style-name="T17">Try</text:span></text:p>
       <text:p text:style-name="P80"><text:span text:style-name="T56">docker container run -it --name myAlpine alpine sh</text:span></text:p>
@@ -56829,7 +56830,7 @@
       <text:p text:style-name="P41"><text:span text:style-name="T17">BUT</text:span></text:p>
       <text:p text:style-name="P80"><text:span text:style-name="T56">docker container ls </text:span><text:span text:style-name="T63">-a</text:span></text:p>
       <text:p text:style-name="P41"><text:span text:style-name="T17">and</text:span></text:p>
-      <text:p text:style-name="P80"><text:span text:style-name="T56">docker container inspect --format &apos;{{.State.Status}}&apos; </text:span><text:span text:style-name="T56">myAlpine</text:span></text:p>
+      <text:p text:style-name="P80"><text:span text:style-name="T56">docker container inspect --format &apos;{{.State.Status}}&apos; myAlpine</text:span></text:p>
       <text:p text:style-name="P41"><text:span text:style-name="T56"/></text:p>
       <text:p text:style-name="P42"><text:span text:style-name="T17"/></text:p>
      </draw:text-box>
@@ -56875,20 +56876,20 @@
       <text:p>Practical Time!</text:p>
      </draw:text-box>
     </draw:frame>
-    <draw:frame presentation:style-name="pr54" draw:layer="layout" svg:width="16.82cm" svg:height="8.202cm" svg:x="1.698cm" svg:y="3.744cm" presentation:class="outline">
+    <draw:frame presentation:style-name="pr54" draw:layer="layout" svg:width="16.82cm" svg:height="8.202cm" svg:x="1.698cm" svg:y="3.744cm" presentation:class="outline" presentation:user-transformed="true">
      <draw:text-box>
       <text:list text:style-name="L3">
        <text:list-item>
         <text:p>All the material from this workshop is online at</text:p>
        </text:list-item>
        <text:list-item>
-        <text:p><text:a xlink:href="https://github.com/alecthegeek/DockerSimpleDemo" xlink:type="simple">https://github.com/alecthegeek/DockerSimpleDemo</text:a></text:p>
+        <text:p><text:a xlink:href="https://github.com/dockerfornovices/DockerSimpleDemo" xlink:type="simple">https://github.com/dockerfornovices/DockerSimpleDemo</text:a></text:p>
        </text:list-item>
        <text:list-item>
-        <text:p>Don’t forget the wiki materiel as well<text:a xlink:href="https://github.com/alecthegeek/DockerSimpleDemo/wiki" xlink:type="simple">https://github.com/alecthegeek/DockerSimpleDemo/wiki</text:a></text:p>
+        <text:p>Don’t forget the wiki materiel as well <text:a xlink:href="https://github.com/dockerfornovices/DockerSimpleDemo/wiki" xlink:type="simple">https://github.com/dockerfornovices/DockerSimpleDemo/wiki</text:a></text:p>
        </text:list-item>
        <text:list-item>
-        <text:p>And the slides at https://raw.githubusercontent.com/wiki/alecthegeek/DockerSimpleDemo/novicesguidetodocker.odp</text:p>
+        <text:p>And the slides at <text:span text:style-name="T67"><text:a xlink:href="https://raw.githubusercontent.com/wiki/dockerfornovices/DockerSimpleDemo/novicesguidetodocker.pdf" xlink:type="simple">https://raw.githubusercontent.com/wiki/dockerfornovices/DockerSimpleDemo/novicesguidetodocker.pdf</text:a></text:span></text:p>
        </text:list-item>
        <text:list-item>
         <text:p>There is a copy of the workbook on Google Drive – you can make a copy and add your own notes</text:p>
@@ -56915,10 +56916,10 @@
       <text:p text:style-name="P41"><text:span text:style-name="T43">Carrying on from previous example</text:span></text:p>
       <text:p text:style-name="P41"><text:span text:style-name="T43">From myAlpine shell prompt hit &lt;Ctrl&gt;-p &lt;Ctrl&gt;-q</text:span></text:p>
       <text:p text:style-name="P41"><text:span text:style-name="T43">Container is now detached, but still running</text:span></text:p>
-      <text:p text:style-name="P84"><text:span text:style-name="T56">docker container inspect --format {{.State.Status}} </text:span><text:span text:style-name="T56">myAlpine</text:span></text:p>
+      <text:p text:style-name="P84"><text:span text:style-name="T56">docker container inspect --format {{.State.Status}} myAlpine</text:span></text:p>
       <text:p text:style-name="P41"><text:span text:style-name="T43">Stop container </text:span></text:p>
       <text:p text:style-name="P80"><text:span text:style-name="T56">docker container stop myAlpine</text:span></text:p>
-      <text:p text:style-name="P84"><text:span text:style-name="T56">docker container inspect --format {{.State.Status}} </text:span><text:span text:style-name="T56">myAlpine</text:span></text:p>
+      <text:p text:style-name="P84"><text:span text:style-name="T56">docker container inspect --format {{.State.Status}} myAlpine</text:span></text:p>
       <text:p text:style-name="P41"><text:span text:style-name="T43">Remove container</text:span></text:p>
       <text:p text:style-name="P80"><text:span text:style-name="T56">docker container rm myAlpine</text:span></text:p>
       <text:p text:style-name="P80"><text:span text:style-name="T56">docker container inspect myAlpine</text:span></text:p>
@@ -56948,7 +56949,7 @@
       <text:p text:style-name="P41"><text:span text:style-name="T17">See the Further Reading page on the workshop wiki</text:span></text:p>
       <text:p text:style-name="P41"><text:span text:style-name="T17"/></text:p>
       <text:p text:style-name="P41"><text:span text:style-name="T17"/></text:p>
-      <text:p text:style-name="P41"><text:span text:style-name="T17">https://github.com/dockerfornovices/</text:span><text:span text:style-name="T17">DockerSimpleDemo/wiki/Further-Reading</text:span></text:p>
+      <text:p text:style-name="P41"><text:span text:style-name="T17">https://github.com/dockerfornovices/DockerSimpleDemo/wiki/Further-Reading</text:span></text:p>
       <text:p text:style-name="P41"><text:span text:style-name="T17"/></text:p>
       <text:p text:style-name="P41"><text:span text:style-name="T17"/></text:p>
      </draw:text-box>
@@ -56980,7 +56981,7 @@
         <text:p text:style-name="P74"><text:span text:style-name="T17">Use port mapping</text:span></text:p>
        </text:list-item>
        <text:list-item>
-        <text:p text:style-name="P74"><text:span text:style-name="T17">Maps a containers network port (e.g. 80) to a </text:span><text:span text:style-name="T17">different port on the host interface</text:span></text:p>
+        <text:p text:style-name="P74"><text:span text:style-name="T17">Maps a containers network port (e.g. 80) to a different port on the host interface</text:span></text:p>
        </text:list-item>
        <text:list-item>
         <text:p text:style-name="P74"><text:span text:style-name="T17">For example</text:span></text:p>
@@ -56988,7 +56989,7 @@
       </text:list>
       <text:p text:style-name="P41"><text:span text:style-name="T54">docker container run --publish 8089:80 \</text:span></text:p>
       <text:p text:style-name="P86"><text:span text:style-name="T54">--name nginx nginx</text:span></text:p>
-      <text:p text:style-name="P86"><text:span text:style-name="T67">then run <text:s/></text:span><text:span text:style-name="T68">curl </text:span><text:span text:style-name="T54">http://0.0.0.0:8089/</text:span></text:p>
+      <text:p text:style-name="P86"><text:span text:style-name="T68">then run <text:s/></text:span><text:span text:style-name="T69">curl </text:span><text:span text:style-name="T54">http://0.0.0.0:8089/</text:span></text:p>
       <text:p text:style-name="P41"><text:span text:style-name="T17"/></text:p>
       <text:p text:style-name="P42"><text:span text:style-name="T17"/></text:p>
      </draw:text-box>
@@ -57154,7 +57155,7 @@
      </draw:text-box>
     </draw:frame>
     <draw:custom-shape draw:name="Google Shape;345;p49" draw:style-name="gr84" draw:text-style-name="P55" draw:layer="layout" svg:width="2.633cm" svg:height="1.232cm" svg:x="2.522cm" svg:y="8.075cm">
-     <text:p text:style-name="P62"><text:span text:style-name="T69">Volumes</text:span></text:p>
+     <text:p text:style-name="P62"><text:span text:style-name="T70">Volumes</text:span></text:p>
      <draw:enhanced-geometry draw:mirror-horizontal="false" draw:mirror-vertical="false" svg:viewBox="0 0 0 0" draw:text-areas="0 ?f4 ?f9 ?f5" draw:type="ooxml-can" draw:modifiers="25000" draw:enhanced-path="M 0 ?f3 L ?f9 ?f5 Z S N M 0 ?f3 Z  S N M ?f10 ?f3 L ?f10 ?f3 L ?f21 ?f22 F N" drawooo:enhanced-path="M 0 ?f3 G ?f10 ?f3 ?f11 ?f12 L ?f9 ?f5 G ?f10 ?f3 ?f13 ?f14 Z S N M 0 ?f3 G ?f10 ?f3 ?f15 ?f16 ?f10 ?f3 ?f17 ?f18 Z J S N M ?f9 ?f3 G ?f10 ?f3 ?f19 ?f20 ?f10 ?f3 ?f21 ?f22 L ?f9 ?f5 G ?f10 ?f3 ?f23 ?f24 L 0 ?f3 F N">
       <draw:equation draw:name="f0" draw:formula="min(logwidth,logheight)"/>
       <draw:equation draw:name="f1" draw:formula="50000*logheight/?f0 "/>
@@ -57185,7 +57186,7 @@
      </draw:enhanced-geometry>
     </draw:custom-shape>
     <draw:custom-shape draw:name="Google Shape;346;p49" draw:style-name="gr85" draw:text-style-name="P53" draw:layer="layout" svg:width="2.633cm" svg:height="1.232cm" svg:x="2.522cm" svg:y="9.789cm">
-     <text:p text:style-name="P62"><text:span text:style-name="T69">Mounts</text:span></text:p>
+     <text:p text:style-name="P62"><text:span text:style-name="T70">Mounts</text:span></text:p>
      <draw:enhanced-geometry draw:mirror-horizontal="false" draw:mirror-vertical="false" svg:viewBox="0 0 0 0" draw:text-areas="0 ?f4 ?f9 ?f5" draw:type="ooxml-can" draw:modifiers="25000" draw:enhanced-path="M 0 ?f3 L ?f9 ?f5 Z S N M 0 ?f3 Z  S N M ?f10 ?f3 L ?f10 ?f3 L ?f21 ?f22 F N" drawooo:enhanced-path="M 0 ?f3 G ?f10 ?f3 ?f11 ?f12 L ?f9 ?f5 G ?f10 ?f3 ?f13 ?f14 Z S N M 0 ?f3 G ?f10 ?f3 ?f15 ?f16 ?f10 ?f3 ?f17 ?f18 Z J S N M ?f9 ?f3 G ?f10 ?f3 ?f19 ?f20 ?f10 ?f3 ?f21 ?f22 L ?f9 ?f5 G ?f10 ?f3 ?f23 ?f24 L 0 ?f3 F N">
       <draw:equation draw:name="f0" draw:formula="min(logwidth,logheight)"/>
       <draw:equation draw:name="f1" draw:formula="50000*logheight/?f0 "/>
@@ -57272,19 +57273,19 @@
      <draw:text-box>
       <text:list text:style-name="L11">
        <text:list-item>
-        <text:p text:style-name="P69"><text:span text:style-name="T17">When you remove a container you </text:span><text:span text:style-name="T49">lose any </text:span><text:span text:style-name="T49">changes</text:span><text:span text:style-name="T17"> to the file system</text:span></text:p>
+        <text:p text:style-name="P69"><text:span text:style-name="T17">When you remove a container you </text:span><text:span text:style-name="T49">lose any changes</text:span><text:span text:style-name="T17"> to the file system</text:span></text:p>
        </text:list-item>
        <text:list-item>
         <text:p text:style-name="P74"><text:span text:style-name="T17">Images are READ ONLY</text:span></text:p>
        </text:list-item>
        <text:list-item>
-        <text:p text:style-name="P74"><text:span text:style-name="T17">SO -- Map storage locations to </text:span><text:span text:style-name="T49">Data Volumes</text:span><text:span text:style-name="T17"> </text:span><text:span text:style-name="T17">and </text:span><text:span text:style-name="T49">Mount Points</text:span></text:p>
+        <text:p text:style-name="P74"><text:span text:style-name="T17">SO -- Map storage locations to </text:span><text:span text:style-name="T49">Data Volumes</text:span><text:span text:style-name="T17"> and </text:span><text:span text:style-name="T49">Mount Points</text:span></text:p>
        </text:list-item>
        <text:list-item>
-        <text:p text:style-name="P74"><text:span text:style-name="T17">Volumes and Mounts exist </text:span><text:span text:style-name="T49">outside</text:span><text:span text:style-name="T17"> the </text:span><text:span text:style-name="T17">container file system</text:span></text:p>
+        <text:p text:style-name="P74"><text:span text:style-name="T17">Volumes and Mounts exist </text:span><text:span text:style-name="T49">outside</text:span><text:span text:style-name="T17"> the container file system</text:span></text:p>
        </text:list-item>
        <text:list-item>
-        <text:p text:style-name="P74"><text:span text:style-name="T17">They are linked into the container file system </text:span><text:span text:style-name="T17">when the container starts</text:span></text:p>
+        <text:p text:style-name="P74"><text:span text:style-name="T17">They are linked into the container file system when the container starts</text:span></text:p>
        </text:list-item>
       </text:list>
      </draw:text-box>
@@ -57300,7 +57301,7 @@
     <office:forms form:automatic-focus="false" form:apply-design-mode="false"/>
     <draw:frame draw:name="Google Shape;360;p51" presentation:style-name="pr31" draw:text-style-name="P29" draw:layer="layout" svg:width="18.843cm" svg:height="2.165cm" svg:x="1.698cm" svg:y="1.142cm" presentation:class="title" presentation:user-transformed="true">
      <draw:text-box>
-      <text:p text:style-name="P7"><text:span text:style-name="T19">Data </text:span><text:span text:style-name="T19">Volume </text:span><text:span text:style-name="T19">example</text:span></text:p>
+      <text:p text:style-name="P7"><text:span text:style-name="T19">Dat</text:span><text:span text:style-name="T19">a </text:span><text:span text:style-name="T19">Vol</text:span><text:span text:style-name="T19">um</text:span><text:span text:style-name="T19">e </text:span><text:span text:style-name="T19">exa</text:span><text:span text:style-name="T19">mpl</text:span><text:span text:style-name="T19">e</text:span></text:p>
      </draw:text-box>
     </draw:frame>
     <draw:frame draw:name="Google Shape;361;p51" presentation:style-name="pr32" draw:text-style-name="P14" draw:layer="layout" svg:width="20.927cm" svg:height="8.202cm" svg:x="2.473cm" svg:y="3.851cm" presentation:class="outline" presentation:user-transformed="true">
@@ -57309,7 +57310,7 @@
       <text:p text:style-name="P41"><text:span text:style-name="T56"/></text:p>
       <text:p text:style-name="P41"><text:span text:style-name="T56"/></text:p>
       <text:p text:style-name="P41"><text:span text:style-name="T54">docker container run -d --publish 8089:80 \</text:span></text:p>
-      <text:p text:style-name="P41"><text:span text:style-name="T54">--mount type=volume,source=nginx-doc,target=/usr/share/nginx/</text:span><text:span text:style-name="T54">html \</text:span></text:p>
+      <text:p text:style-name="P41"><text:span text:style-name="T54">--mount type=volume,source=nginx-doc,target=/usr/share/nginx/html \</text:span></text:p>
       <text:p text:style-name="P41"><text:span text:style-name="T54">--name nginx nginx</text:span></text:p>
      </draw:text-box>
     </draw:frame>
@@ -57333,7 +57334,7 @@
       <text:p text:style-name="P41"><text:span text:style-name="T56"/></text:p>
       <text:p text:style-name="P41"><text:span text:style-name="T56"/></text:p>
       <text:p text:style-name="P41"><text:span text:style-name="T54">docker container run -d --publish 8089:80 \</text:span></text:p>
-      <text:p text:style-name="P41"><text:span text:style-name="T54">--mount type=bind,source=$PWD/nginx-demo,target=/usr/share/</text:span><text:span text:style-name="T54">nginx/html \</text:span></text:p>
+      <text:p text:style-name="P41"><text:span text:style-name="T54">--mount type=bind,source=$PWD/nginx-demo,target=/usr/share/nginx/html \</text:span></text:p>
       <text:p text:style-name="P41"><text:span text:style-name="T54">--name nginx nginx</text:span></text:p>
      </draw:text-box>
     </draw:frame>
@@ -57345,6 +57346,7 @@
     </presentation:notes>
    </draw:page>
    <draw:page draw:name="page40" draw:style-name="dp5" draw:master-page-name="Title_20_-_20_Text_20_-_20_80_2f_20" presentation:presentation-page-layout-name="AL2T32">
+    <office:forms form:automatic-focus="false" form:apply-design-mode="false"/>
     <draw:frame presentation:style-name="pr51" draw:text-style-name="P35" draw:layer="layout" svg:width="18.843cm" svg:height="10.039cm" svg:x="1.698cm" svg:y="1.142cm" presentation:class="subtitle">
      <draw:text-box>
       <text:p>Task 10 &amp; 11</text:p>
@@ -57358,6 +57360,7 @@
     </presentation:notes>
    </draw:page>
    <draw:page draw:name="page41" draw:style-name="dp5" draw:master-page-name="Title_20_-_20_Text_20_-_20_80_2f_20" presentation:presentation-page-layout-name="AL1T1">
+    <office:forms form:automatic-focus="false" form:apply-design-mode="false"/>
     <draw:frame presentation:style-name="pr29" draw:layer="layout" svg:width="18.843cm" svg:height="2.165cm" svg:x="1.698cm" svg:y="1.142cm" presentation:class="title" presentation:user-transformed="true">
      <draw:text-box>
       <text:p text:style-name="P32"><text:span text:style-name="T21">Pas</text:span><text:span text:style-name="T21">sin</text:span><text:span text:style-name="T21">g </text:span><text:span text:style-name="T21">Env </text:span><text:span text:style-name="T21">val</text:span><text:span text:style-name="T21">ues </text:span><text:span text:style-name="T21">to a </text:span><text:span text:style-name="T21">con</text:span><text:span text:style-name="T21">tain</text:span><text:span text:style-name="T21">er</text:span></text:p>
@@ -57392,6 +57395,7 @@
     </presentation:notes>
    </draw:page>
    <draw:page draw:name="page42" draw:style-name="dp5" draw:master-page-name="Title_20_-_20_Text_20_-_20_80_2f_20" presentation:presentation-page-layout-name="AL2T32">
+    <office:forms form:automatic-focus="false" form:apply-design-mode="false"/>
     <draw:frame presentation:style-name="pr51" draw:text-style-name="P81" draw:layer="layout" svg:width="18.843cm" svg:height="10.039cm" svg:x="1.698cm" svg:y="1.142cm" presentation:class="subtitle">
      <draw:text-box>
       <text:p><text:span text:style-name="T59">Tas</text:span><text:span text:style-name="T59">k 12</text:span></text:p>
@@ -57405,6 +57409,7 @@
     </presentation:notes>
    </draw:page>
    <draw:page draw:name="page43" draw:style-name="dp5" draw:master-page-name="Title_20_-_20_Text_20_-_20_80_2f_20" presentation:presentation-page-layout-name="AL1T1">
+    <office:forms form:automatic-focus="false" form:apply-design-mode="false"/>
     <draw:frame presentation:style-name="pr56" draw:text-style-name="P39" draw:layer="layout" svg:width="18.843cm" svg:height="1.148cm" svg:x="1.698cm" svg:y="1.142cm" presentation:class="title" presentation:user-transformed="true">
      <draw:text-box>
       <text:p text:style-name="P36"><text:span text:style-name="T23">Doc</text:span><text:span text:style-name="T23">ker </text:span><text:span text:style-name="T23">Log</text:span><text:span text:style-name="T23">s</text:span></text:p>
@@ -57439,6 +57444,7 @@
     </presentation:notes>
    </draw:page>
    <draw:page draw:name="page44" draw:style-name="dp5" draw:master-page-name="Title_20_-_20_Text_20_-_20_80_2f_20" presentation:presentation-page-layout-name="AL2T32">
+    <office:forms form:automatic-focus="false" form:apply-design-mode="false"/>
     <draw:frame presentation:style-name="pr51" draw:text-style-name="P81" draw:layer="layout" svg:width="18.843cm" svg:height="10.039cm" svg:x="1.698cm" svg:y="1.142cm" presentation:class="subtitle">
      <draw:text-box>
       <text:p><text:span text:style-name="T59">Tas</text:span><text:span text:style-name="T59">k 13</text:span></text:p>
@@ -57452,6 +57458,7 @@
     </presentation:notes>
    </draw:page>
    <draw:page draw:name="Images -- I need a custom image!" draw:style-name="dp5" draw:master-page-name="Title_20_-_20_Text_20_-_20_80_2f_20">
+    <office:forms form:automatic-focus="false" form:apply-design-mode="false"/>
     <draw:frame draw:name="Google Shape;372;p53" presentation:style-name="pr31" draw:text-style-name="P29" draw:layer="layout" svg:width="18.843cm" svg:height="2.165cm" svg:x="1.698cm" svg:y="1.142cm" presentation:class="title" presentation:user-transformed="true">
      <draw:text-box>
       <text:p text:style-name="P7"><text:span text:style-name="T19">Buil</text:span><text:span text:style-name="T19">d </text:span><text:span text:style-name="T19">you</text:span><text:span text:style-name="T19">r </text:span><text:span text:style-name="T19">own </text:span><text:span text:style-name="T19">Doc</text:span><text:span text:style-name="T19">ker </text:span><text:span text:style-name="T19">ima</text:span><text:span text:style-name="T19">ges</text:span></text:p>
@@ -57467,12 +57474,12 @@
         <text:p text:style-name="P74"><text:span text:style-name="T17">Lots of nice images already built for you</text:span></text:p>
         <text:list>
          <text:list-item>
-          <text:p text:style-name="P76"><text:span text:style-name="T17">See </text:span><text:span text:style-name="T70"><text:a xlink:href="http://hub.docker.com/" xlink:type="simple">http://hub.docker.com</text:a></text:span></text:p>
+          <text:p text:style-name="P76"><text:span text:style-name="T17">See </text:span><text:span text:style-name="T71"><text:a xlink:href="http://hub.docker.com/" xlink:type="simple">http://hub.docker.com</text:a></text:span></text:p>
          </text:list-item>
         </text:list>
        </text:list-item>
        <text:list-item>
-        <text:p text:style-name="P74"><text:span text:style-name="T17">Sometimes you need something more or </text:span><text:span text:style-name="T17">different. E.g. a development environment or a </text:span><text:span text:style-name="T17">specific application</text:span></text:p>
+        <text:p text:style-name="P74"><text:span text:style-name="T17">Sometimes you need something more or different. E.g. a development environment or a specific application</text:span></text:p>
        </text:list-item>
        <text:list-item>
         <text:p text:style-name="P74"><text:span text:style-name="T17">How?</text:span></text:p>
@@ -57483,7 +57490,7 @@
         <text:p text:style-name="P74"><text:span text:style-name="T17">Write a Dockerfile</text:span></text:p>
        </text:list-item>
        <text:list-item>
-        <text:p text:style-name="P74"><text:span text:style-name="T17">Run </text:span><text:span text:style-name="T71">docker build</text:span></text:p>
+        <text:p text:style-name="P74"><text:span text:style-name="T17">Run </text:span><text:span text:style-name="T72">docker build</text:span></text:p>
        </text:list-item>
       </text:list>
       <text:p text:style-name="P42"><text:span text:style-name="T17">For example….</text:span></text:p>
@@ -57497,6 +57504,7 @@
     </presentation:notes>
    </draw:page>
    <draw:page draw:name="Docker file" draw:style-name="dp5" draw:master-page-name="Title_20_-_20_Text_20_-_20_80_2f_20">
+    <office:forms form:automatic-focus="false" form:apply-design-mode="false"/>
     <draw:frame draw:name="Google Shape;378;p54" presentation:style-name="pr31" draw:text-style-name="P29" draw:layer="layout" svg:width="18.843cm" svg:height="2.165cm" svg:x="1.698cm" svg:y="1.142cm" presentation:class="title" presentation:user-transformed="true">
      <draw:text-box>
       <text:p text:style-name="P7"><text:span text:style-name="T19">Doc</text:span><text:span text:style-name="T19">ker </text:span><text:span text:style-name="T19">file</text:span></text:p>
@@ -57511,9 +57519,9 @@
       <text:p text:style-name="P41"><text:span text:style-name="T54"/></text:p>
       <text:p text:style-name="P41"><text:span text:style-name="T54">RUN apk add --no-cache lua</text:span></text:p>
       <text:p text:style-name="P41"><text:span text:style-name="T54"/></text:p>
-      <text:p text:style-name="P41"><text:span text:style-name="T72">CMD [&quot;/bin/sh&quot;, &quot;-c&quot;, &quot;lua&quot;, </text:span><text:span text:style-name="T54">&quot;-v&quot;]</text:span></text:p>
+      <text:p text:style-name="P41"><text:span text:style-name="T73">CMD [&quot;/bin/sh&quot;, &quot;-c&quot;, &quot;lua&quot;, </text:span><text:span text:style-name="T54">&quot;-v&quot;]</text:span></text:p>
       <text:p text:style-name="P41"><text:span text:style-name="T54"/></text:p>
-      <text:p text:style-name="P42"><text:span text:style-name="T70"/></text:p>
+      <text:p text:style-name="P42"><text:span text:style-name="T71"/></text:p>
      </draw:text-box>
     </draw:frame>
     <presentation:notes draw:style-name="dp6">
@@ -57524,6 +57532,7 @@
     </presentation:notes>
    </draw:page>
    <draw:page draw:name="Now build it" draw:style-name="dp5" draw:master-page-name="Title_20_-_20_Text_20_-_20_80_2f_20">
+    <office:forms form:automatic-focus="false" form:apply-design-mode="false"/>
     <draw:frame draw:name="Google Shape;384;p55" presentation:style-name="pr31" draw:text-style-name="P29" draw:layer="layout" svg:width="18.843cm" svg:height="2.165cm" svg:x="1.698cm" svg:y="1.142cm" presentation:class="title" presentation:user-transformed="true">
      <draw:text-box>
       <text:p text:style-name="P7"><text:span text:style-name="T19">No</text:span><text:span text:style-name="T19">w </text:span><text:span text:style-name="T19">buil</text:span><text:span text:style-name="T19">d it</text:span></text:p>
@@ -57531,17 +57540,17 @@
     </draw:frame>
     <draw:frame draw:name="Google Shape;385;p55" presentation:style-name="pr32" draw:text-style-name="P14" draw:layer="layout" svg:width="21.902cm" svg:height="8.202cm" svg:x="1.698cm" svg:y="3.744cm" presentation:class="outline" presentation:user-transformed="true">
      <draw:text-box>
-      <text:p text:style-name="P41"><text:span text:style-name="T73">docker image build -f luadev.dockerfile -t </text:span><text:span text:style-name="T73">luadev:0.1 .</text:span></text:p>
+      <text:p text:style-name="P41"><text:span text:style-name="T74">docker image build -f luadev.dockerfile -t luadev:0.1 .</text:span></text:p>
       <text:p text:style-name="P41"><text:span text:style-name="T61"/></text:p>
       <text:p text:style-name="P41"><text:span text:style-name="T61"/></text:p>
       <text:p text:style-name="P41"><text:span text:style-name="T61"/></text:p>
       <text:p text:style-name="P41"><text:span text:style-name="T61"/></text:p>
       <text:p text:style-name="P41"><text:span text:style-name="T17">What did we end up with?</text:span></text:p>
-      <text:p text:style-name="P42"><text:span text:style-name="T71">docker image inspect luadev:0.1</text:span></text:p>
+      <text:p text:style-name="P42"><text:span text:style-name="T72">docker image inspect luadev:0.1</text:span></text:p>
      </draw:text-box>
     </draw:frame>
     <draw:custom-shape draw:name="Google Shape;386;p55" draw:style-name="gr49" draw:text-style-name="P52" draw:layer="layout" svg:width="5.832cm" svg:height="1.213cm" svg:x="2.149cm" svg:y="6.385cm">
-     <text:p text:style-name="P7"><text:span text:style-name="T74">Name of Dockerfile</text:span></text:p>
+     <text:p text:style-name="P7"><text:span text:style-name="T75">Name of Dockerfile</text:span></text:p>
      <draw:enhanced-geometry draw:mirror-horizontal="false" draw:mirror-vertical="false" svg:viewBox="0 0 0 0" draw:text-areas="0 0 ?f3 ?f2" draw:type="ooxml-rect" draw:enhanced-path="M 0 0 L ?f3 0 ?f3 ?f2 0 ?f2 Z N">
       <draw:equation draw:name="f0" draw:formula="logwidth/2"/>
       <draw:equation draw:name="f1" draw:formula="logheight/2"/>
@@ -57550,7 +57559,7 @@
      </draw:enhanced-geometry>
     </draw:custom-shape>
     <draw:custom-shape draw:name="Google Shape;387;p55" draw:style-name="gr49" draw:text-style-name="P52" draw:layer="layout" svg:width="5.832cm" svg:height="1.213cm" svg:x="7.981cm" svg:y="7.144cm">
-     <text:p text:style-name="P7"><text:span text:style-name="T74">Alias of new image</text:span></text:p>
+     <text:p text:style-name="P7"><text:span text:style-name="T75">Alias of new image</text:span></text:p>
      <draw:enhanced-geometry draw:mirror-horizontal="false" draw:mirror-vertical="false" svg:viewBox="0 0 0 0" draw:text-areas="0 0 ?f3 ?f2" draw:type="ooxml-rect" draw:enhanced-path="M 0 0 L ?f3 0 ?f3 ?f2 0 ?f2 Z N">
       <draw:equation draw:name="f0" draw:formula="logwidth/2"/>
       <draw:equation draw:name="f1" draw:formula="logheight/2"/>
@@ -57559,7 +57568,7 @@
      </draw:enhanced-geometry>
     </draw:custom-shape>
     <draw:custom-shape draw:name="Google Shape;388;p55" draw:style-name="gr49" draw:text-style-name="P52" draw:layer="layout" svg:width="5.832cm" svg:height="1.213cm" svg:x="14.939cm" svg:y="7.238cm">
-     <text:p text:style-name="P7"><text:span text:style-name="T74">Build context</text:span></text:p>
+     <text:p text:style-name="P7"><text:span text:style-name="T75">Build context</text:span></text:p>
      <draw:enhanced-geometry draw:mirror-horizontal="false" draw:mirror-vertical="false" svg:viewBox="0 0 0 0" draw:text-areas="0 0 ?f3 ?f2" draw:type="ooxml-rect" draw:enhanced-path="M 0 0 L ?f3 0 ?f3 ?f2 0 ?f2 Z N">
       <draw:equation draw:name="f0" draw:formula="logwidth/2"/>
       <draw:equation draw:name="f1" draw:formula="logheight/2"/>
@@ -57567,7 +57576,7 @@
       <draw:equation draw:name="f3" draw:formula="logwidth"/>
      </draw:enhanced-geometry>
     </draw:custom-shape>
-    <draw:custom-shape draw:name="Google Shape;389;p55" draw:style-name="gr87" draw:text-style-name="P6" draw:layer="layout" svg:width="3.499cm" svg:height="2.691cm" draw:transform="rotate (-3.14159265358979) translate (20.787cm 7.291cm)">
+    <draw:custom-shape draw:name="Google Shape;389;p55" draw:style-name="gr87" draw:text-style-name="P6" draw:layer="layout" svg:width="3.499cm" svg:height="2.691cm" draw:transform="rotate (-3.14159265358979) translate (20.785cm 7.291cm)">
      <text:p/>
      <draw:enhanced-geometry draw:mirror-horizontal="true" draw:mirror-vertical="false" svg:viewBox="0 0 21600 21600" draw:type="mso-spt32" draw:enhanced-path="M 0 0 L 21600 21600 N"/>
     </draw:custom-shape>
@@ -57587,6 +57596,7 @@
     </presentation:notes>
    </draw:page>
    <draw:page draw:name="Now run it" draw:style-name="dp5" draw:master-page-name="Title_20_-_20_Text_20_-_20_80_2f_20">
+    <office:forms form:automatic-focus="false" form:apply-design-mode="false"/>
     <draw:frame draw:name="Google Shape;396;p56" presentation:style-name="pr31" draw:text-style-name="P29" draw:layer="layout" svg:width="18.843cm" svg:height="2.165cm" svg:x="1.698cm" svg:y="1.142cm" presentation:class="title" presentation:user-transformed="true">
      <draw:text-box>
       <text:p text:style-name="P7"><text:span text:style-name="T19">No</text:span><text:span text:style-name="T19">w </text:span><text:span text:style-name="T19">run </text:span><text:span text:style-name="T19">it</text:span></text:p>
@@ -57594,7 +57604,7 @@
     </draw:frame>
     <draw:frame draw:name="Google Shape;397;p56" presentation:style-name="pr32" draw:text-style-name="P88" draw:layer="layout" svg:width="16.82cm" svg:height="8.202cm" svg:x="1.698cm" svg:y="3.744cm" presentation:class="outline" presentation:user-transformed="true">
      <draw:text-box>
-      <text:p text:style-name="P89"><text:span text:style-name="T71">docker container run –name myLua luadev:01</text:span></text:p>
+      <text:p text:style-name="P89"><text:span text:style-name="T72">docker container run –name myLua luadev:01</text:span></text:p>
      </draw:text-box>
     </draw:frame>
     <presentation:notes draw:style-name="dp6">
@@ -57632,15 +57642,15 @@
         <text:p>Everything in Docker is identified by a sha1 ID. e.g.</text:p>
        </text:list-item>
       </text:list>
-      <text:p><text:span text:style-name="T75">$ docker image ls</text:span></text:p>
-      <text:p><text:span text:style-name="T75">REPOSITORY <text:s text:c="9"/>TAG <text:s text:c="16"/>IMAGE ID <text:s text:c="11"/>CREATED <text:s text:c="12"/>SIZE</text:span></text:p>
-      <text:p><text:span text:style-name="T75">nginx <text:s text:c="14"/>latest <text:s text:c="13"/>62f816a209e6 <text:s text:c="7"/>3 days ago <text:s text:c="9"/>109MB</text:span></text:p>
-      <text:p><text:span text:style-name="T75">$ docker network ls</text:span></text:p>
-      <text:p><text:span text:style-name="T75">NETWORK ID <text:s text:c="9"/>NAME <text:s text:c="15"/>DRIVER <text:s text:c="13"/>SCOPE</text:span></text:p>
-      <text:p><text:span text:style-name="T75">9370368d093f <text:s text:c="7"/>bridge <text:s text:c="13"/>bridge <text:s text:c="13"/>local</text:span></text:p>
-      <text:p><text:span text:style-name="T75">e532bcce13a6 <text:s text:c="7"/>host <text:s text:c="15"/>host <text:s text:c="15"/>local</text:span></text:p>
-      <text:p><text:span text:style-name="T75">acccf8f0c1b6 <text:s text:c="7"/>none <text:s text:c="15"/>null <text:s text:c="15"/>local</text:span></text:p>
-      <text:p><text:span text:style-name="T75"/></text:p>
+      <text:p><text:span text:style-name="T76">$ docker image ls</text:span></text:p>
+      <text:p><text:span text:style-name="T76">REPOSITORY <text:s text:c="9"/>TAG <text:s text:c="16"/>IMAGE ID <text:s text:c="11"/>CREATED <text:s text:c="12"/>SIZE</text:span></text:p>
+      <text:p><text:span text:style-name="T76">nginx <text:s text:c="14"/>latest <text:s text:c="13"/>62f816a209e6 <text:s text:c="7"/>3 days ago <text:s text:c="9"/>109MB</text:span></text:p>
+      <text:p><text:span text:style-name="T76">$ docker network ls</text:span></text:p>
+      <text:p><text:span text:style-name="T76">NETWORK ID <text:s text:c="9"/>NAME <text:s text:c="15"/>DRIVER <text:s text:c="13"/>SCOPE</text:span></text:p>
+      <text:p><text:span text:style-name="T76">9370368d093f <text:s text:c="7"/>bridge <text:s text:c="13"/>bridge <text:s text:c="13"/>local</text:span></text:p>
+      <text:p><text:span text:style-name="T76">e532bcce13a6 <text:s text:c="7"/>host <text:s text:c="15"/>host <text:s text:c="15"/>local</text:span></text:p>
+      <text:p><text:span text:style-name="T76">acccf8f0c1b6 <text:s text:c="7"/>none <text:s text:c="15"/>null <text:s text:c="15"/>local</text:span></text:p>
+      <text:p><text:span text:style-name="T76"/></text:p>
      </draw:text-box>
     </draw:frame>
     <presentation:notes draw:style-name="dp6">
@@ -57681,15 +57691,15 @@
         <text:p>Only the image name has to be supplied (tag defaults to “latest”)</text:p>
        </text:list-item>
        <text:list-item>
-        <text:p>&lt;registry-host&gt;:&lt;registry-port&gt;/&lt;name-space….&gt;<text:span text:style-name="T76">/</text:span>&lt;image-name&gt;<text:span text:style-name="T76">:</text:span>&lt;tag&gt;</text:p>
+        <text:p>&lt;registry-host&gt;:&lt;registry-port&gt;/&lt;name-space….&gt;<text:span text:style-name="T77">/</text:span>&lt;image-name&gt;<text:span text:style-name="T77">:</text:span>&lt;tag&gt;</text:p>
        </text:list-item>
        <text:list-item>
-        <text:p>Assign image new aliases with the <text:span text:style-name="T77">docker image tag …</text:span> command e.g.</text:p>
+        <text:p>Assign image new aliases with the <text:span text:style-name="T78">docker image tag …</text:span> command e.g.</text:p>
        </text:list-item>
       </text:list>
       <text:p><text:span text:style-name="T18">docker image tag dockerfornovices/lua-dev \</text:span></text:p>
-      <text:p><text:span text:style-name="T18"><text:s text:c="9"/></text:span><text:span text:style-name="T18">registry.gitlab.com/alecthegeek/dockerimages/lua-dev:test-</text:span><text:span text:style-name="T18">0.2</text:span></text:p>
-      <text:p><text:span text:style-name="T78">docker image push </text:span><text:span text:style-name="T18">registry.gitlab.com/alecthegeek/dockerimages/lua-dev:test-0.2</text:span> </text:p>
+      <text:p><text:span text:style-name="T18"><text:s text:c="9"/></text:span><text:span text:style-name="T18">registry.gitlab.com/alecthegeek/dockerimages/lua-dev:test-0.2</text:span></text:p>
+      <text:p><text:span text:style-name="T79">docker image push </text:span><text:span text:style-name="T18">registry.gitlab.com/alecthegeek/dockerimages/lua-dev:test-0.2</text:span> </text:p>
      </draw:text-box>
     </draw:frame>
     <presentation:notes draw:style-name="dp6">
@@ -57794,31 +57804,31 @@
      <draw:text-box>
       <text:list text:style-name="L3">
        <text:list-item>
-        <text:p text:style-name="P91"><text:span text:style-name="T79">Provide build time arguments to you Dockerfile with the </text:span><text:span text:style-name="T80">--build-arg</text:span><text:span text:style-name="T79"> </text:span><text:span text:style-name="T79">option</text:span></text:p>
+        <text:p text:style-name="P91"><text:span text:style-name="T80">Provide build time arguments to you Dockerfile with the </text:span><text:span text:style-name="T81">--build-arg</text:span><text:span text:style-name="T80"> option</text:span></text:p>
        </text:list-item>
        <text:list-item>
-        <text:p text:style-name="P91"><text:span text:style-name="T79">Access values with </text:span><text:span text:style-name="T80">${name}</text:span></text:p>
+        <text:p text:style-name="P91"><text:span text:style-name="T80">Access values with </text:span><text:span text:style-name="T81">${name}</text:span></text:p>
        </text:list-item>
        <text:list-item>
-        <text:p text:style-name="P91"><text:span text:style-name="T79">NOTE: require an ARG declaration in the Dockerfile. For example</text:span></text:p>
+        <text:p text:style-name="P91"><text:span text:style-name="T80">NOTE: require an ARG declaration in the Dockerfile. For example</text:span></text:p>
        </text:list-item>
       </text:list>
-      <text:p text:style-name="P91"><text:span text:style-name="T81">doci build --build-arg LUA_VERSION=&quot;5.1&quot; -t <text:s/>withargs - &lt;&lt;&apos;EOF&apos;</text:span></text:p>
-      <text:p text:style-name="P91"><text:span text:style-name="T81">FROM alpine</text:span></text:p>
-      <text:p text:style-name="P91"><text:span text:style-name="T81">ARG LUA_VERSION</text:span></text:p>
-      <text:p text:style-name="P91"><text:span text:style-name="T81">RUN apk add --no-cache lua${LUA_VERSION}</text:span></text:p>
-      <text:p text:style-name="P91"><text:span text:style-name="T81">CMD &quot;/bin/sh&quot;</text:span></text:p>
-      <text:p text:style-name="P91"><text:span text:style-name="T81">EOF</text:span></text:p>
+      <text:p text:style-name="P91"><text:span text:style-name="T82">doci build --build-arg LUA_VERSION=&quot;5.1&quot; -t withargs - &lt;&lt;&apos;EOF&apos;</text:span></text:p>
+      <text:p text:style-name="P91"><text:span text:style-name="T82">FROM alpine</text:span></text:p>
+      <text:p text:style-name="P91"><text:span text:style-name="T82">ARG LUA_VERSION</text:span></text:p>
+      <text:p text:style-name="P91"><text:span text:style-name="T82">RUN apk add --no-cache lua${LUA_VERSION}</text:span></text:p>
+      <text:p text:style-name="P91"><text:span text:style-name="T82">CMD &quot;/bin/sh&quot;</text:span></text:p>
+      <text:p text:style-name="P91"><text:span text:style-name="T82">EOF</text:span></text:p>
       <text:list text:continue-numbering="true" text:style-name="L3">
        <text:list-item>
-        <text:p text:style-name="P91"><text:span text:style-name="T82">NOTE: Values used for build arguments are </text:span><text:span text:style-name="T83">not</text:span><text:span text:style-name="T82"> passed to the </text:span><text:span text:style-name="T82">runtime container</text:span></text:p>
+        <text:p text:style-name="P91"><text:span text:style-name="T83">NOTE: Values used for build arguments are </text:span><text:span text:style-name="T84">not</text:span><text:span text:style-name="T83"> passed to the runtime container</text:span></text:p>
        </text:list-item>
        <text:list-item>
-        <text:p text:style-name="P91"><text:span text:style-name="T82">Test with </text:span><text:span text:style-name="T80">docc run --rm -it withargs lua -v</text:span></text:p>
-        <text:p text:style-name="P91"><text:span text:style-name="T82"/></text:p>
+        <text:p text:style-name="P91"><text:span text:style-name="T83">Test with </text:span><text:span text:style-name="T81">docc run --rm -it withargs lua -v</text:span></text:p>
+        <text:p text:style-name="P91"><text:span text:style-name="T83"/></text:p>
        </text:list-item>
       </text:list>
-      <text:p text:style-name="P91"><text:span text:style-name="T82"/></text:p>
+      <text:p text:style-name="P91"><text:span text:style-name="T83"/></text:p>
      </draw:text-box>
     </draw:frame>
     <presentation:notes draw:style-name="dp7">
@@ -57835,24 +57845,25 @@
       <text:p text:style-name="P36"><text:span text:style-name="T23">Pas</text:span><text:span text:style-name="T23">sin</text:span><text:span text:style-name="T23">g </text:span><text:span text:style-name="T23">Buil</text:span><text:span text:style-name="T23">d </text:span><text:span text:style-name="T23">Val</text:span><text:span text:style-name="T23">ues </text:span><text:span text:style-name="T23">to </text:span><text:span text:style-name="T23">Con</text:span><text:span text:style-name="T23">tain</text:span><text:span text:style-name="T23">ers</text:span></text:p>
      </draw:text-box>
     </draw:frame>
-    <draw:frame presentation:style-name="pr77" draw:text-style-name="P92" draw:layer="layout" svg:width="21.702cm" svg:height="8.621cm" svg:x="1.698cm" svg:y="3.744cm" presentation:class="outline" presentation:user-transformed="true">
+    <draw:frame presentation:style-name="pr77" draw:text-style-name="P92" draw:layer="layout" svg:width="21.702cm" svg:height="9.478cm" svg:x="1.698cm" svg:y="3.744cm" presentation:class="outline" presentation:user-transformed="true">
      <draw:text-box>
       <text:list text:style-name="L3">
        <text:list-item>
-        <text:p text:style-name="P91"><text:span text:style-name="T84">Use the value of the build argument in environment value declaration</text:span></text:p>
+        <text:p text:style-name="P91"><text:span text:style-name="T85">Use the value of the build argument in environment value declaration</text:span></text:p>
        </text:list-item>
        <text:list-item>
-        <text:p text:style-name="P91"><text:span text:style-name="T79">Note: The build argument and environment value can use the same </text:span><text:span text:style-name="T79">name. For example</text:span></text:p>
+        <text:p text:style-name="P91"><text:span text:style-name="T80">Note: The build argument and environment value can use the same name. For example</text:span></text:p>
        </text:list-item>
       </text:list>
-      <text:p text:style-name="P91"><text:span text:style-name="T81">docker image build --build-arg MESSAGE=&quot;Hello LCA 2019&quot; - &lt;&lt;&apos;EOF&apos;</text:span></text:p>
-      <text:p text:style-name="P91"><text:span text:style-name="T81">FROM alpine</text:span></text:p>
-      <text:p text:style-name="P91"><text:span text:style-name="T81">ARG MESSAGE</text:span></text:p>
-      <text:p text:style-name="P91"><text:span text:style-name="T81">ENV MESSAGE=${MESSAGE}</text:span></text:p>
-      <text:p text:style-name="P91"><text:span text:style-name="T81">CMD &quot;echo $MESSAGE&quot;</text:span></text:p>
-      <text:p text:style-name="P91"><text:span text:style-name="T81">EOF</text:span></text:p>
-      <text:p text:style-name="P91"><text:span text:style-name="T82">Use the </text:span><text:span text:style-name="T80">docker image inspect</text:span><text:span text:style-name="T82"> command to verfiy the result</text:span></text:p>
-      <text:p text:style-name="P91"><text:span text:style-name="T82"/></text:p>
+      <text:p text:style-name="P91"><text:span text:style-name="T82">docker image build --build-arg MESSAGE=&quot;Hello LCA 2019&quot; - &lt;&lt;&apos;EOF&apos;</text:span></text:p>
+      <text:p text:style-name="P91"><text:span text:style-name="T82">FROM alpine</text:span></text:p>
+      <text:p text:style-name="P91"><text:span text:style-name="T82">ARG MESSAGE</text:span></text:p>
+      <text:p text:style-name="P91"><text:span text:style-name="T82">ENV MESSAGE=${MESSAGE}</text:span></text:p>
+      <text:p text:style-name="P91"><text:span text:style-name="T82">CMD &quot;echo $MESSAGE&quot;</text:span></text:p>
+      <text:p text:style-name="P91"><text:span text:style-name="T82">EOF</text:span></text:p>
+      <text:p text:style-name="P91"><text:span text:style-name="T83">Use the </text:span><text:span text:style-name="T81">docker image inspect ...</text:span><text:span text:style-name="T83"> command to verfiy the result</text:span></text:p>
+      <text:p text:style-name="P91"><text:span text:style-name="T83">Note we did not use the </text:span><text:span text:style-name="T81">-t</text:span><text:span text:style-name="T83"> option so you will need to use the container ID, or use the </text:span><text:span text:style-name="T81">docker </text:span><text:span text:style-name="T81">image <text:s/>tag …</text:span><text:span text:style-name="T83"> command to add assign an alias to the image.</text:span></text:p>
+      <text:p text:style-name="P91"><text:span text:style-name="T83"/></text:p>
      </draw:text-box>
     </draw:frame>
     <presentation:notes draw:style-name="dp7">
@@ -57887,7 +57898,7 @@
      <draw:text-box>
       <text:list text:style-name="L11">
        <text:list-item>
-        <text:p text:style-name="P69"><text:span text:style-name="T17">The Docker run (&amp; build) tool <text:s/></text:span><text:span text:style-name="T85">docker-compose</text:span></text:p>
+        <text:p text:style-name="P69"><text:span text:style-name="T17">The Docker run (&amp; build) tool <text:s/></text:span><text:span text:style-name="T86">docker-compose</text:span></text:p>
        </text:list-item>
        <text:list-item>
         <text:p text:style-name="P74"><text:span text:style-name="T17">It&apos;s driven from a Compose file</text:span></text:p>
@@ -57902,10 +57913,10 @@
         </text:list>
        </text:list-item>
        <text:list-item>
-        <text:p text:style-name="P74"><text:span text:style-name="T17">A single place to put all the different options for </text:span><text:span text:style-name="T17">each container e.g.</text:span></text:p>
+        <text:p text:style-name="P74"><text:span text:style-name="T17">A single place to put all the different options for each container e.g.</text:span></text:p>
         <text:list>
          <text:list-item>
-          <text:p text:style-name="P70"><text:span text:style-name="T16">publish, mounts, environment variables, </text:span><text:span text:style-name="T16">dependencies,...</text:span></text:p>
+          <text:p text:style-name="P70"><text:span text:style-name="T16">publish, mounts, environment variables, dependencies,...</text:span></text:p>
          </text:list-item>
         </text:list>
        </text:list-item>
