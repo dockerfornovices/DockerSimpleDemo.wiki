@@ -4,7 +4,7 @@
 
 # Docker Workbook
 
-Publication Date: 24-Jan-2019
+Publication Date: 28-Jan-2019
 
 You can find up to date versions of this workbook and supporting
 material at https://github.com/dockerfornovices/DockerSimpleDemo
@@ -347,6 +347,10 @@ Test this by running curl or your browser against the URL
 
 You can also test the API with a browser on the same URL.
 
+Note that the Dockerfile for this image uses the
+[`EXPOSE`](https://github.com/dockerfornovices/DockerSimpleDemo/blob/master/FileSetA/Dockerfile#L19)
+instruction for port 8000
+
 #### Task 9.1. Check health of a container.
 
 Extra Bonus – skip on 1st reading.
@@ -515,6 +519,10 @@ execute that inside the SQLite command processor instead.
 For you convenience after the workshop the Dockerfile used to build the
 image used in this task is located in the directory `FileSetC`.
 
+Note that the Dockerfile for this image uses the
+[`VOLUME`](https://github.com/dockerfornovices/DockerSimpleDemo/blob/master/FileSetC/sqlite3.dockerfile#L22)
+instruction for the `/data` database location.
+
 ### Task 12. Environment Values
 
 (The files for this task are located in the directory `FileSetD` for
@@ -611,6 +619,9 @@ convention is always recommended) with the following contents
     COPY lua.profile /root/.profile
     
     CMD "/bin/sh", "-l"
+    
+    # Add a volume to hold the development code
+    VOLUME "/code"
 
 This docker file is very simple, but does include the the important
 commands you will see in most Docker files:
