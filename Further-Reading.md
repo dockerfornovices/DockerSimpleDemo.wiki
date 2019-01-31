@@ -1,7 +1,7 @@
 # Further Reading and Viewing
 
 Examples used in the demos can be found here
-https://github.com/PaperCutSoftware/DockerSimpleDemo
+https://github.com/dockerfornovices/DockerSimpleDemo
 
 I learned a lot from this [Udemy](http://dockermastery.com/) course.
 (Please note: that I don't get anything from this link, I'm just a happy student.)
