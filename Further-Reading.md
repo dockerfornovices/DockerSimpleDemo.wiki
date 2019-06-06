@@ -26,7 +26,7 @@ Writing Dockerfiles, Running Images and related topics
 
 * Multistage builds https://docs.docker.com/develop/develop-images/multistage-build/, and advanced
 
-* All about CMD and ENTRYPOINT in your Dockerfile  https://container.training/intro-selfpaced.yml.html#181
+* All about CMD and ENTRYPOINT in your Dockerfile  https://container.training/intro-selfpaced.yml.html#toc-cmd-and-entrypoint
 
 * Container Labels  http://label-schema.org/rc1/
 
