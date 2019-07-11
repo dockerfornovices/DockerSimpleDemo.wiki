@@ -5,8 +5,13 @@ see below.
 
 Install Docker Community Edition on your workstation by following the following guides for your operating system:
 
-* Linux: Install Docker CE for your Linux distribution from either using the
-[convenience script](https://docs.docker.com/install/linux/docker-ce/debian/#install-using-the-convenience-script) or grab a package from https://store.docker.com/search?offering=community&operating_system=linux&q=&type=edition (NOTE: don't use default Docker packages from your Linux package repository)
+* Linux: Install Docker CE for your Linux distribution by either
+    * Using the
+[convenience script](https://docs.docker.com/install/linux/docker-ce/debian/#install-using-the-convenience-script)
+
+    or
+
+    * Grab a package from https://store.docker.com/search?offering=community&operating_system=linux&q=&type=edition (NOTE: don't use default Docker packages from your Linux package repository)
 
 * macOS: Install Docker for Mac from https://store.docker.com/editions/community/docker-ce-desktop-mac or use `brew cask install docker && brew install docker-completion`.
 
