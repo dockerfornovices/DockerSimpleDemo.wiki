@@ -3,7 +3,7 @@
 Examples used in the demos can be found here
 https://github.com/dockerfornovices/DockerSimpleDemo
 
-I learned a lot from this [Udemy](http://dockermastery.com/) course.
+I learned a lot from this [Udemy](https://www.udemy.com/course/docker-mastery/?couponCode=MAR20C1/) course.
 (Please note: that I don't get anything from this link, I'm just a happy student.)
 
 More about the image commands at
