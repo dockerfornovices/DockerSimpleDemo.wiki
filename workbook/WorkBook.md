@@ -134,8 +134,8 @@ installed – more in building images later.
 TIP: Alpine Linux is a very small and useful Linux distro. However if it
 is too limited for your needs and you want to use Debian then consider
 using a `*slim` tag. For instance `docker container run
-debian:testing-slim` will pull down 27Mb compared to 49Mb for the
-`testing` tag.
+debian:testing-slim` will pull down 80Mb compared to 124Mb for the
+`testing` tag (at the time of writing).
 
 #### Task 3.1. Run an image not pulled into the local cache?
 
