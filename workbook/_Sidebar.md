@@ -13,7 +13,7 @@
 - [Containers communicating with the outside world](#containers-communicating-with-the-outside-world)
   * [Task 9. Network Ports](#task-9-network-ports)
     + [Task 9.1. Check health of a container.](#task-91-check-health-of-a-container)
-  * [A note about Bind Mounts and Volumes](#a-note-about-bind-mounts-and-volumes)
+- [A note about Bind Mounts and Volumes](#a-note-about-bind-mounts-and-volumes)
   * [Task 10. Bind Mounts](#task-10-bind-mounts)
   * [Task 11. Named Volumes](#task-11-named-volumes)
   * [Task 12. Environment Values](#task-12-environment-values)
