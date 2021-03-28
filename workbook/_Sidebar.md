@@ -24,4 +24,5 @@
   * [Task 16. Tagging builds and pushing to Docker Hub](#task-16-tagging-builds-and-pushing-to-docker-hub)
   * [Task 17. Using ARG during Docker build](#task-17-using-arg-during-docker-build)
   * [Task 18. Using ARG and ENV together during Docker build](#task-18-using-arg-and-env-together-during-docker-build)
-  * [Task 19. Tying it all together with Docker Compose](#task-19-tying-it-all-together-with-docker-compose)
+- [Tying it all together with Docker Compose](#tying-it-all-together-with-docker-compose)
+  * [Task 19. Creating a local Mongo DB development environment](#task-19-creating-a-local-mongo-db-development-environment)

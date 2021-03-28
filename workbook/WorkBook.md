@@ -901,7 +901,7 @@ had multiple Lua versions installed and the default version was hard
 coded in the `.profile` file. Let’s allow the default version to be
 configured at build time
 
-### Task 19. Tying it all together with Docker Compose
+## Tying it all together with Docker Compose
 
 `docker compose(https://docs.docker.com/compose/)` is a Docker tool that
 builds, provisions and starts multiple images that may be required to
@@ -921,6 +921,8 @@ here(https://docs.docker.com/compose/cli-command-compatibility/)
 The details of docker-compose are beyond the scope of this workshop, but
 a short demonstration might be useful. For more details refer to the
 Docker docs linked above.
+
+### Task 19. Creating a local Mongo DB development environment
 
 The example provides give a local developer easy access to a simple
 Mongo DB development environment. It has three images:
