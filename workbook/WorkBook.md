@@ -4,7 +4,7 @@
 
 # Docker Workbook
 
-Publication Date: 28-Mar-2021
+Publication Date: 29-Mar-2021
 
 You can find up to date versions of this workbook and supporting
 material at https://github.com/dockerfornovices/DockerSimpleDemo
@@ -903,7 +903,7 @@ configured at build time
 
 ## Tying it all together with Docker Compose
 
-`docker compose(https://docs.docker.com/compose/)` is a Docker tool that
+`docker compose`(https://docs.docker.com/compose/) is a Docker tool that
 builds, provisions and starts multiple images that may be required to
 create a development environment.
 
