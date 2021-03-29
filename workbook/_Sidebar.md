@@ -25,4 +25,4 @@
   * [Task 17. Using ARG during Docker build](#task-17-using-arg-during-docker-build)
   * [Task 18. Using ARG and ENV together during Docker build](#task-18-using-arg-and-env-together-during-docker-build)
 - [Tying it all together with Docker Compose](#tying-it-all-together-with-docker-compose)
-  * [Task 19. Creating a local Mongo DB development environment](#task-19-creating-a-local-mongo-db-development-environment)
+  * [Task 19. Creating a local MongoDB development environment](#task-19-creating-a-local-mongodb-development-environment)

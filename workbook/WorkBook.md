@@ -922,37 +922,35 @@ The details of docker-compose are beyond the scope of this workshop, but
 a short demonstration might be useful. For more details refer to the
 Docker docs linked above.
 
-### Task 19. Creating a local Mongo DB development environment
+### Task 19. Creating a local MongoDB development environment
 
 The example provides give a local developer easy access to a simple
 [MongoDB](https://www.mongodb.com/) development environment. It has
 three images:
 
-1.  A Mongo DB database server with persistent storage provided through
-    a named volume.
+1.  A MongoDB database server, created by the MongoDB team on Docker
+    Hub, with persistent storage provided through a named volume.
 
 2.  A DB shell so the developer can run DB admin scripts. A project
     directory `db-scripts` is bind mounted into the running container
 
 3.  A Python development environment with all needed dependencies
-    installed. A `src` is bind mounted into the container
+    installed. The `src` directory is bind mounted into the container
 
 All the containers are run via a compose file
 `docker-compose/docker/dev-compose.yaml`
 
 Let’s see it in action:
 
-First the Mongo DB shell
-
-Run the command
+First run the MongoDB shell with the commmand
 
     docker compose -f ./docker-compose/docker/dev-compose.yaml run shell
 
 You will need to be patient when it first builds.
 
-Once you are at the container prompt you can type any Mongo DB admin
-commands you want, for example `db.adminCommand("listDatabases")`. Use
-the command `quit()` to exitthe Mongo DB shell.
+Once you are at the container prompt you can run any MongoDB admin
+functions you want, for example `db.adminCommand("listDatabases")`. Use
+the `quit()` function to exit the MongoDB shell.
 
 Notice that the containers are not removed (`docc ls -a`)
 
@@ -969,4 +967,4 @@ To tidy everything up use the command
     docker compose -f ./docker-compose/docker/dev-compose.yaml down
 
 So with a single YAML file we have provisioned and published a Python
-database development environment
+and MongoDB database development environment
