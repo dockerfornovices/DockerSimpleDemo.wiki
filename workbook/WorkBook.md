@@ -696,7 +696,7 @@ commands you will see in most Docker files:
         --mount type=bind,source=$PWD/FileSetB/luaCode,target=/code \
         -e "LUA_VERSION=5.2" --name myLuaDev luadev:0.1
 
-Congratylations\! You created a custom Docker image for your specific
+Congratulations\! You created a custom Docker image for your specific
 requirements which you can run whenever you need it.
 
 There are a few things that are not optimal with this build
@@ -714,8 +714,8 @@ pre-build images ready for you to use.
 
 You can search for images that have Lua and look at the Dockerfile used
 to create the image. For example this
-Dockerfile(https://github.com/GUI/lua-docker/blob/master/lua-5.4/buster/Dockerfile)
-by Nick Muerdter(https://github.com/GUI) will build Lua from source, a
+[Dockerfile](https://github.com/GUI/lua-docker/blob/master/lua-5.4/buster/Dockerfile)
+by [Nick Muerdter](https://github.com/GUI) will build Lua from source, a
 common pattern when creating images.
 
 ### Task 16. Tagging builds and pushing to Docker Hub
@@ -903,20 +903,20 @@ configured at build time
 
 ## Tying it all together with Docker Compose
 
-`docker compose(https://docs.docker.com/compose/)` is a Docker tool that
-builds, provisions and starts multiple images that may be required to
-create a development environment.
+[`docker compose`](https://docs.docker.com/compose/) is a Docker tool
+that builds, provisions and starts multiple images that may be required
+to create a development environment.
 
 `docker compose` can be be considered as high level wrapper around the
 various `docker ...` commands. You should be familiar with how the lower
 level commands work before you start using `docker compose` in earnest.
 Also Do not confuse `docker compose` with container-orchestration tools
-such as Kubernetes(https://kubernetes.io/) or
-Swarm(https://docs.docker.com/engine/swarm/).
+such as [Kubernetes](https://kubernetes.io/) or
+[Swarm](https://docs.docker.com/engine/swarm/).
 
 Note: `docker compose` is the replacement for `docker-compose`. More
 information
-here(https://docs.docker.com/compose/cli-command-compatibility/)
+[here](https://docs.docker.com/compose/cli-command-compatibility/)
 
 The details of docker-compose are beyond the scope of this workshop, but
 a short demonstration might be useful. For more details refer to the
@@ -925,7 +925,8 @@ Docker docs linked above.
 ### Task 19. Creating a local Mongo DB development environment
 
 The example provides give a local developer easy access to a simple
-Mongo DB development environment. It has three images:
+[MongoDB](https://www.mongodb.com/) development environment. It has
+three images:
 
 1.  A Mongo DB database server with persistent storage provided through
     a named volume.
