@@ -903,7 +903,7 @@ configured at build time
 
 ## Tying it all together with Docker Compose
 
-`docker compose`(https://docs.docker.com/compose/) is a Docker tool that
+`docker compose(https://docs.docker.com/compose/)` is a Docker tool that
 builds, provisions and starts multiple images that may be required to
 create a development environment.
 
