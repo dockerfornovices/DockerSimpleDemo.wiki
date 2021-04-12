@@ -4,7 +4,7 @@
 
 # Docker Workbook
 
-Publication Date: 29-Mar-2021
+Publication Date: 12-Apr-2021
 
 You can find up to date versions of this workbook and supporting
 material at https://github.com/dockerfornovices/DockerSimpleDemo
@@ -132,10 +132,10 @@ box”. You can always build an image with your favourite tools
 installed – more in building images later.
 
 TIP: Alpine Linux is a very small and useful Linux distro. However if it
-is too limited for your needs and you want to use Debian then consider
-using a `*slim` tag. For instance `docker container run
-debian:testing-slim` will pull down 27Mb compared to 49Mb for the
-`testing` tag.
+is too limited for your needs and you want to use Debian (for example)
+then consider using a `*slim` tag. For instance the
+`debian:testing-slim` image is approximately 80Mb, compared to 124Mb for
+`debian:testing` (at the time of writing).
 
 #### Task 3.1. Run an image not pulled into the local cache?
 
@@ -144,7 +144,7 @@ network access.**
 
   - Delete the image we downloaded
     
-        docker image rm -f alpine
+        docker image rm -f alpine:latest
     
     (the `-f` forces the image to be removed, which means any related
     containers are shut down first if needed, use with care)
@@ -892,14 +892,40 @@ the container’s environment.
 TIP: ENV values can be set from ARG values. For example
 
     ARG CONFIG_VER=PROD
-    ENV CONFIG_VER ${CONFIG_VER}
+    ENV CONFIG_VER=${CONFIG_VER}
     # Now the environment string CONFIG_VER has the value supplied at build time or the value "PROD"
     # inherited from the ARG setting
 
 Let’s go back to our original fancy Lua V2 development environment. We
 had multiple Lua versions installed and the default version was hard
 coded in the `.profile` file. Let’s allow the default version to be
-configured at build time
+configured at build time. The files for this example are in `FileSetF`.
+
+1.  Modify the dockerfile to to accept a build argument (and provide a
+    default value in case no valu is provided)
+
+<!-- end list -->
+
+    ARG LUA_VERSION=5.3
+
+2.  Still in the dockerfile create an environment value that will be
+    seen at runtime
+
+<!-- end list -->
+
+    ENV DEFAULT_LUA_VERSION=${LUA_VERSION}
+
+3, Modify the `.profile` script to make use of the environment value.
+
+    ln -s /usr/bin/luac${DEFAULT_LUA_VERSION} /usr/bin/luac
+    ln -s /usr/bin/lua${DEFAULT_LUA_VERSION} /usr/bin/lua
+
+4.  Build the new image passing in the required default Lua
+    verson
+
+<!-- end list -->
+
+    doci build --tag luadev-f --build-arg "LUA_VERSION=5.1 -f FileSetF/lua.dockerfile FileSetF
 
 ## Tying it all together with Docker Compose
 
