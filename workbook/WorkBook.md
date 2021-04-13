@@ -433,11 +433,12 @@ confusing.
 Docker `-v` option, but the `--mount` option is now the preferred
 option.
 
-> “Tip: New users should use the –mount syntax. Experienced users may be
-> more familiar with the”-v" or “–volume” syntax, but are encouraged to
-> use " –mount“, because research has shown it to be easier to use.” -
-> The [The Docker Docs
-> website](https://docs.docker.com/storage/bind-mounts/#choosing-the--v-or---mount-flag)
+> Tip: New users should use the –mount syntax. Experienced users may be
+> more familiar with the “-v” or “–volume” syntax, but are encouraged to
+> use " –mount", because research has shown it to be easier to use.
+> 
+>   - The [The Docker Docs
+>     website](https://docs.docker.com/storage/bind-mounts/#choosing-the--v-or---mount-flag)
 
 We will use the `--mount` option in the following examples, but you will
 still frequently see the `-v` (`--volume`) option used.
