@@ -4,7 +4,7 @@
 
 # Docker Workbook
 
-Publication Date: 12-Apr-2021
+Publication Date: 13-Apr-2021
 
 You can find up to date versions of this workbook and supporting
 material at https://github.com/dockerfornovices/DockerSimpleDemo
@@ -44,7 +44,8 @@ will require two terminals to be open.
 
 Before starting the workbook download the files from the companion [Git
 repo](https://github.com/dockerfornovices/DockerSimpleDemo) (you can
-clone the repo or download a zip version).
+clone the repo or download a zip
+version(https://codeload.github.com/dockerfornovices/DockerSimpleDemo/zip/refs/heads/main)).
 
 ## Basic operations
 
@@ -137,7 +138,7 @@ then consider using a `*slim` tag. For instance the
 `debian:testing-slim` image is approximately 80Mb, compared to 124Mb for
 `debian:testing` (at the time of writing).
 
-#### Task 3.1. Run an image not pulled into the local cache?
+#### Task 3.1. Run an image not pulled into the local cache
 
 **Note: This task should be skipped if short of time or you have limited
 network access.**
@@ -156,6 +157,9 @@ network access.**
 If the image is not in our local cache then it will get automatically
 downloaded, in simple development environments we don’t often use
 `docker image pull ...` explicitly.
+
+This container has been giiven a name with `--name myAlpine` so that we
+can refer to it in the net task.
 
 ### Task 4. Stop a container
 
@@ -179,7 +183,7 @@ For now let’s just shut down the running container called `myAlpine`.
     
         docker container rm myAlpine
 
-## Basic container life cycle
+## Some hamdy shell aliases
 
 It’s tedious to keep typing `docker container ...` and `docker image
 ...` so let’s make life easier with some aliases.
@@ -187,8 +191,9 @@ It’s tedious to keep typing `docker container ...` and `docker image
     alias doci="docker image"
     alias docc="docker container"
 
-****The rest of these examples assume you have created these
-aliases.****
+***The rest of these examples assume you have created these aliases.***
+
+## Basic container life cycle
 
 ### Task 5. Run state
 
@@ -210,7 +215,14 @@ aliases.****
         docc run -d --name myAlpine alpine /bin/sh -c 'while echo $(( i += 1)) ; do sleep 5 ; done'
     
     This image will keep running in detached mode, printing out integers
-    to stdout every five seconds. What is the state of the container?
+    to stdout every five seconds. You can verify this by lookint at the
+    container log with the command
+    
+        docc logs --follow myAlpine
+    
+    Hit `ctrl-C` wwhen you get bored to exit the log display.
+
+What is the state of the container?
 
   - Run the commands
     
@@ -224,6 +236,8 @@ In both cases the state should be `run`
   - Stop the container with
     
         docc stop myAlpine
+    
+    May take a few seconds…
 
   - What is the state? Run the two commands (`inspect` and `ls`) we ran
     previously. We get different results
@@ -240,8 +254,6 @@ useful things we can do with a stopped container:
     example see the `docker container export` command.
   - Look at the logs `docc logs ...`
   - Restart the container with `docc start ...`
-  - Attach to the container and see the terminal output with `docc
-    attach ....`
 
 Let’s try some of those things on our stopped container
 
@@ -250,21 +262,32 @@ Let’s try some of those things on our stopped container
     docc start -ia myAlpine
 
 This time we used the `-ia` options to attach the container to our
-terminal.
+terminal and the numbers start appearing this time, starting from one
+again. This leads to a couple of observations
 
-Now switch to second terminal and see the state of the container low
+1.  The `docker container logs` command provides access to the
+    containers stdout (and stderr) fle streams.
+2.  When the container is (re)started the runing process is reset back
+    to it’s initial state.
+
+Now switch to second terminal and see the state of the container now
 
     docc inspect --format {{.State.Status}} myAlpine
+
+NOTE: Don’t confuse the `start` command and the `restart` command
 
 We can even execute a new process in the container. e.g.
 
     docc exec -it myAlpine /bin/ps -ef
 
-    docc exec myAlpine /bin/sh # Type exit when you get bored
+or
 
-TIP: No need to install sshd in your images
+    docc exec -it myAlpine /bin/sh # Type exit when you get bored
 
-(Type exit when you bored)
+NOTE `exec` only works with a container that is currently running.
+
+TIP: With the `exec` command you may not need to install sshd in your
+images
 
 TIP: After stopping a container with `docc stop ...` you can (usually)
 use `docc start ...` to make it active again. However if the container
@@ -370,7 +393,7 @@ for this example has a couple of more advanced features.
 2.  A
     [HEALTHCHECK](https://docs.docker.com/engine/reference/builder/#healthcheck)
     command in the
-    [Dockerfile](https://github.com/dockerfornovices/DockerSimpleDemo/blob/master/FileSetA/Dockerfile#L20)
+    [Dockerfile](https://github.com/dockerfornovices/DockerSimpleDemo/blob/master/FileSetA/Dockerfile#L23)
     to create a container health check. You can see the current health
     of the container with the `inspect` command. For instance
 
@@ -378,10 +401,13 @@ for this example has a couple of more advanced features.
 
     docc inspect --format '{{.State.Health.Status}}' myAPIserver
 
+Note: The values used for `--interval`, `--timeout` and `--retries` are
+not typical or recommended for daily use.
+
 **NOTE**: After completing task Task 9 make sure to remove you container
 with `docc rm -f myAPIserver`
 
-## A note about Bind Mounts and Volumes
+### A note about Bind Mounts and Volumes
 
 Bind Mounts and Volume Mounts are very similar, but they serve different
 purposes. They both expose persistent file storage to the container, and
@@ -925,7 +951,7 @@ configured at build time. The files for this example are in `FileSetF`.
 
 <!-- end list -->
 
-    doci build --tag luadev-f --build-arg "LUA_VERSION=5.1 -f FileSetF/lua.dockerfile FileSetF
+    doci build --tag luadev-f:5.1 --build-arg "LUA_VERSION=5.1" -f FileSetF/lua.dockerfile FileSetF
 
 ## Tying it all together with Docker Compose
 
