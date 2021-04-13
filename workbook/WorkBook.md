@@ -511,29 +511,33 @@ from SQLite `.schema` command, but if a string is supplied it will
 execute that inside the SQLite command processor instead.
 
 1.  First let’s just confirm what happens when we don’t use volumes
-    
-    1.  Create a
-        table
-    
-    <!-- end list -->
-    
-        docc run --rm -it dockerfornovices/sqlite:0.1 $'create table t1  (c1 varchar(20));'
-    
-    2.  Insert some
-        data
-    
-    <!-- end list -->
-    
-        docc run --rm -it dockerfornovices/sqlite:0.1 $'insert into t1 values (\'hello\');'
-    
-    **Oops**
-    
-    We’ve run the container twice, once to create a table and then again
-    to insert data. But the changes are thrown away each time the
-    container is removed, so the SQL insert failed.
-    
-    So let’s fix that with a named volume. (Note: the `/data` directory
-    is the data directory set up in the Docker file)
+
+<!-- end list -->
+
+1.  Create a table
+
+<!-- end list -->
+
+    ```
+    docc run --rm -it dockerfornovices/sqlite:0.1 $'create table t1  (c1 varchar(20));'
+    ```
+
+2.  Insert some data
+
+<!-- end list -->
+
+    ```
+    docc run --rm -it dockerfornovices/sqlite:0.1 $'insert into t1 values (\'hello\');'
+    ```
+
+**Oops**
+
+We’ve run the container twice, once to create a table and then again to
+insert data. But the changes are thrown away each time the container is
+removed, so the SQL insert failed.
+
+So let’s fix that with a named volume. (Note: the `/data` directory is
+the data directory set up in the Docker file)
 
 2.  Let’s check to make sure we don’t have the named db-demo volume
     hanging around already
