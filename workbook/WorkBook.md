@@ -447,19 +447,24 @@ still frequently see the `-v` (`--volume`) option used.
 
 Note the files for this task are located in the subdirectory `FileSetB`.
 
-If you have downloaded or cloned the repo to your local machine then
-make the repository root your current working directory, these commands
-will then work without change as the directory and files have been
-created for you.
+A custom Lua(https://www.lua.org/) development image has aliready been
+created for you to use in the following exercices.
+
+If you have downloaded or cloned the demo repo to your local machine
+then make the repository root your current working directory, these
+commands will then work without change as the directory and files have
+been created for you.
 
 So let’s use a very simple Lua development environment and start coding.
 
-1.  On your work station operating system create a development
-    directory, e.g. `mkdir luaCode`
+1.  If you are not using the example files, on your work station
+    operating system create a development directory, e.g. `mkdir
+    luaCode`
 
-2.  Copy some Lua code into your new directory (this has already been
-    done in the supplied examples, so if you are in the root of the
-    project repo the following commands should work “as is”)
+2.  Copy some Lua code into your new directory. This has already been
+    done in the supplied example, so if you are in the root of the
+    project repo the following commands should work “as is”, otherwie
+    modify to suite.
 
 3.  Start your development container (built with a simple Lua
     development environment) with the `--mount`
@@ -467,8 +472,9 @@ So let’s use a very simple Lua development environment and start coding.
     
         docc run --rm -it --mount type=bind,source=$PWD/FileSetB/luaCode,destination=/code --name myLuadev dockerfornovices/lua-dev:latest
     
-    **NOTE**: the source directory name should be an absolute path, not
-    relative
+    **NOTE**: the source directory name must be an absolute path, not
+    somthing that be intepreted as a volume name. Absolute paths begin
+    with a `/`, ‘.’ oe ‘..’
 
 4.  On your workstation (not in your container) start up your favourite
     code editor so you edit the Lua code, e.g. `code
@@ -493,16 +499,14 @@ So let’s use a very simple Lua development environment and start coding.
 the workshop is finished.
 
 Volumes are an important and potentially complex topic, this task shows
-how to create and use Named Volumes only. More information on volumes
+how to create and use *named volumes* only. More information on volumes
 and how to manage them at https://docs.docker.com/storage/volumes/.
 
-This task uses Docker Volumes to preserve a database file. For speed and
-convenience we are using SQLite, however the principles are identical
-for all data storage methods.
+This task uses Docker volumes to persist the contents of an SQL
+database. For speed and convenience we are using SQLite, however the
+principles are identical for all data storage methods.
 
-Let’s see volumes in action
-
-By default the dockerfornovices/sqlite image will display the output
+By default the `dockerfornovices/sqlite` image will display the output
 from SQLite `.schema` command, but if a string is supplied it will
 execute that inside the SQLite command processor instead.
 
