@@ -437,8 +437,8 @@ option.
 > more familiar with the “-v” or “–volume” syntax, but are encouraged to
 > use " –mount", because research has shown it to be easier to use.
 > 
->   - The [The Docker Docs
->     website](https://docs.docker.com/storage/bind-mounts/#choosing-the--v-or---mount-flag)
+> – The [The Docker Docs
+> website](https://docs.docker.com/storage/bind-mounts/#choosing-the--v-or---mount-flag)
 
 We will use the `--mount` option in the following examples, but you will
 still frequently see the `-v` (`--volume`) option used.
