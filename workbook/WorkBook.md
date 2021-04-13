@@ -510,12 +510,23 @@ By default the `dockerfornovices/sqlite` image will display the output
 from SQLite `.schema` command, but if a string is supplied it will
 execute that inside the SQLite command processor instead.
 
-1.  First let’s just confirm what happens when we don’t use
-        volumes
+1.  First let’s just confirm what happens when we don’t use volumes
+    
+    1.  Create a
+        table
+    
+    <!-- end list -->
     
         docc run --rm -it dockerfornovices/sqlite:0.1 $'create table t1  (c1 varchar(20));'
     
+    2.  Insert some
+        data
+    
+    <!-- end list -->
+    
         docc run --rm -it dockerfornovices/sqlite:0.1 $'insert into t1 values (\'hello\');'
+    
+    **Oops**
     
     We’ve run the container twice, once to create a table and then again
     to insert data. But the changes are thrown away each time the
