@@ -414,21 +414,22 @@ purposes. They both expose persistent file storage to the container, and
 are both configured using the `--mount` or `-v` option, so it can be
 confusing.
 
-  - Volume(https://docs.docker.com/storage/volumes/) mounts are used to
+  - Volumes(https://docs.docker.com/storage/volumes/) are used to
     provide persistent data storage for containers. For example data
-    files, database storage, configuration files etc. Any information
-    that needs to survive across container restarts should be stored in
-    a volume. Volume mounts should now be configured with the `--mount`
-    option
+    files, database storage and configuration files, i.e. any
+    information that needs to survive across container restarts should
+    be stored in a volume. Volumes store data in data volumes, which are
+    Docker “objects” in a similiar manner to images and containers. They
+    are managed via Docker commands and the underlying file system
+    information cannot accesed except via a running container.
 
   - Bind mounts(https://docs.docker.com/storage/bind-mounts/) allow the
     container to access files located on the host file system. They are
-    useful for giving containers access to source code or other
+    useful for giving containers access to source code and related
     resources during development. Generally bind mounts should **not**
-    be used in production systems. Bind mounts should now be configured
-    with the `--mount` option
+    be used in production systems.
 
-**Note**: Most examples of Bind Mounts and Volume you will see use the
+**Note**: Most historical examples of Bind Mounts and Volumes use the
 Docker `-v` option, but the `--mount` option is now the preferred
 option.
 
