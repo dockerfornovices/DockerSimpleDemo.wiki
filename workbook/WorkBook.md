@@ -4,7 +4,7 @@
 
 # Docker Workbook
 
-Publication Date: 13-Apr-2021
+Publication Date: 14-Apr-2021
 
 You can find up to date versions of this workbook and supporting
 material at https://github.com/dockerfornovices/DockerSimpleDemo
@@ -44,8 +44,8 @@ will require two terminals to be open.
 
 Before starting the workbook download the files from the companion [Git
 repo](https://github.com/dockerfornovices/DockerSimpleDemo) (you can
-clone the repo or download a zip
-version(https://codeload.github.com/dockerfornovices/DockerSimpleDemo/zip/refs/heads/main)).
+clone the repo or download a [zip
+version](https://codeload.github.com/dockerfornovices/DockerSimpleDemo/zip/refs/heads/main)).
 
 ## Basic operations
 
@@ -414,7 +414,7 @@ purposes. They both expose persistent file storage to the container, and
 are both configured using the `--mount` or `-v` option, so it can be
 confusing.
 
-  - Volumes(https://docs.docker.com/storage/volumes/) are used to
+  - [Volumes](https://docs.docker.com/storage/volumes/) are used to
     provide persistent data storage for containers. For example data
     files, database storage and configuration files, i.e. any
     information that needs to survive across container restarts should
@@ -423,7 +423,7 @@ confusing.
     are managed via Docker commands and the underlying file system
     information cannot accesed except via a running container.
 
-  - Bind mounts(https://docs.docker.com/storage/bind-mounts/) allow the
+  - [Bind mount](https://docs.docker.com/storage/bind-mounts/) allow the
     container to access files located on the host file system. They are
     useful for giving containers access to source code and related
     resources during development. Generally bind mounts should **not**
@@ -447,7 +447,7 @@ still frequently see the `-v` (`--volume`) option used.
 
 Note the files for this task are located in the subdirectory `FileSetB`.
 
-A custom Lua(https://www.lua.org/) development image has aliready been
+A custom[Lua](https://www.lua.org/) development image has aliready been
 created for you to use in the following exercices.
 
 If you have downloaded or cloned the demo repo to your local machine
@@ -598,13 +598,19 @@ ln -s /usr/bin/lua${LUA_VERSION:-5.3} /usr/bin/lua
 This has been setup for you already. You will learn more about how to do
 this when we build images later.
 
-We can see this by running the image as
+1.  We can see this by running the image as
     follows
+
+<!-- end list -->
 
     docc run --rm -it -e "LUA_VERSION=5.2" --name myLuaDev dockerfornovices/luadev2:latest
 
 Type `lua -v` at the container prompt to see the currently active
 version, and then `exit`
+
+2.  Now try running the container again with different values for
+    `LUA_VERSION`, and also ommiting the build arg completly, to see how
+    the Lua version changes.
 
 ### Task 13. Container logs
 
@@ -632,10 +638,16 @@ But we can see the log output with the `docker container logs` command,
 Hit `<ctrl-c>` to exit the log display and then remove the image with
 `docc rm -f myAlpine`
 
-NOTE: Because Docker expects containers to write log messages to stdout
-or stderr. Docker start up script (started by the CMD or ENTRYPOINT
-entries) should connect the application log to stdout after starting the
-main container process.
+NOTES:
+
+1.  Because Docker expects containers to write log messages to stdout or
+    stderr. Docker start up script (started by the CMD or ENTRYPOINT
+    entries) should connect the application log to stdout after starting
+    the main container process.
+
+2.  Container logs are stored in a [circular FIFO
+    buffer](https://en.wikipedia.org/wiki/Circular_buffer). After a
+    while containers will overwrite older log data.
 
 ## Creating our own custom Docker images
 
@@ -670,7 +682,7 @@ convention is always recommended) with the following contents
     
     COPY lua.profile /root/.profile
     
-    ENTRYPOINT "/bin/sh" "-l"
+    ENTRYPOINT "/bin/sh", "-i"
     
     # Add a volume to hold the development code
     VOLUME "/code"
@@ -693,8 +705,8 @@ commands you will see in most Docker files:
   - `COPY` transfers files from the build context (the directory listed
     as the end of the `docker build` command) into the image.
 
-  - `ENTRYPOINT` (or `CMD`) entry defines the command that will be run
-    (by default) when the container starts.
+  - `ENTRYPOINT` (or `CMD`) defines the command that will be run (by
+    default) when the container starts.
 
   - `VOLUME` describes a volume or bind mount that will be configured at
     run time.
@@ -727,11 +739,14 @@ commands you will see in most Docker files:
 4.  Use the `docker image inspect ...` to verify the value of the labels
     `maintainer` and `description`
 
-5.  Test the image with
-    
-        docker container run --rm -it \
-        --mount type=bind,source=$PWD/FileSetB/luaCode,target=/code \
-        -e "LUA_VERSION=5.2" --name myLuaDev luadev:0.1
+5.  From the repository root (you might need to run `cd ..`) test the
+    image with
+
+<!-- end list -->
+
+    docker container run --rm -it \
+    --mount type=bind,source=$PWD/FileSetB/luaCode,target=/code \
+    -e "LUA_VERSION=5.2" --name myLuaDev luadev:0.1
 
 Congratulations\! You created a custom Docker image for your specific
 requirements which you can run whenever you need it.
@@ -743,6 +758,20 @@ There are a few things that are not optimal with this build
 2.  We will need to add some additional Lua libraries to do any useful
     work
 3.  Everything is done under the root account
+
+### Running under the root account
+
+By default images run under the root account. WHen using bind mounts to
+write content this can be awkward as file will belong to user id 0 on
+the host, which is root.
+
+To fix that we can we make the container run under our the same user and
+group as the current user.
+
+    docker container run --rm -it \
+    --user=$(id -u):$(id -g) \
+    --mount type=bind,source=$PWD/FileSetB/luaCode,target=/code \
+    -e "LUA_VERSION=5.2" --name myLuaDev luadev:0.1
 
 ### Task 15. Images and Docker files on Docker Hub
 
