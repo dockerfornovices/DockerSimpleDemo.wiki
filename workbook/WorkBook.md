@@ -606,7 +606,7 @@ and process the ENV environment.
 THIS_LUA=${LUA_VERSION:-5.3}
 
 mkdir /tmp/bin
-PATH=/tmp/bin:$PATH
+PATH=/tmp/bin:$PATH  # Make sure our custom links are 1st on PATH
 
 ln -s /usr/bin/luac${THIS_LUA} /tmp/bin/luac
 ln -s /usr/bin/lua${THIS_LUA} /tmp/bin/lua
@@ -781,19 +781,20 @@ requirements which you can run whenever you need it.
 
 There are a few things that are not optimal with this build
 
-1.  It uses the Lua versions supplied in the Alpine package repo, which
-    is probably not the one we need
+1.  It uses the Lua versions avliable in the Alpine package repo, which
+    may not contain the version one we need
 2.  We will need to add some additional Lua libraries to do any useful
-    work
+    work.
 3.  Everything is done under the root account
 
-### Running under the root account
+### Running under the Linux `root` account
 
-By default images run under container the root account. When using bind
-mounts to write content this can be awkward as file will belong to user
-id 0 on the host, which is root. (It’s also bad security practice).
+By default images run processes under the container root account. When
+using bind mounts to write content the file will belong to user id 0 on
+the host, which is the root account on the host as well. It’s then very
+hard to use these files. (It’s also bad security practice).
 
-To fix that we can we make the container run under our the same user and
+To fix that we can we make the container run under the same user and
 group as the current user.
 
     docker container run --rm -it \
@@ -801,13 +802,14 @@ group as the current user.
     --mount type=bind,source=$PWD/FileSetB,target=/code \
     -e "LUA_VERSION=5.2" --name myLuaDev lua-dev:latest
 
+NOTE: `$(id -u)` and `$(id -g)` return the current user id and group id
+for the user running Docker. See Command
+Subsitution(https://www.gnu.org/software/bash/manual/bash.html\#index-command-substitution)
+
 However this approach has limitations and it’s often better to create an
 unprivileged user account in a custom image. Refer to the
-example(https://github.com/dockerfornovices/DockerSimpleDemo/blob/fbb6fd375ae31d5618a2268a72c291853bc1a3b3/luaBetter.dockerfile\#L26)
+[example](https://github.com/dockerfornovices/DockerSimpleDemo/blob/fbb6fd375ae31d5618a2268a72c291853bc1a3b3/luaBetter.dockerfile#L26)
 provided in the repo.
-
-Tip for Debian based users, the command `useradd` may be more useful
-than `adduser` for these scripted scenarios.
 
 ### Task 15. Images and Docker files on Docker Hub
 
@@ -816,16 +818,15 @@ pre-build images ready for you to use.
 
 You can search for images that have Lua and look at the Dockerfile used
 to create the image. For example this
+[image](https://hub.docker.com/r/nickblah/lua/), which is build with
+this
 [Dockerfile](https://github.com/GUI/lua-docker/blob/master/lua-5.4/buster/Dockerfile)
-by [Nick Muerdter](https://github.com/GUI) will build Lua from source, a
-common pattern when creating images.
+by [Nick Muerdter](https://github.com/GUI). It build the requested Lua
+version from source, a common pattern when creating custom images.
 
 ### Task 16. Tagging builds and pushing to Docker Hub
 
 Note: If short of time consider skipping this task
-
-Note: This example assumes that directory `FileSetD` is your current
-default directory.
 
 Every Docker image can be identified by a sha1 hash, which can be handy,
 but is not very user friendly. To see the sha1 ID of an image use the
@@ -851,7 +852,7 @@ and see something
     like
 
     REPOSITORY                                 TAG                 IMAGE ID            CREATED             SIZE
-    lua-dev                                     0.1                 7a1a8dbdbcfd        3 minutes ago       4.7MB
+    lua-dev                                    0.1                 7a1a8dbdbcfd        3 minutes ago       4.7MB
 
 As you can see the alias consists of two fields, the **repository** name
 and the **tag**.
@@ -860,19 +861,19 @@ Run a container from the image using either the alias or the ID
 
     docc run --rm -it lua-dev:0.1
 
-    docc run --rm -it 7a1a8dbdbcfd /usr/bin/lua -v
+    docc run --rm -it 7a1a8dbdbcfd
 
 TIP: When using the ID, only enough of the ID string is required to be
 unique. So this also works. This is often a lot easier than typing in
 the alias.
 
-    docc run --rm -it 7a1 /usr/bin/lua -v
+    docc run --rm -it 7a1
 
 However the second reason for using an alias is to push and pull images
 to and from Docker registry over the network.
 
-I have an account on Docker Hub called dockerfornovices and I can push
-my new image to Hub.
+For example I have an account on Docker Hub called `dockerfornovices`
+and I can push my new image to Hub.
 
 Note: In these examples you will need to supply your own Docker Hub
 account name
@@ -880,8 +881,9 @@ account name
 1.  Give the image the correct alias that includes my account name
 2.  Push using the new alias
 
-Images can have multiple aliases we don’t need to rebuilt. Just assign
-an additional alias (with `tag`) to the image
+Images can have multiple aliases so we don’t need to rebuilt. Just
+assign an additional alias (with the `tag` command) to the existing
+image
 
     doci tag lua-dev:0.1  dockerfornovices/myimage:0.1
 
@@ -891,10 +893,10 @@ an entry shows up for each
 
     REPOSITORY                                 TAG                 IMAGE ID            CREATED             SIZE
     dockerfornovices/myimage                   0.1                 7a1a8dbdbcfd        17 minutes ago      4.7MB
-    lua-dev                                     0.1                 7a1a8dbdbcfd        17 minutes ago      4.7MB
+    lua-dev                                    0.1                 7a1a8dbdbcfd        17 minutes ago      4.7MB
 
-This image can be pushed to Docker Hub, assuming I already have an
-account
+This image can be pushed to Docker Hub, assuming I already have access
+to the correct account
 
 At the Docker command line
 
@@ -922,8 +924,9 @@ Everything but the repo-name will default to the following values:
   - `host-name`: Docker Hub
   - `port-number`: Docker default port
   - `namespace`: blank – for any images you need to push you will need
-    to supply a value here. For pulls a blank will pull from the Hub
-    default repositories
+    to supply a value here. For example your Hub user account. When
+    pulling an image a blank namespace will pull from the Hub default
+    repositories
   - `repo-name`: Must be supplied
   - `tag`: “`latest`”
 
@@ -949,22 +952,18 @@ container via the `-e` option.
 
 It’s also possible to pass configuration values to an image at build
 time. Let’s modify our previous Lua development environment. Instead of
-passing on the required Lua version at run time, we’ll pass it in at
+passing in the required Lua version at run time, we’ll pass it in at
 build time and create an image with only the single required version of
-Lua
+Lua.
 
 In the example Docker file, `luadev.dockerfile`, the value of the build
 argument `LUA_VERSION` is used when installing Lua. A default value is
 also supplied if no value is supplied during the build.
 
-Note: We can then reference this as a argument during the Docker build.
-But the value of `LUA_VERSION` is **not** available to the Docker
-container at run time.
+Note: We can then reference this as a argument during the Docker
+    build.
 
-Let’s try it (make sure `FileSetE` is the current working
-    directory)
-
-    docker image build -f lua.dockerfile --build-arg LUA_VERSION=5.2 --tag lua-dev:local-5.2 FileSetE
+    docker image build -f FileSetE/lua.dockerfile --build-arg LUA_VERSION=5.2 --tag lua-dev:local-5.2 FileSetE
 
 or make sure `FileSetE` is the current working directory and
     run
@@ -972,8 +971,7 @@ or make sure `FileSetE` is the current working directory and
     docker image build -f lua.dockerfile --build-arg LUA_VERSION=5.2 --tag lua-dev:local-5.2 .
 
 Note he version tag is used to identify the image, compared to other
-`lua-dev` images we may have, and don’t forget the “`.`” at the end to
-(the build context)
+`lua-dev` images we may have, and don’t forget the the build context.
 
 and then verify that the correct version has been configured
     with
@@ -981,7 +979,17 @@ and then verify that the correct version has been configured
     docker container run --rm -it --name myLuadev lua-dev:local-5.2 lua -v
 
 (Note: The default command in this image has been over-ridden at the
-command line.
+command line.)
+
+Now build images with different values for `LUA_VERSION`. For
+example
+
+``` 
+ docker image build -f FileSetE/lua.dockerfile --build-arg LUA_VERSION=5.1 --tag lua-dev:local-5.1 FileSetE
+```
+
+NOTE: The value of `LUA_VERSION` is **not** available to the Docker
+container at run time.
 
 ### Task 18. Using ARG and ENV together during Docker build
 

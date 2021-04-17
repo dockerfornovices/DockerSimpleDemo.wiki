@@ -21,7 +21,7 @@
   * [Task 13. Container logs](#task-13-container-logs)
 - [Creating our own custom Docker images](#creating-our-own-custom-docker-images)
   * [Task 14. Building Images](#task-14-building-images)
-  * [Running under the root account](#running-under-the-root-account)
+  * [Running under the Linux `root` account](#running-under-the-linux-root-account)
   * [Task 15. Images and Docker files on Docker Hub](#task-15-images-and-docker-files-on-docker-hub)
   * [Task 16. Tagging builds and pushing to Docker Hub](#task-16-tagging-builds-and-pushing-to-docker-hub)
   * [Task 17. Using ARG during Docker build](#task-17-using-arg-during-docker-build)
