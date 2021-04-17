@@ -5,7 +5,7 @@
   * [Task 3. Run a container](#task-3-run-a-container)
     + [Task 3.1. Run an image not pulled into the local cache](#task-31-run-an-image-not-pulled-into-the-local-cache)
   * [Task 4. Stop a container](#task-4-stop-a-container)
-- [Some hamdy shell aliases](#some-hamdy-shell-aliases)
+- [Some handy shell aliases](#some-handy-shell-aliases)
 - [Basic container life cycle](#basic-container-life-cycle)
   * [Task 5. Run state](#task-5-run-state)
   * [Task 6. Exited state](#task-6-exited-state)
