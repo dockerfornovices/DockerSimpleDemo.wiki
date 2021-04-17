@@ -595,9 +595,10 @@ environment variable that configures the Lua version we need when the
 container starts. This configuration takes place when the shell starts
 and process the ENV environment.
 
-> … POSIX standard for startup files. In this mode, interactive shells
-> expand the ENV variable and commands are read and executed from the
-> file whose name is the expanded value. – Bash man page
+> … interactive shells expand the ENV variable and commands are read and
+> executed from the file whose name is the expanded value.
+> 
+> – Bash man page
 
 ``` 
 # Setup Lua version. Default to 5.3
