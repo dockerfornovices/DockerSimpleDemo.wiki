@@ -46,7 +46,7 @@ publish:
 	git push
 
 clean:
-	@-rm -vf $(PROJECT).{pdf,html,pmd,docx} article/$(PROJECT).md images/toolsInUse2PDF.png images/toolsInUse2GitHub.png
+	@-rm -vf workbook/PROJECT).{pdf,html,pmd,docx} article/$(PROJECT).md images/toolsInUse2PDF.png images/toolsInUse2GitHub.png
 
 # Create a Pandoc markdown file by running m4
 %.pmd: %.m4 $(THISMAKEFILE)
@@ -79,11 +79,12 @@ workbook/$(PROJECT).md: workbook/$(PROJECT).pmd $(THISMAKEFILE)
 
 # If main artcle updated regen the TOC
 workbook/_Sidebar.md: workbook/$(PROJECT).md
-	../node_modules/.bin/markdown-toc --no-firsth1 $< > $@
+	./node_modules/.bin/markdown-toc --no-firsth1 $< > $@
 	git add $@
 
 preview: wiki
 	-git commit -m "Committed for preview"
+	-docker container rm -f gollum
 	-docker run --rm -dp 8080:8080 --name gollum --mount type=bind,source="${PWD}",destination="/wiki" adtac/gollum-alpine
-	$(OPEN) http://localhost:8080/workbook/WorkBook
+	$(OPEN) http://localhost:8080/workbook/WorkBook  &
 

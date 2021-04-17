@@ -469,17 +469,18 @@ option used.
 
 [###] m4_ExNumber. Bind Mounts
 
-Note the code file for this task is located in the subdirectory `FileSetB`.
+m4_define([m4_bindmount_task],m4_ExNumberNoBump)
 
-A custom[[Lua]](https://www.lua.org/) development image has aliready been created
-for you to use in the following exercices. We will look at this image in more detail
-later, at the moment you just need to know that by default this image provides access
-to Lua 5.3.
+A custom [[Lua]](https://www.lua.org/) development image has been created
+for you to use in the following tasj. We will look at how this image is build later,
+at the moment you just need to know that by default this image provides access to Lua 5.3.
+(If you already understand how Docker images are build, you can find the build files in `FileSetD`.)
+
+Note an example code file for this task is located in the subdirectory `FileSetB`.
 
 If you have downloaded or cloned the demo repo to your local machine then make
 the repository root
-your current working directory, these commands will then work without change
-as the directory and files have been created for you.
+your current working directory, these commands will then work without change.
 
 So let's use a very simple Lua development environment and start coding.
 
@@ -501,7 +502,7 @@ So let's use a very simple Lua development environment and start coding.
    ```
 
    **NOTE**: the source directory name must be an absolute path, not somthing that be intepreted as a volume name.
-   Absolute paths begin with a `/`, '.' or '..'
+   Absolute paths begin with a `/`, '.' or '..'. Using the `$PWD` evironment variable is often useful for this.
 
 4. On your workstation (not in your container) start up your favourite code editor so you edit the Lua code,
    e.g. `code FileSetB/example1.lua`
@@ -514,6 +515,10 @@ So let's use a very simple Lua development environment and start coding.
 
 8. Type exit at the container shell prompt when finished and verify (using `docker container ls -a`)
 that the container did remove itself immediately, because we passed the `--rm` on container start-up.
+
+We just useed our favourite native text editor to edit code which we then tested on a custom container image tailored for our specific needs.
+What a great way to set up a development environment...
+
 
 [###]  m4_ExNumber. Named Volumes
 
@@ -607,18 +612,23 @@ instruction for the `/data` database location.
 
 m4_define([m4_env_task],m4_ExNumberNoBump)
 
-(The files for this task are located in the directory `FileSetD` for later reference).
+The files for this task are located in the directory `FileSetD`.
 
-Next we are going to use a slightly more complicated image that will allow us to test
+Next we are going to re-use the image provided for m4_bindmount_task that will allow us to test
 our Lua code under different versions of the Lua interpreter.
 
-The container takes an "argument" in the form of a environment variable that configures
+The container takes an "argument" at startup in the form of a environment variable that configures
 the Lua version we need when the container starts. This configuration takes place
-in the developer's login profile, so  when the container starts the shell must
-start as a login shell.
+when the shell starts and process the ENV environment.
+
+> ... interactive shells expand the ENV variable
+> and commands are read and executed from the file whose name is the expanded value. 
+>
+> -- Bash man page
+
 
 ```
-m4_include([../DockerSimpleDemo/FileSetD/lua.profile])
+m4_include([../DockerSimpleDemo/FileSetD/lua.setup.sh])
 
 ```
 
@@ -626,16 +636,15 @@ This has been setup for you already. You will learn more about how to do this wh
 
 1. We can see this by running the image as follows
 
-```
-docc run --rm -it -e "LUA_VERSION=5.2" --name myLuaDev dockerfornovices/lua-dev:latest
-```
+   ```
+   docc run --rm -it -e "LUA_VERSION=5.2" --name myLuaDev dockerfornovices/lua-dev:latest
+   ```
 
-Type `lua -v` at the container prompt to see the currently active version, and then `exit`
+   Type `lua -v` at the container prompt to see the currently active version, and then `exit`.
 
 
 2. Now try running the container again with different values for `LUA_VERSION`, and also 
-ommiting the build arg completly, to see how the Lua version changes. 
-
+   ommiting the environment setting completly, to see how the Lua version changes. 
 
 [###] m4_ExNumber. Container logs
 
@@ -660,15 +669,17 @@ docc logs --follow myAlpine
 ```
 
 Hit `<ctrl-c>` to exit the log display and then remove the image with
-`docc rm -f myAlpine`
 
+```
+docc rm -f myAlpine
+```
 
 NOTES:
 
 1. Because Docker expects containers to write log messages to stdout or stderr.
-Docker start up script
-(started by the CMD or ENTRYPOINT entries)
-should connect the application log to stdout after starting the main container process.
+Docker start up scripts or commands
+(configured by the CMD or ENTRYPOINT entries in the Dockerfile, see next task)
+should connect and application logs to stdout after starting the main container process.
 
 2. Container logs are stored in a [[circular FIFO buffer]](https://en.wikipedia.org/wiki/Circular_buffer).
 After a while containers will overwrite older log data.
@@ -676,17 +687,16 @@ After a while containers will overwrite older log data.
 [##] Creating our own custom Docker images
 
 There are lots and lots of Docker images around the Internet. But sometimes you need something
-different. Let's build our own images
+different specific to your needs.
 
 [###] m4_ExNumber. Building Images
 
-Let's build the image from task m4_env_task, that image contains multiple versions of Lua.
+Let's build the image from task m4_env_task, an image contains multiple versions of Lua.
 
 As well installing the different versions of Lua we will also need to copy over
-the custom `.profile` script.
+the custom `$ENV` script.
 
-The example files for this activity are located in `FileSetD`. If you have a copy of the repository
-locally then **make FileSetD your current default directory**.
+The example files for this activity are located in `FileSetD`.
 
 Create a dockerfile, you could use the default name (`Dockerfile`), but I'll use the name `lua.dockerfile`
 (using the `.dockerfile` suffix convention is always recommended) with the following contents
@@ -697,15 +707,15 @@ m4_include([../DockerSimpleDemo/FileSetD/lua.dockerfile])
 
 This docker file is very simple, but does include the the important commands you will see in most Docker files:
 
-  * The `FROM` directive is the base image we are building on. Images are always built in lauers on top of other images.
+  * The `FROM` directive is the base image we are building on. Images are always built in layers on top of a base image.
 
   * `LABEL` inserts information in the image that can be retrieved with the `docker image inspect ...` command.
 These two examples are the very bare minimum expected in an image
 
-  * The `RUN` command executes Linux shell commands (e.g. package management)
+  * The `RUN` command executes Linux shell commands (e.g. package management). This is how custom content is added to the image 
 
   * `COPY` transfers files from the build context (the directory listed as the end of the `docker build` command)
-into the image.
+    into the image.
 
   * `ENTRYPOINT` (or `CMD`) defines the command that will be run (by default) when the container starts.
 
@@ -714,24 +724,28 @@ into the image.
 1. Create a new empty directory that will contain **only** the files needed to build your container.
    For the workshop a directory has already been provided with the needed files (`FileSetD`)
 
-2. At run time we want a `.profile` file that will set up the correct lua version depending on the
+2. At run time we want a `$ENV` file that will set up the correct lua version depending on the
    environment variable `$LUA_VERSION`.
 
-   That file needs to be in the `FileSetD` directory along with our Docker file. It can then be copied into our image during the build.
+   That file needs to be in the `FileSetD` (the docker build context) directory along with our Docker file.
+   It can then be copied into our image during the build.
 
-3. Now build
+3. Make the docker build context the current deffault directory.
+   If you have a copy of the repository locally then **make FileSetD your current default directory**.
 
    ```
    cd FileSetD
    ```
 
+4. Build
+
    ```
    docker image build -f lua.dockerfile  --tag lua-dev:0.1 .
    ```
 
-   TIP: Notice the build context (`.`) at the end of the command. Very importantt, and very easy to miss!
+   TIP: Notice the build context (`.`) at the end of the command. **Very important**, and very easy to miss!
 
-   TIP: This also works from the repo root directory as long as we provide the correct build context.
+   TIP: This also works from the repo root directory as long as we provide the correct build context path
 
    ```
    doci build -f FileSetD/lua.dockerfile --tag lua-dev:0.1 FileSetD
@@ -739,56 +753,61 @@ into the image.
 
     More details on the `--tag` option later, but for now just know that it assigned a user friendly "alias" to our new image.
 
-4. Use the `docker image inspect ...` to verify the value of the labels `maintainer` and `description`
+5. Use the `docker image inspect ...` to verify the value of the labels `maintainer` and `description`
 
-5. From the repository root (you might need to run `cd ..`)
+6. From the repository root (you might need to run `cd ..`)
 test the image with the LUA source code from our previous bind mount example (`FileSetB`)
 
-```
-docker container run --rm -it \
---mount type=bind,source=$PWD/FileSetB,target=/code \
--e "LUA_VERSION=5.2" --name myLuaDev lua-dev:0.1
-```
+   ```
+   docker container run --rm -it \
+   --mount type=bind,source=$PWD/FileSetB,target=/code \
+   -e "LUA_VERSION=5.2" --name myLuaDev lua-dev:0.1
+   ```
 
 Congratulations! You created a custom Docker image for your specific requirements which you can run whenever you need it.
 
 There are a few things that are not optimal with this build
 
-1. It uses the Lua versions supplied in the Alpine package repo, which is probably not the one we need
-2. We will need to add some additional Lua libraries to do any useful work
+1. It uses the Lua versions avliable in the Alpine package repo, which may not contain the version one we need
+2. We will need to add some additional Lua libraries to do any useful work.
 3. Everything is done under the root account
 
-[###] Running under the root account
+[###] Running under the Linux `root` account
 
-#TODO -- CREATE NEW EXMAPLE FILES
+By default images run processes under the container root account.
+When using bind mounts to write content the file will belong to user id 0 on the host, which is the root account on the host as well.
+It's then very hard to use these files. (It's also bad security practice).
 
-By default images run under the root account. WHen using bind mounts to write content this
-can be awkward as file will belong to user id 0 on the host, which is root.
-
-To fix that we can we make the container run under our the same user and group as the current user.
+To fix that we can we make the container run under the same user and group as the current user.
 
 ```
 docker container run --rm -it \
 --user=$(id -u):$(id -g) \
 --mount type=bind,source=$PWD/FileSetB,target=/code \
--e "LUA_VERSION=5.2" --name myLuaDev lua-dev:0.1
+-e "LUA_VERSION=5.2" --name myLuaDev lua-dev:latest
 ```
+
+NOTE: `$(id -u)` and `$(id -g)` return the current user id and group id for the user running Docker.
+See [Command Subsitution](https://www.gnu.org/software/bash/manual/bash.html#index-command-substitution)
+
+However this approach has limitations and it's often better to create an unprivileged user account in a custom image.
+Refer to the [[example]](https://github.com/dockerfornovices/DockerSimpleDemo/blob/fbb6fd375ae31d5618a2268a72c291853bc1a3b3/luaBetter.dockerfile#L26)
+provided in the repo.
 
 [###] m4_ExNumber. Images and Docker files on Docker Hub
 
 Browse [[Docker Hub]](https://hub.docker.com/) were you can find lots of pre-build images ready for you to use.
 
 You can search for images that have Lua and look at the Dockerfile used to create the image.
-For example this [[Dockerfile]](https://github.com/GUI/lua-docker/blob/master/lua-5.4/buster/Dockerfile) by
-[[Nick Muerdter]](https://github.com/GUI) will build Lua from source,
-a common pattern when creating images.
+For example this [[image]](https://hub.docker.com/r/nickblah/lua/),
+which is build with this [[Dockerfile]](https://github.com/GUI/lua-docker/blob/master/lua-5.4/buster/Dockerfile) by
+[[Nick Muerdter]](https://github.com/GUI). It build the requested Lua version from source,
+a common pattern when creating custom images.
 
 
 [###] m4_ExNumber. Tagging builds and pushing to Docker Hub
 
 Note: If short of time consider skipping this task
-
-Note: This example assumes that directory `FileSetD` is your current default directory.
 
 Every Docker image can be identified by a sha1 hash, which can be handy, but is not very user friendly.
 To see the sha1 ID of an image use the `docker image ls` command.
@@ -818,7 +837,7 @@ and see something like
 
 ```
 REPOSITORY                                 TAG                 IMAGE ID            CREATED             SIZE
-lua-dev                                     0.1                 7a1a8dbdbcfd        3 minutes ago       4.7MB
+lua-dev                                    0.1                 7a1a8dbdbcfd        3 minutes ago       4.7MB
 ```
 
 As you can see the alias consists of two fields, the **repository** name and the **tag**.
@@ -830,20 +849,20 @@ docc run --rm -it lua-dev:0.1
 ```
 
 ```
-docc run --rm -it 7a1a8dbdbcfd /usr/bin/lua -v
+docc run --rm -it 7a1a8dbdbcfd
 ```
 
 TIP: When using the ID, only enough of the ID string is required to be unique. So this
 also works. This is often a lot easier than typing in the alias.
 
 ```
-docc run --rm -it 7a1 /usr/bin/lua -v
+docc run --rm -it 7a1
 ```
 
 However the second reason for using an alias is to push and pull images to and from
 Docker registry over the network.
 
-I have an account on Docker Hub called dockerfornovices and I can push my new image
+For example I have an account on Docker Hub called `dockerfornovices` and I can push my new image
 to Hub.
 
 Note: In these examples you will need to supply your own Docker Hub account name
@@ -851,8 +870,8 @@ Note: In these examples you will need to supply your own Docker Hub account name
 1. Give the image the correct alias that includes my account name
 2. Push using the new alias
 
-Images can have multiple aliases we don't need to rebuilt.
-Just assign an additional alias (with `tag`) to the image
+Images can have multiple aliases so we don't need to rebuilt.
+Just assign an additional alias (with the `tag` command) to the existing image
 
 ```
 doci tag lua-dev:0.1  dockerfornovices/myimage:0.1
@@ -864,10 +883,10 @@ but an entry shows up for each alias.
 ```
 REPOSITORY                                 TAG                 IMAGE ID            CREATED             SIZE
 dockerfornovices/myimage                   0.1                 7a1a8dbdbcfd        17 minutes ago      4.7MB
-lua-dev                                     0.1                 7a1a8dbdbcfd        17 minutes ago      4.7MB
+lua-dev                                    0.1                 7a1a8dbdbcfd        17 minutes ago      4.7MB
 ```
 
-This image can be pushed to Docker Hub, assuming I already have an account
+This image can be pushed to Docker Hub, assuming I already have access to the correct account
 
 At the Docker command line
 
@@ -896,7 +915,9 @@ Everything but the repo-name will default to the following values:
 
 * `host-name`: Docker Hub
 * `port-number`: Docker default port
-* `namespace`: blank -- for any images you need to push you will need to supply a value here. For pulls a blank will pull from the Hub default repositories
+* `namespace`: blank -- for any images you need to push you will need to supply a value here.
+   For example your Hub user account.
+   When pulling an image a blank namespace will pull from the Hub default repositories
 * `repo-name`: Must be supplied
 * `tag`: "`latest`"
 
@@ -918,22 +939,17 @@ The files for this task are located in the directory `FileSetE` for later refere
 In task m4_env_task we looked at how to use environment values in a running container via the `-e` option.
 
 It's also possible to pass configuration values to an image at build time. Let's modify our previous
-Lua development environment. Instead of passing on the required Lua version at run time, we'll
-pass it in at build time and create an image with only the single required version of Lua
+Lua development environment. Instead of passing in the required Lua version at run time, we'll
+pass it in at build time and create an image with only the single required version of Lua.
 
 In the example Docker file, `luadev.dockerfile`, the value of the build argument
 `LUA_VERSION` is used when installing Lua. A default value is also supplied
 if no value is supplied during the build.
 
-Note: We can then reference this as a argument during the
-Docker build.
-But the value of `LUA_VERSION` is **not** available to the Docker
-container at run time.
-
-Let's try it (make sure `FileSetE` is the current working directory)
+Note: We can then reference this as am `ARG`  value in the dockerfile.
 
 ```
-docker image build -f lua.dockerfile --build-arg LUA_VERSION=5.2 --tag lua-dev:local-5.2 FileSetE
+docker image build -f FileSetE/lua.dockerfile --build-arg LUA_VERSION=5.2 --tag lua-dev:local-5.2 FileSetE
 ```
 
 or make sure `FileSetE` is the current working directory and run
@@ -942,63 +958,80 @@ or make sure `FileSetE` is the current working directory and run
 docker image build -f lua.dockerfile --build-arg LUA_VERSION=5.2 --tag lua-dev:local-5.2 .
 ```
 
-Note he version tag is used to identify the image, compared to other `lua-dev` images we may have,
-and don't forget the  "`.`" at the end to (the build context)
+Note the tag is used to identify the image, compared to other `lua-dev` images we may have
 
-and then verify that the correct version has been configured with 
+
+Verify that the correct version has been installed with
 
 ```
 docker container run --rm -it --name myLuadev lua-dev:local-5.2 lua -v
 ```
 
-(Note: The default command in this image has been over-ridden at the command line.
+(Note: The default command in this image has been over-ridden at the command line.)
+
+Now build images with different values for `LUA_VERSION`. For example
+
+```
+ docker image build -f FileSetE/lua.dockerfile --build-arg LUA_VERSION=5.1 --tag lua-dev:local-5.1 FileSetE
+```
+
+NOTE: The value of `LUA_VERSION` is **not** available to the Docker
+container at run time.
 
 [###] m4_ExNumber. Using ARG and ENV together during Docker build
 
 By default the value of any build args (ARG in the dockerfile) do not
 make it into the container runtime, although can find them with the command `docker container inspect`.
 
-However we can create ENV values during the build which will appear in the
+But we can create ENV values during the build which will appear in the
 container's environment.
 
-TIP: ENV values can be set from ARG values. For example
+It is possible to set and ENV value from an ARG value. For example
 
-```
-ARG CONFIG_VER=PROD
-ENV CONFIG_VER=${CONFIG_VER}
-# Now the environment string CONFIG_VER has the value supplied at build time or the value "PROD"
-# inherited from the ARG setting
-```
-
-Let's go back to our original fancy Lua V2 development environment. We had
+Let's go back to our original Lua development environment. We had
 multiple Lua versions installed and the default version was hard coded
-in the `.profile` file. Let's allow the default version to be configured at
+in the shell's `$ENV` file. Let's allow the default version to be configured at
 build time. The files for this example are in `FileSetF`.
 
 1. Modify the dockerfile to to accept a build argument (and provide a default value in case no valu is provided)
 
-```
-ARG LUA_VERSION=5.3
-```
+   ```
+   ARG LUA_VERSION=5.3
+   ```
 
-2. Still in the dockerfile create an environment value that will be seen at runtime
+2. Still in the dockerfile, create an environment value that will be seen at runtime
 
-```
-ENV DEFAULT_LUA_VERSION=${LUA_VERSION}
-```
+   ```
+   ENV LUA_VERSION_ENV=${LUA_VERSION}
+   ```
 
-3, Modify the `.profile` script to make use of the environment value.
+   In this case both the ARG and the ENV values have the same value and the same pupose.
+   There would be no proplem in giving them the same same name, but it is potentially confusing.
 
-```
-ln -s /usr/bin/luac${DEFAULT_LUA_VERSION} /usr/bin/luac
-ln -s /usr/bin/lua${DEFAULT_LUA_VERSION} /usr/bin/lua
-```
+3. Modify the `$ENV` script to make use of the correct environment name.
+
+   ```
+   ln -s /usr/bin/luac${LUA_VERSION_ENV} /usr/bin/luac
+   ln -s /usr/bin/lua${LUA_VERSION_ENV} /usr/bin/lua
+   ```
 
 4. Build the new image passing in the required default Lua verson
 
-```
-doci build --tag lua-dev-f:5.1 --build-arg "LUA_VERSION=5.1" -f FileSetF/lua.dockerfile FileSetF
-```
+   ```
+   doci build --tag lua-dev-f:5.1 --build-arg "LUA_VERSION=5.1" -f FileSetF/lua.dockerfile FileSetF
+   ```
+
+5. Test with
+
+   ```
+   docker container run --rm -it --name myLuadev -e LUA_VERSION_ENV=5.3 lua-dev-f:5.1
+   ```
+
+   and
+
+   ```
+   docker container run --rm -it --name myLuadev -e LUA_VERSION_ENV=5.1 lua-dev-f:5.1
+   ```
 
 [##] Tying it all together with Docker Compose
 
@@ -1022,12 +1055,12 @@ demonstration might be useful. For more details refer to the Docker docs linked 
 
 [###] m4_ExNumber. Creating a local MongoDB development environment
 
-The example provides give a local developer easy access to a simple [[MongoDB]](https://www.mongodb.com/) development
-environment. It has three images:
+This example provides a local developer easy access to a simple [[MongoDB]](https://www.mongodb.com/) development
+environment. It uses three three images:
 
 1. A MongoDB database server, created by the MongoDB team on Docker Hub, with persistent storage provided through a named volume.
 
-2. A DB shell so the developer can run DB admin scripts. A project directory `db-scripts` is bind mounted into the running container
+2. A DB shell so the developer can run DB admin scripts. The directory `db-scripts` is bind mounted into the running container
 
 3. A Python development environment with all needed dependencies installed. The `src` directory is bind mounted into the container
 
@@ -1062,5 +1095,5 @@ To tidy everything up use the command
 docker compose -f ./docker-compose/docker/dev-compose.yaml down
 ```
 
-So with a single YAML file we have provisioned and published a Python and MongoDB
+So with a single YAML file (and two dockerfiles) we have provisioned a simple Python and MongoDB
 database development environment
