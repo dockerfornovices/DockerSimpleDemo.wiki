@@ -586,9 +586,9 @@ instruction for the `/data` database location.
 
 The files for this task are located in the directory `FileSetD`.
 
-Next we are going to re-use the image provided for task
-m4\_bindmount\_task that will allow us to test our Lua code under
-different versions of the Lua interpreter.
+Next we are going to re-use the image provided for task Task 10 that
+will allow us to test our Lua code under different versions of the Lua
+interpreter.
 
 The container takes an “argument” at startup in the form of a
 environment variable that configures the Lua version we need when the
