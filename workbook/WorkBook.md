@@ -960,8 +960,8 @@ In the example Docker file, `luadev.dockerfile`, the value of the build
 argument `LUA_VERSION` is used when installing Lua. A default value is
 also supplied if no value is supplied during the build.
 
-Note: We can then reference this as a argument during the Docker
-    build.
+Note: We can then reference this as am `ARG` value in the
+    dockerfile.
 
     docker image build -f FileSetE/lua.dockerfile --build-arg LUA_VERSION=5.2 --tag lua-dev:local-5.2 FileSetE
 
@@ -970,10 +970,10 @@ or make sure `FileSetE` is the current working directory and
 
     docker image build -f lua.dockerfile --build-arg LUA_VERSION=5.2 --tag lua-dev:local-5.2 .
 
-Note he version tag is used to identify the image, compared to other
-`lua-dev` images we may have, and don’t forget the the build context.
+Note the tag is used to identify the image, compared to other `lua-dev`
+images we may have
 
-and then verify that the correct version has been configured
+Verify that the correct version has been installed
     with
 
     docker container run --rm -it --name myLuadev lua-dev:local-5.2 lua -v
@@ -997,19 +997,14 @@ By default the value of any build args (ARG in the dockerfile) do not
 make it into the container runtime, although can find them with the
 command `docker container inspect`.
 
-However we can create ENV values during the build which will appear in
-the container’s environment.
+But we can create ENV values during the build which will appear in the
+container’s environment.
 
-TIP: ENV values can be set from ARG values. For example
+It is possible to set and ENV value from an ARG value. For example
 
-    ARG CONFIG_VER=PROD
-    ENV CONFIG_VER=${CONFIG_VER}
-    # Now the environment string CONFIG_VER has the value supplied at build time or the value "PROD"
-    # inherited from the ARG setting
-
-Let’s go back to our original fancy Lua V2 development environment. We
-had multiple Lua versions installed and the default version was hard
-coded in the `.profile` file. Let’s allow the default version to be
+Let’s go back to our original Lua development environment. We had
+multiple Lua versions installed and the default version was hard coded
+in the shell’s `$ENV` file. Let’s allow the default version to be
 configured at build time. The files for this example are in `FileSetF`.
 
 1.  Modify the dockerfile to to accept a build argument (and provide a
@@ -1019,24 +1014,38 @@ configured at build time. The files for this example are in `FileSetF`.
 
     ARG LUA_VERSION=5.3
 
-2.  Still in the dockerfile create an environment value that will be
+2.  Still in the dockerfile, create an environment value that will be
     seen at runtime
 
 <!-- end list -->
 
-    ENV DEFAULT_LUA_VERSION=${LUA_VERSION}
+    ENV LUA_VERSION_ENV=${LUA_VERSION}
 
-3, Modify the `.profile` script to make use of the environment value.
+In this case both the ARG and the ENV values have the same value and the
+same pupose. There would be no proplem in giving them the same same
+name, but it is potentially confusing.
 
-    ln -s /usr/bin/luac${DEFAULT_LUA_VERSION} /usr/bin/luac
-    ln -s /usr/bin/lua${DEFAULT_LUA_VERSION} /usr/bin/lua
+3, Modify the `$ENV` script to make use of the environment value.
+
+    ln -s /usr/bin/luac${LUA_VERSION_ENV} /usr/bin/luac
+    ln -s /usr/bin/lua${LUA_VERSION_ENV} /usr/bin/lua
+
+(The example does it slightly differently, but the afffect is
+identical.)
 
 4.  Build the new image passing in the required default Lua
-    verson
+        verson
+    
+        doci build --tag lua-dev-f:5.1 --build-arg "LUA_VERSION=5.1" -f FileSetF/lua.dockerfile FileSetF
 
-<!-- end list -->
-
-    doci build --tag lua-dev-f:5.1 --build-arg "LUA_VERSION=5.1" -f FileSetF/lua.dockerfile FileSetF
+5.  Test
+        with
+    
+        docker container run --rm -it --name myLuadev -e LUA_VERSION_ENV=5.3 lua-dev-f:5.1
+    
+    and
+    
+        docker container run --rm -it --name myLuadev -e LUA_VERSION_ENV=5.1 lua-dev-f:5.1
 
 ## Tying it all together with Docker Compose
 
