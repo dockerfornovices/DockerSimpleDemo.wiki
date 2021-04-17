@@ -72,7 +72,7 @@ your purposes, or specify a different tag.
 
 * In order to save people typing effort when doing these tasks we will
 often omit the tag and assume the default latest. That also means
-that in the later build exercises we use the `lastest` tag to reduce
+that in the later build exercises we use the `latest` tag to reduce
 image downloads.
 
 [###] m4_ExNumber. Contents of a Docker image
@@ -156,7 +156,7 @@ If the image is not in our local cache then it will get automatically downloaded
 in simple development environments we don't often use `docker image pull ...`
 explicitly.
 
-This container has been giiven a name with `--name myAlpine` so that we can refer to it in the net task.
+This container has been given a name with `--name myAlpine` so that we can refer to it in the net task.
 
 [###] m4_ExNumber. Stop a container
 
@@ -188,7 +188,7 @@ down the running container called `myAlpine`.
     docker container rm myAlpine
     ```
 
-[##] Some hamdy shell aliases
+[##] Some handy shell aliases
 
 It's tedious to keep typing `docker container ...` and `docker image ...`
 so let's make life easier with some aliases.
@@ -226,13 +226,13 @@ alias docc="docker container"
     docc run -d --name myAlpine alpine /bin/sh -c 'while echo $(( i += 1)) ; do sleep 5 ; done'
     ```
     This image will keep running in detached mode, printing out integers to stdout every five seconds.
-    You can verify this by lookint at the container log with the command
+    You can verify this by looking at the container log with the command
 
     ```
     docc logs --follow myAlpine
     ```
 
-    Hit `ctrl-C` wwhen you get bored to exit the log display.
+    Hit `ctrl-C` when you get bored to exit the log display.
 
 
 What is the state of the container?
@@ -286,7 +286,7 @@ and the numbers start appearing this time, starting from one again.
 This leads to a couple of observations
 
 1. The `docker container logs` command provides access to the containers stdout (and stderr) fle streams.
-2. When the container is (re)started the runing process is reset back to it's initial state.
+2. When the container is (re)started the running process is reset back to it's initial state.
 
 Now switch to second terminal and see the state of the container now 
 
@@ -444,7 +444,7 @@ the `--mount` or `-v` option, so it can be confusing.
 provide persistent data storage for containers.
 For example data files, database storage and configuration files, i.e. any information
 that needs to survive across container restarts should be stored in a volume.
-Volumes store data in data volumes, which are Docker "objects" in a similiar
+Volumes store data in data volumes, which are Docker "objects" in a similar
 manner to images and containers. They are managed via Docker commands
 and the underlying file system information cannot accesed except via a running container.
 
@@ -491,7 +491,7 @@ So let's use a very simple Lua development environment and start coding.
 2. Copy some Lua code into your new directory.
    This has already been done in the supplied example, so
    if you are in the root of the project repo the following commands should work "as is",
-   otherwie modify to suite.
+   otherwise modify to suite.
 
 3. Start your development container (built with a simple Lua development environment)
    with the `--mount` parameter.
@@ -501,8 +501,8 @@ So let's use a very simple Lua development environment and start coding.
    docc run --rm -it --mount type=bind,source=$PWD/FileSetB,destination=/code --name myLuadev dockerfornovices/lua-dev:latest
    ```
 
-   **NOTE**: the source directory name must be an absolute path, not somthing that be intepreted as a volume name.
-   Absolute paths begin with a `/`, '.' or '..'. Using the `$PWD` evironment variable is often useful for this.
+   **NOTE**: the source directory name must be an absolute path, not something that be interpreted as a volume name.
+   Absolute paths begin with a `/`, '.' or '..'. Using the `$PWD` environment variable is often useful for this.
 
 4. On your workstation (not in your container) start up your favourite code editor so you edit the Lua code,
    e.g. `code FileSetB/example1.lua`
@@ -516,8 +516,8 @@ So let's use a very simple Lua development environment and start coding.
 8. Type exit at the container shell prompt when finished and verify (using `docker container ls -a`)
 that the container did remove itself immediately, because we passed the `--rm` on container start-up.
 
-We just useed our favourite native text editor to edit code which we then tested on a custom container image tailored for our specific needs.
-What a great way to set up a development environment...
+We just used our favourite native text editor to edit code which we then tested on a custom container image tailored for our specific needs.
+What a great way to set up a development environment!
 
 
 [###]  m4_ExNumber. Named Volumes
@@ -569,7 +569,7 @@ but if a string is supplied it will execute that inside the SQLite command proce
 
     DANGER: If you want to remove every volume on your machine try `docker volume rm $(docker volume ls -q)`
 
-3. Run the image three times (so a different container each time) and access our database stored on a persistant volume.
+3. Run the image three times (so a different container each time) and access our database stored on a persistent volume.
 
    ```
    docc run --rm -it --mount type=volume,source=db-demo,target=/data dockerfornovices/sqlite:0.1 $'create table t1  (c1 varchar(20));'
@@ -644,7 +644,7 @@ This has been setup for you already. You will learn more about how to do this wh
 
 
 2. Now try running the container again with different values for `LUA_VERSION`, and also 
-   ommiting the environment setting completly, to see how the Lua version changes. 
+   omitting the environment setting completely, to see how the Lua version changes. 
 
 [###] m4_ExNumber. Container logs
 
@@ -730,7 +730,7 @@ These two examples are the very bare minimum expected in an image
    That file needs to be in the `FileSetD` (the docker build context) directory along with our Docker file.
    It can then be copied into our image during the build.
 
-3. Make the docker build context the current deffault directory.
+3. Make the docker build context the current default directory.
    If you have a copy of the repository locally then **make FileSetD your current default directory**.
 
    ```
@@ -756,7 +756,7 @@ These two examples are the very bare minimum expected in an image
 5. Use the `docker image inspect ...` to verify the value of the labels `maintainer` and `description`
 
 6. From the repository root (you might need to run `cd ..`)
-test the image with the LUA source code from our previous bind mount example (`FileSetB`)
+   test the image with the LUA source code from our previous bind mount example (`FileSetB`)
 
    ```
    docker container run --rm -it \
@@ -768,7 +768,7 @@ Congratulations! You created a custom Docker image for your specific requirement
 
 There are a few things that are not optimal with this build
 
-1. It uses the Lua versions avliable in the Alpine package repo, which may not contain the version one we need
+1. It uses the Lua versions available in the Alpine package repo, which may not contain the version one we need
 2. We will need to add some additional Lua libraries to do any useful work.
 3. Everything is done under the root account
 
@@ -788,7 +788,7 @@ docker container run --rm -it \
 ```
 
 NOTE: `$(id -u)` and `$(id -g)` return the current user id and group id for the user running Docker.
-See [Command Subsitution](https://www.gnu.org/software/bash/manual/bash.html#index-command-substitution)
+See [Command Substitution](https://www.gnu.org/software/bash/manual/bash.html#index-command-substitution)
 
 However this approach has limitations and it's often better to create an unprivileged user account in a custom image.
 Refer to the [[example]](https://github.com/dockerfornovices/DockerSimpleDemo/blob/fbb6fd375ae31d5618a2268a72c291853bc1a3b3/luaBetter.dockerfile#L26)
@@ -993,7 +993,7 @@ multiple Lua versions installed and the default version was hard coded
 in the shell's `$ENV` file. Let's allow the default version to be configured at
 build time. The files for this example are in `FileSetF`.
 
-1. Modify the dockerfile to to accept a build argument (and provide a default value in case no valu is provided)
+1. Modify the dockerfile to to accept a build argument (and provide a default in case no value is provided)
 
    ```
    ARG LUA_VERSION=5.3
@@ -1005,8 +1005,8 @@ build time. The files for this example are in `FileSetF`.
    ENV LUA_VERSION_ENV=${LUA_VERSION}
    ```
 
-   In this case both the ARG and the ENV values have the same value and the same pupose.
-   There would be no proplem in giving them the same same name, but it is potentially confusing.
+   In this case both the ARG and the ENV values have the same value and the same purpose.
+   There would be no problem in giving them the same same name, but it is potentially confusing.
 
 3. Modify the `$ENV` script to make use of the correct environment name.
 
@@ -1015,7 +1015,7 @@ build time. The files for this example are in `FileSetF`.
    ln -s /usr/bin/lua${LUA_VERSION_ENV} /usr/bin/lua
    ```
 
-4. Build the new image passing in the required default Lua verson
+4. Build the new image passing in the required default Lua version
 
    ```
    doci build --tag lua-dev-f:5.1 --build-arg "LUA_VERSION=5.1" -f FileSetF/lua.dockerfile FileSetF
@@ -1068,7 +1068,7 @@ All the containers are run via a compose file `docker-compose/docker/dev-compose
 
 Let's see it in action:
 
-First run the MongoDB shell with the commmand
+First run the MongoDB shell with the command
 
 ```
 docker compose -f ./docker-compose/docker/dev-compose.yaml run shell
