@@ -614,24 +614,16 @@ This has been setup for you already. You will learn more about how to do
 this when we build images later.
 
 1.  We can see this by running the image as
-    follows
-
-<!-- end list -->
-
-    docc run --rm -it -e "LUA_VERSION=5.2" --name myLuaDev dockerfornovices/lua-dev:latest
-
-Type `lua -v` at the container prompt to see the currently active
-version, and then `exit`.
-
-Hacky Tip: Or do it all with a single Docker command (need to force the
-`$ENV` file
-    processing).
-
-    docc run --rm -it -e "LUA_VERSION=5.2" --name myLuaDev dockerfornovices/lua-dev:latest -c 'source $ENV && lua -v'
+        follows
+    
+        docc run --rm -it -e "LUA_VERSION=5.2" --name myLuaDev dockerfornovices/lua-dev:latest
+    
+    Type `lua -v` at the container prompt to see the currently active
+    version, and then `exit`.
 
 2.  Now try running the container again with different values for
-    `LUA_VERSION`, and also ommiting the build arg completly, to see how
-    the Lua version changes.
+    `LUA_VERSION`, and also ommiting the environment setting completly,
+    to see how the Lua version changes.
 
 ### Task 13. Container logs
 
