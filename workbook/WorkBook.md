@@ -445,18 +445,18 @@ still frequently see the `-v` (`--volume`) option used.
 
 ### Task 10. Bind Mounts
 
-Note the code file for this task is located in the subdirectory
-`FileSetB`.
+A custom [Lua](https://www.lua.org/) development image has been created
+for you to use in the following tasj. We will look at how this image is
+build later, at the moment you just need to know that by default this
+image provides access to Lua 5.3. (If you already understand how Docker
+images are build, you can find the build files in `FileSetD`.)
 
-A custom[Lua](https://www.lua.org/) development image has aliready been
-created for you to use in the following exercices. We will look at this
-image in more detail later, at the moment you just need to know that by
-default this image provides access to Lua 5.3.
+Note an example code file for this task is located in the subdirectory
+`FileSetB`.
 
 If you have downloaded or cloned the demo repo to your local machine
 then make the repository root your current working directory, these
-commands will then work without change as the directory and files have
-been created for you.
+commands will then work without change.
 
 So let’s use a very simple Lua development environment and start coding.
 
@@ -479,7 +479,8 @@ So let’s use a very simple Lua development environment and start coding.
     
     **NOTE**: the source directory name must be an absolute path, not
     somthing that be intepreted as a volume name. Absolute paths begin
-    with a `/`, ‘.’ or ‘..’
+    with a `/`, ‘.’ or ‘..’. Using the `$PWD` evironment variable is
+    often useful for this.
 
 4.  On your workstation (not in your container) start up your favourite
     code editor so you edit the Lua code, e.g. `code
@@ -497,6 +498,10 @@ So let’s use a very simple Lua development environment and start coding.
     (using `docker container ls -a`) that the container did remove
     itself immediately, because we passed the `--rm` on container
     start-up.
+
+We just useed our favourite native text editor to edit code which we
+then tested on a custom container image tailored for our specific needs.
+What a great way to set up a development environment…
 
 ### Task 11. Named Volumes
 
@@ -579,17 +584,16 @@ instruction for the `/data` database location.
 
 ### Task 12. Environment Values
 
-(The files for this task are located in the directory `FileSetD` for
-later reference).
+The files for this task are located in the directory `FileSetD`.
 
-Next we are going to use a slightly more complicated image that will
-allow us to test our Lua code under different versions of the Lua
-interpreter.
+Next we are going to re-use the image provided for task
+m4\_bindmount\_task that will allow us to test our Lua code under
+different versions of the Lua interpreter.
 
-The container takes an “argument” in the form of a environment variable
-that configures the Lua version we need when the container starts. This
-configuration takes place when the shell starts vi ENV environment value
-processing
+The container takes an “argument” at startup in the form of a
+environment variable that configures the Lua version we need when the
+container starts. This configuration takes place when the shell starts
+and process the ENV environment.
 
 > … POSIX standard for startup files. In this mode, interactive shells
 > expand the ENV variable and commands are read and executed from the
@@ -617,7 +621,13 @@ this when we build images later.
     docc run --rm -it -e "LUA_VERSION=5.2" --name myLuaDev dockerfornovices/lua-dev:latest
 
 Type `lua -v` at the container prompt to see the currently active
-version, and then `exit`
+version, and then `exit`.
+
+Hacky Tip: Or do it all with a single Docker command (need to force the
+`$ENV` file
+    processing).
+
+    docc run --rm -it -e "LUA_VERSION=5.2" --name myLuaDev dockerfornovices/lua-dev:latest -c 'source $ENV && lua -v'
 
 2.  Now try running the container again with different values for
     `LUA_VERSION`, and also ommiting the build arg completly, to see how
@@ -691,20 +701,17 @@ convention is always recommended) with the following contents
     
     RUN apk add --no-cache lua5.1 lua5.2 lua5.3
     
-    # Setup up file will configure the correct version
+    # Setup up file will configure the correct version of Lua
     COPY lua.setup.sh /lua.setup.sh
-    
     ENV ENV /lua.setup.sh
-    
     RUN chmod 755 /lua.setup.sh
     
-    # -l option to force profile setup scripts to run
     ENTRYPOINT "/bin/sh"
     
-    # Add a volume to hold the development code (optional)
+    # Add a volume to hold the development code
     VOLUME "/code"
     
-    #make the code directory the default on startup
+    # Make the code directory the default on startup
     WORKDIR "/code"
 
 This docker file is very simple, but does include the the important
