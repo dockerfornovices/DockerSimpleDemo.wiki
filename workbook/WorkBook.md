@@ -604,9 +604,11 @@ and process the ENV environment.
 
 THIS_LUA=${LUA_VERSION:-5.3}
 
-rm /usr/bin/lua /usr/bin/luac
-ln -s /usr/bin/luac${THIS_LUA} /usr/bin/luac
-ln -s /usr/bin/lua${THIS_LUA} /usr/bin/lua
+mkdir /tmp/bin
+PATH=/tmp/bin:$PATH
+
+ln -s /usr/bin/luac${THIS_LUA} /tmp/bin/luac
+ln -s /usr/bin/lua${THIS_LUA} /tmp/bin/lua
 
 ```
 
@@ -649,14 +651,16 @@ But we can see the log output with the `docker container logs` command,
     docc logs --follow myAlpine
 
 Hit `<ctrl-c>` to exit the log display and then remove the image with
-`docc rm -f myAlpine`
+
+    docc rm -f myAlpine
 
 NOTES:
 
 1.  Because Docker expects containers to write log messages to stdout or
-    stderr. Docker start up script (started by the CMD or ENTRYPOINT
-    entries) should connect the application log to stdout after starting
-    the main container process.
+    stderr. Docker start up scripts or commands (configured by the CMD
+    or ENTRYPOINT entries in the Dockerfile, see next task) should
+    connect and application logs to stdout after starting the main
+    container process.
 
 2.  Container logs are stored in a [circular FIFO
     buffer](https://en.wikipedia.org/wiki/Circular_buffer). After a
@@ -665,19 +669,17 @@ NOTES:
 ## Creating our own custom Docker images
 
 There are lots and lots of Docker images around the Internet. But
-sometimes you need something different. Let’s build our own images
+sometimes you need something different specific to your needs.
 
 ### Task 14. Building Images
 
-Let’s build the image from task Task 12, that image contains multiple
+Let’s build the image from task Task 12, an image contains multiple
 versions of Lua.
 
 As well installing the different versions of Lua we will also need to
-copy over the custom `.profile` script.
+copy over the custom `$ENV` script.
 
-The example files for this activity are located in `FileSetD`. If you
-have a copy of the repository locally then **make FileSetD your current
-default directory**.
+The example files for this activity are located in `FileSetD`.
 
 Create a dockerfile, you could use the default name (`Dockerfile`), but
 I’ll use the name `lua.dockerfile` (using the `.dockerfile` suffix
@@ -710,14 +712,14 @@ This docker file is very simple, but does include the the important
 commands you will see in most Docker files:
 
   - The `FROM` directive is the base image we are building on. Images
-    are always built in lauers on top of other images.
+    are always built in layers on top of a base image.
 
   - `LABEL` inserts information in the image that can be retrieved with
     the `docker image inspect ...` command. These two examples are the
     very bare minimum expected in an image
 
   - The `RUN` command executes Linux shell commands (e.g. package
-    management)
+    management). This is how custom content is added to the image
 
   - `COPY` transfers files from the build context (the directory listed
     as the end of the `docker build` command) into the image.
@@ -734,41 +736,44 @@ commands you will see in most Docker files:
     needed to build your container. For the workshop a directory has
     already been provided with the needed files (`FileSetD`)
 
-2.  At run time we want a `.profile` file that will set up the correct
-    lua version depending on the environment variable `$LUA_VERSION`.
+2.  At run time we want a `$ENV` file that will set up the correct lua
+    version depending on the environment variable `$LUA_VERSION`.
     
-    That file needs to be in the `FileSetD` directory along with our
-    Docker file. It can then be copied into our image during the build.
+    That file needs to be in the `FileSetD` (the docker build context)
+    directory along with our Docker file. It can then be copied into our
+    image during the build.
 
-3.  Now build
+3.  Make the docker build context the current deffault directory. If you
+    have a copy of the repository locally then **make FileSetD your
+    current default directory**.
     
         cd FileSetD
+
+4.  Build
     
         docker image build -f lua.dockerfile  --tag lua-dev:0.1 .
     
-    TIP: Notice the build context (`.`) at the end of the command. Very
-    importantt, and very easy to miss\!
+    TIP: Notice the build context (`.`) at the end of the command.
+    **Very important**, and very easy to miss\!
     
     TIP: This also works from the repo root directory as long as we
-    provide the correct build context.
+    provide the correct build context path
     
         doci build -f FileSetD/lua.dockerfile --tag lua-dev:0.1 FileSetD
     
     More details on the `--tag` option later, but for now just know that
     it assigned a user friendly “alias” to our new image.
 
-4.  Use the `docker image inspect ...` to verify the value of the labels
+5.  Use the `docker image inspect ...` to verify the value of the labels
     `maintainer` and `description`
 
-5.  From the repository root (you might need to run `cd ..`) test the
+6.  From the repository root (you might need to run `cd ..`) test the
     image with the LUA source code from our previous bind mount example
     (`FileSetB`)
-
-<!-- end list -->
-
-    docker container run --rm -it \
-    --mount type=bind,source=$PWD/FileSetB,target=/code \
-    -e "LUA_VERSION=5.2" --name myLuaDev lua-dev:0.1
+    
+        docker container run --rm -it \
+        --mount type=bind,source=$PWD/FileSetB,target=/code \
+        -e "LUA_VERSION=5.2" --name myLuaDev lua-dev:0.1
 
 Congratulations\! You created a custom Docker image for your specific
 requirements which you can run whenever you need it.
@@ -783,11 +788,9 @@ There are a few things that are not optimal with this build
 
 ### Running under the root account
 
-\#TODO – CREATE NEW EXMAPLE FILES
-
-By default images run under the root account. WHen using bind mounts to
-write content this can be awkward as file will belong to user id 0 on
-the host, which is root.
+By default images run under container the root account. When using bind
+mounts to write content this can be awkward as file will belong to user
+id 0 on the host, which is root. (It’s also bad security practice).
 
 To fix that we can we make the container run under our the same user and
 group as the current user.
@@ -795,7 +798,15 @@ group as the current user.
     docker container run --rm -it \
     --user=$(id -u):$(id -g) \
     --mount type=bind,source=$PWD/FileSetB,target=/code \
-    -e "LUA_VERSION=5.2" --name myLuaDev lua-dev:0.1
+    -e "LUA_VERSION=5.2" --name myLuaDev lua-dev:latest
+
+However this approach has limitations and it’s often better to create an
+unprivileged user account in a custom image. Refer to the
+example(https://github.com/dockerfornovices/DockerSimpleDemo/blob/fbb6fd375ae31d5618a2268a72c291853bc1a3b3/luaBetter.dockerfile\#L26)
+provided in the repo.
+
+Tip for Debian based users, the command `useradd` may be more useful
+than `adduser` for these scripted scenarios.
 
 ### Task 15. Images and Docker files on Docker Hub
 
