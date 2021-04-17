@@ -13,10 +13,10 @@ A copy of this workbook is also available on Google Drive. Feel free to
 make a copy and add your own
 notes.
 
-https://docs.google.com/document/d/17-dCcFRiuy1gASV5mfP5JrAq3AQfNuPjImoxL4G727I/edit?usp=sharing
+https://docs.google.com/document/d/1ieqj0dVQIq-WZGjHD1O5dJLbvpmJtuICRLK1ux1OQ9s/edit?usp=sharing
 
 All of the Docker images used in this workbook have been designed to be
-as small as possible so that they will useful on congested or slow
+as small as possible so that they will be useful on congested or slow
 networks.
 
 ## Introduction

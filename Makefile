@@ -13,7 +13,7 @@ PANDOC_WORD_FLAGS := $(PANDOC_FLAGS) -V documentclass=$(DOCUMENTCLASS) --resourc
 
 
 .SUFFIXES:
-.PHONY: clean all wc pdf html plain pmd wiki preview publish
+.PHONY: clean all wc pdf html plain pmd wiki preview publish docx
 
 ifeq ("$(OS)","Windows_NT")  # from env
   ${error Windows not supported}
@@ -58,6 +58,8 @@ wc: workbook/$(PROJECT).md
 	@echo Word count: $$(pandoc $(PANDOC_FLAGS) -t plain  $< | wc -w)
 
 plain: workbook/$(PROJECT).txt
+
+docx: workbook/$(PROJECT).docx
 
 md: workbook/$(PROJECT).md
 
