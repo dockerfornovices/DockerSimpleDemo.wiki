@@ -4,7 +4,7 @@
 
 # Docker Workbook
 
-Publication Date: 17-Apr-2021
+Publication Date: 18-Apr-2021
 
 You can find up to date versions of this workbook and supporting
 material at https://github.com/dockerfornovices/DockerSimpleDemo
@@ -701,7 +701,8 @@ convention is always recommended) with the following contents
     ENV ENV /lua.setup.sh
     RUN chmod 755 /lua.setup.sh
     
-    ENTRYPOINT "/bin/sh"
+    # Default starup command
+    CMD "/bin/sh"
     
     # Add a volume to hold the development code
     VOLUME "/code"
@@ -794,8 +795,8 @@ using bind mounts to write content the file will belong to user id 0 on
 the host, which is the root account on the host as well. It’s then very
 hard to use these files. (It’s also bad security practice).
 
-To fix that we can we make the container run under the same user and
-group as the current user.
+To fix that we can make the container run under the same user and group
+as the current user (`--user` option).
 
     docker container run --rm -it \
     --user=$(id -u):$(id -g) \
@@ -911,7 +912,7 @@ For example you download and run one of my images from the GitLab
 registry as
     follows
 
-    docker run -it --rm --name mySQLite registry.gitlab.com/alecthegeek/dockerimages/sqlite:0.1
+    docker run -it --rm --name mySQLite registry.gitlab.com/alecthegeek/dockerimages/sqlite:0.1 $'create table t1  (c1 varchar(20));'
 
 There can be variations on the way that different registries specify the
 name space containing the Docker image, but the basic layout is as
@@ -960,33 +961,33 @@ In the example Docker file, `luadev.dockerfile`, the value of the build
 argument `LUA_VERSION` is used when installing Lua. A default value is
 also supplied if no value is supplied during the build.
 
-Note: We can then reference this as am `ARG` value in the
-    dockerfile.
+Note: We can then reference this as am `ARG` value in the dockerfile.
 
-    docker image build -f FileSetE/lua.dockerfile --build-arg LUA_VERSION=5.2 --tag lua-dev:local-5.2 FileSetE
+1.  Build a new image passing in a Lua version with the `--build-arg`
+    option
+    
+        docker image build -f FileSetE/lua.dockerfile --build-arg LUA_VERSION=5.2 --tag lua-dev:local-5.2 FileSetE
+    
+    or make sure `FileSetE` is the current working directory and
+        run
+    
+        docker image build -f lua.dockerfile --build-arg LUA_VERSION=5.2 --tag lua-dev:local-5.2 .
+    
+    Note the `--tag` option is used to identify the image, compared to
+    other `lua-dev` images we may have
 
-or make sure `FileSetE` is the current working directory and
-    run
+2.  Verify that the correct version has been installed
+        with
+    
+        docker container run --rm -it --name myLuadev lua-dev:local-5.2 lua -v
+    
+    Note: The default command in this image (`/bin/sh`) has been
+    over-ridden at the command line with `lua -v`.
 
-    docker image build -f lua.dockerfile --build-arg LUA_VERSION=5.2 --tag lua-dev:local-5.2 .
-
-Note the tag is used to identify the image, compared to other `lua-dev`
-images we may have
-
-Verify that the correct version has been installed
-    with
-
-    docker container run --rm -it --name myLuadev lua-dev:local-5.2 lua -v
-
-(Note: The default command in this image has been over-ridden at the
-command line.)
-
-Now build images with different values for `LUA_VERSION`. For
-example
-
-``` 
- docker image build -f FileSetE/lua.dockerfile --build-arg LUA_VERSION=5.1 --tag lua-dev:local-5.1 FileSetE
-```
+3.  Now build images with different values for `LUA_VERSION`. For
+    example
+    
+        docker image build -f FileSetE/lua.dockerfile --build-arg LUA_VERSION=5.1 --tag lua-dev:local-5.1 FileSetE
 
 NOTE: The value of `LUA_VERSION` is **not** available to the Docker
 container at run time.
