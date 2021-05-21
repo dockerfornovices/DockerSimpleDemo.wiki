@@ -21,8 +21,6 @@ Install Docker Community Edition on your workstation by following the following 
 
 * Windows 10 Pro/Enterprise (64 bit)  or Windows 10 (64 bit) Home edition with WSL 2 installed: Install Docker for Windows from https://store.docker.com/editions/community/docker-ce-desktop-windows
 
-* Windows 7/8/10 Home: Install Docker Toolbox from https://docs.docker.com/toolbox/toolbox_install_windows
-
     Note for Windows users: Set to "Linux Containers" in system tray icon
 
 Helpful videos here https://www.bretfisher.com/installdocker/
