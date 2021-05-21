@@ -16,8 +16,7 @@ The slides can be downloaded from [here](https://raw.githubusercontent.com/wiki/
 [![Join the chat at https://gitter.im/DockerSimpleDemo/community](https://badges.gitter.im/DockerSimpleDemo/community.svg)](https://gitter.im/DockerSimpleDemo/community?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
 
 
-Note: This material is draft and will be substantially updated before Feb 2019
+This material has been updated since the original presentation at LCA2019.
 
 You should install Docker for Windows, Docker for Mac or package installed Docker and Docker Compose on Linux by following the setup instructions.
 Then work through the activities in the workbook.
-
