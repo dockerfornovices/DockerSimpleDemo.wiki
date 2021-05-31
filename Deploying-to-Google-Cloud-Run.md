@@ -1,14 +1,14 @@
 # Deploying Containers in the Cloud
 
-Deploying containers in the cloud can be be complex at scale,
-and uses complex orchestration tools (i.e. Kubernetes).
+Deploying containers in the cloud can be be complex, and when done at scale,
+needs complex orchestration tools (e.g. Kubernetes).
 
-Recently cloud providers such as [Microsoft](https://azure.microsoft.com/en-au/services/app-service/)
-and [Google](https://cloud.google.com/run) have provided tools
-to make it much easier to deploy containers at scale.
+Cloud providers such as [Microsoft](https://azure.microsoft.com/en-au/services/app-service/)
+and [Google](https://cloud.google.com/run) provide products
+to make it much easier to deploy containers for various values of scale.
 
-This bonus module breifly shows how this type of platform works.
-We are going to take some of the code we used in previous examples
+This module briefly shows how this type of platform works.
+We are going to take some of the code we used in a previous example (FileSetA)
 and deploy it to the cloud using Google Cloud Run.
 
 Running on Google Cloud Run provides the following benefits
@@ -31,12 +31,12 @@ We assume you already have an account with Google, for example you use GMail.
    GCP_PROJECT_ID=project-cloudrun-314707
    ```
 
+   NOTE: Substitute your own project ID in the appropriate place.
+
 4. In the "Billing" menu make sure that billing is set up and the current project has billing enabled
 
    Google provides a free tier of service for Cloud Run and so you should not be charged for the following activity,
    but you should check the current state of your account to verify this
-
-5. In the "APIs & Services" menu enable the `Cloud Build API` and `Cloud Run API` (each can take a few minutes to provision)
 
 ## Install the Google Cloud SDK
 
@@ -61,6 +61,7 @@ gcloud init
 ```
 
 Follow the prompts. Afterwards the SDK config information is stored in the named volume `gcloud_config` for later reuse.
+If you have different Google accounts then it's easy to modify the alias to use separate volumes for each account.
 
 ## Enable the required APIs
 
@@ -85,3 +86,31 @@ Note.This also creates a new Cloud run service if required
 ```
 gcloud run deploy  --image=gcr.io/${GCP_PROJECT_ID}/demo-server --port 8000 --platform=managed --region=us-central1 --allow-unauthenticated demo-server
 ```
+
+NOTE: Substitute your own project ID in the appropriate place.
+
+Things of note:
+
+1. We must specify a region in which to run the container. `us-central1` is good choice for testing
+2. The `--port` option tells Cloud run expose that internal port as 443
+3. The service can be accessed by anyone on the internet (`--allow-unauthenticated`)
+
+More information at https://cloud.google.com/sdk/gcloud/reference/run/deploy
+
+This will print the service URL.
+
+## Test
+
+```
+curl https://<service-url>/people
+```
+and we should see something like
+
+```
+[{"ID":"1","Firstname":"John","lastname":"Doe","address":{"city":"City X","state":"State X"}},{"ID":"2","Firstname":"Koko","lastname":"Doe","address":{"city":"City Z","state":"State Y"}}]
+```
+
+Notes:
+
+1. We got TLS for free. No setup required
+2. The 8000 port was mapped to 443 for us
