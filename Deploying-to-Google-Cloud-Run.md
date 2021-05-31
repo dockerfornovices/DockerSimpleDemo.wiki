@@ -108,6 +108,11 @@ and we should see something like
 ```
 [{"ID":"1","Firstname":"John","lastname":"Doe","address":{"city":"City X","state":"State X"}},{"ID":"2","Firstname":"Koko","lastname":"Doe","address":{"city":"City Z","state":"State Y"}}]
 ```
+## Tidy Up
+
+```
+gcloud run services delete --platform=managed --region=us-central1 demo-server
+```
 
 Notes:
 
