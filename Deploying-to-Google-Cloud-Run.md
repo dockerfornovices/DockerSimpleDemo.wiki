@@ -87,17 +87,16 @@ Note.This also creates a new Cloud run service if required
 gcloud run deploy  --image=gcr.io/${GCP_PROJECT_ID}/demo-server --port 8000 --platform=managed --region=us-central1 --allow-unauthenticated demo-server
 ```
 
-NOTE: Substitute your own project ID in the appropriate place.
+This will print the service URL.
 
-Things of note:
+NOTE:
 
-1. We must specify a region in which to run the container. `us-central1` is good choice for testing
-2. The `--port` option tells Cloud run expose that internal port as 443
-3. The service can be accessed by anyone on the internet (`--allow-unauthenticated`)
+1. Substitute your own project ID in the appropriate place.
+2. We must specify a region in which to run the container. `us-central1` is good choice for testing
+3. The `--port` option tells Cloud run expose that internal port as 443
+4. The service can be accessed by anyone on the internet (`--allow-unauthenticated`)
 
 More information at https://cloud.google.com/sdk/gcloud/reference/run/deploy
-
-This will print the service URL.
 
 ## Test
 
