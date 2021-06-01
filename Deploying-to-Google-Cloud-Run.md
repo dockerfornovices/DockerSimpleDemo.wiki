@@ -8,7 +8,8 @@ and [Google](https://cloud.google.com/run) provide products
 to make it much easier to deploy containers for various values of scale.
 
 This module briefly shows how this type of platform works.
-We are going to take some of the code we used in a previous example (FileSetA)
+We are going to take some of the code we used in a previous example
+([FileSetA](https://github.com/dockerfornovices/DockerSimpleDemo/tree/main/FileSetA))
 and deploy it to the cloud using Google Cloud Run.
 
 Running on Google Cloud Run provides the following benefits
