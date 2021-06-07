@@ -4,7 +4,7 @@
 
 # Docker Workbook
 
-Publication Date: 18-Apr-2021
+Publication Date: 08-Jun-2021
 
 You can find up to date versions of this workbook and supporting
 material at https://github.com/dockerfornovices/DockerSimpleDemo
@@ -1068,6 +1068,8 @@ Docker docs linked above.
 This example provides a local developer easy access to a simple
 [MongoDB](https://www.mongodb.com/) development environment. It uses
 three three images:
+
+![Three containers for development](../images/compose-example.png)
 
 1.  A MongoDB database server, created by the MongoDB team on Docker
     Hub, with persistent storage provided through a named volume.

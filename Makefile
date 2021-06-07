@@ -1,6 +1,11 @@
 PROJECT:=WorkBook
-CURRENT_BRANCH=lca2019
+CURRENT_BRANCH=master
 IMAGE_DIR := images
+
+PLANTUML_IMAGES := ${patsubst %.plantuml, %.png, ${wildcard $(IMAGE_DIR)/*.plantuml}}
+
+${info PLANTUML_IMAGES = $(PLANTUML_IMAGES)}
+
 WIKI_URL := https://github.com/alecthegeek/DockerSimpleDemo/wiki
 
 
@@ -39,8 +44,6 @@ publish: wiki
 workbook/WorkBook.md: workbook/WorkBook.pmd
 workbook/WorkBook.pmd: workbook/WorkBook.m4
 
-
-
 publish:
 	git commit -m "About to publish"
 	git push
@@ -52,7 +55,11 @@ clean:
 %.pmd: %.m4 $(THISMAKEFILE)
 	m4 -P $< > $@
 
-workbook/$(PROJECT).pmd: workbook/$(PROJECT).m4
+workbook/$(PROJECT).pmd: workbook/$(PROJECT).m4 $(PLANTUML_IMAGES)
+
+$(IMAGE_DIR)/%.png : $(IMAGE_DIR)/%.plantuml
+	docker container run -it --rm --mount type=bind,src=${PWD},target=/work registry.gitlab.com/alecthegeek/plantuml:latest $<
+
 
 wc: workbook/$(PROJECT).md
 	@echo Word count: $$(pandoc $(PANDOC_FLAGS) -t plain  $< | wc -w)

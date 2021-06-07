@@ -1,0 +1,35 @@
+@startuml
+
+cloud mongo_net as "mongo-net" {
+database db_data as "db-data"
+component  mongo  as "Mongo DB server" #ffffff
+
+db_data -down- mongo : volume mount
+
+component  python {
+    folder development as "/development"
+}
+
+component shell {
+    folder db_development as "/development"
+}
+
+
+}
+
+folder src as "./src"
+
+development -down- src : bind mount
+mongo -down- python
+mongo -down- shell
+
+actor developer
+python -down- developer : tty
+
+shell -down-developer : tty
+
+folder db_scripts as "./db-scripts"
+db_development -down- db_scripts : bin mount
+
+
+@enduml
