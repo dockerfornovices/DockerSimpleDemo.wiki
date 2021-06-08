@@ -550,9 +550,11 @@ execute that inside the SQLite command processor instead.
         docc run --rm -it dockerfornovices/sqlite:0.1 'create table t1  (c1 varchar(20));'
     
     2.  Insert some
-            data
-        
-            docc run --rm -it dockerfornovices/sqlite:0.1 $'insert into t1 values (\'hello\');'
+        data
+    
+    <!-- end list -->
+    
+        docc run --rm -it dockerfornovices/sqlite:0.1 $'insert into t1 values (\'hello\');'
     
     **Oops**
     
