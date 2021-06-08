@@ -13,7 +13,7 @@ at https://github.com/dockerfornovices/DockerSimpleDemo
 A copy of this workbook is also available on Google Drive.
 Feel free to make a copy and add your own notes.
 
-https://docs.google.com/document/d/1ieqj0dVQIq-WZGjHD1O5dJLbvpmJtuICRLK1ux1OQ9s/edit?usp=sharing
+https://docs.google.com/document/d/1XuFCz93ckeMsrcuiqxYZqMvr1O0OEC6qHyHCM8nwJu4/edit?usp=sharing
 
 All of the Docker images used in this workbook have been designed to be as small as possible
 so that they will be useful on congested or slow networks.
@@ -67,7 +67,7 @@ the version tag should always be present.
 
 * The tag `latest` is not guaranteed to be the latest version. It's just the default tag,
 and by convention it is usually the latest production version of a container image.
-But this is not a guarantee and you should check that latest really is the correct version for
+But this is not a guarantee and you should check that the latest really is the correct version for
 your purposes, or specify a different tag.
 
 * In order to save people typing effort when doing these tasks we will
@@ -121,9 +121,9 @@ For instance get a list of every process running in the container with
 Type `exit` to stop the container and then type `docker container rm myAlpine` to remove the container.
 
 Note: Many Linux images for Docker, by default, do not contain the usual full featured shell program
-you a are probably used to
+you are probably used to
 (for example Bash or Zsh).
-Instead a smaller programs such as [[Dash]](https://wiki.archlinux.org/index.php/Dash)
+Instead a smaller program such as [[Dash]](https://wiki.archlinux.org/index.php/Dash)
 or [[BusyBox]](https://busybox.net/about.html) is installed. For many environments this should not be a problem,
 but be aware that your favourite advanced shell features may not the available "out of the box". You can always
 build an image with your favourite tools installed -- more in building images later.
@@ -198,6 +198,25 @@ alias doci="docker image"
 alias docc="docker container"
 ```
 
+In PowerShell you can create functions
+
+```
+Function docc {&"docker.exe" container $Args}
+Function doci {&"docker.exe" image $Args}
+```
+
+**PowerShell Notes**
+
+1. When using these functions it's important to quote any docker arguments that contain commas "`,`".
+   This stops PowerShell from turning them into an array. For example:
+
+   ```
+   docc run --mount "type=bind,source=$PWD\FileSetB,destination=/code" --rm -it  ...
+   ```
+
+2. These examples were rested using [[PowerShell 7.x]](https://devblogs.microsoft.com/powershell/announcing-powershell-7-0/)
+
+
 *__The rest of these examples assume you have created these aliases.__*
 
 [##] Basic container life cycle
@@ -210,6 +229,7 @@ alias docc="docker container"
     ```
     docc rm -f myApline
     ```
+
     Note: Use the `-f` option with care.
 
 * Let's see what's running
@@ -220,42 +240,41 @@ alias docc="docker container"
     
     should be an empty list (more on the `-a` option in a minute)
 
-* Start a container with
+*  Start a container with
 
-    ```
-    docc run -d --name myAlpine alpine /bin/sh -c 'while echo $(( i += 1)) ; do sleep 5 ; done'
-    ```
-    This image will keep running in detached mode, printing out integers to stdout every five seconds.
-    You can verify this by looking at the container log with the command
+   ```
+   docc run -d --name myAlpine alpine /bin/sh -c 'while echo $(( i += 1)) ; do sleep 5 ; done'
+   ```
+   This image will keep running in detached mode, printing out integers to stdout every five seconds.
+   You can verify this by looking at the container log with the command
 
-    ```
-    docc logs --follow myAlpine
-    ```
+   ```
+   docc logs --follow myAlpine
+   ```
 
-    Hit `ctrl-C` when you get bored to exit the log display.
+   Hit `ctrl-C` when you get bored to exit the log display.
 
 
 What is the state of the container?
 
-* Run the commands
+*  Run the commands
 
-    ```
-    docc inspect --format {{.State.Status}} myAlpine
-    docc ls
-    ```
+   ```
+   docc inspect --format '{{.State.Status}}' myAlpine
+   docc ls
+   ```
 
-In both cases the state should be `run`
-
+In both cases the state should be `running` or `up`
 
 [###] m4_ExNumber.  Exited state
 
 * Stop the container with
 
-    ```
-    docc stop myAlpine
-    ```
+   ```
+   docc stop myAlpine
+   ```
 
-    May take a few seconds...
+   This may take a few seconds...
 
 
 * What is the state? Run the two commands (`inspect` and `ls`) we ran previously. We get different results
@@ -322,7 +341,6 @@ Now let's really get rid of the container
 ```
 docc rm -f myAlpine
 ```
-
 
 Now `docc ls -a` and `docc inspect myAlpine` show the container really has gone.
 __This includes any changes the container made to the file system__,
@@ -541,15 +559,15 @@ but if a string is supplied it will execute that inside the SQLite command proce
 
     a. Create a table
 
-        ```
-        docc run --rm -it dockerfornovices/sqlite:0.1 $'create table t1  (c1 varchar(20));'
-        ```
+      ```
+      docc run --rm -it dockerfornovices/sqlite:0.1 "create table t1  (c1 varchar(20));"
+      ```
 
     b. Insert some data
 
-        ```
-        docc run --rm -it dockerfornovices/sqlite:0.1 $'insert into t1 values (\'hello\');'
-        ```
+      ```
+      docc run --rm -it dockerfornovices/sqlite:0.1 "insert into t1 values ('hello');"
+      ```
 
     **Oops**
 
@@ -561,43 +579,41 @@ but if a string is supplied it will execute that inside the SQLite command proce
 
 2. Let's check to make sure we don't have the named db-demo volume hanging around already
 
-    ```
-    docker volume ls
-    ```
+   ```
+   docker volume ls
+   ```
     
-    We can use the `docker volume rm db-demo` command to remove if needed.
+   We can use the `docker volume rm db-demo` command to remove if needed.
 
-    DANGER: If you want to remove every volume on your machine try `docker volume rm $(docker volume ls -q)`
+   DANGER: If you want to remove every volume on your machine try `docker volume rm $(docker volume ls -q)`
 
 3. Run the image three times (so a different container each time) and access our database stored on a persistent volume.
 
    ```
-   docc run --rm -it --mount type=volume,source=db-demo,target=/data dockerfornovices/sqlite:0.1 $'create table t1  (c1 varchar(20));'
+   docc run --rm -it --mount "type=volume,source=db-demo,target=/data" dockerfornovices/sqlite:0.1 "create table t1  (c1 varchar(20));"
    ```
 
    ```
-   docc run --rm -it --mount type=volume,source=db-demo,target=/data dockerfornovices/sqlite:0.1 $'insert into t1 values (\'hello\');'
+   docc run --rm -it --mount "type=volume,source=db-demo,target=/data" dockerfornovices/sqlite:0.1 "insert into t1 values ('hello');"
    ```
 
    ```
-   docc run --rm -it --mount type=volume,source=db-demo,target=/data dockerfornovices/sqlite:0.1 $'select * from t1;'
+   docc run --rm -it --mount "type=volume,source=db-demo,target=/data" dockerfornovices/sqlite:0.1 "select * from t1;"
    ```
-
-   (Note: the `$'...'` is fancy Bash quoting so that the "`'`" single quote character can be passed through to the SQL processor)
 
 4. And we can see our new volume `db-demo` with
 
-    ```
-    docker volume ls
-    ```
+   ```
+   docker volume ls
+   ```
     
-    and
+   and
 
-    ```
-    docker volume inspect db-demo
-    ```
+   ```
+   docker volume inspect db-demo
+   ```
 
-    (Use the `docker volume rm db-demo` command to remove when finished)
+   (Use the `docker volume rm db-demo` command to remove when finished)
 
 For you convenience after the workshop the Dockerfile used to build the image used in this task is
 located in the directory `FileSetC`.

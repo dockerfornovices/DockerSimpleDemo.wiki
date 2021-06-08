@@ -29,7 +29,7 @@ We assume you already have an account with Google, for example you use GMail.
 3. Make a note of the project ID (e.g. `project-cloudrun-314707`). For the examples below to work run the command
 
    ```
-   GCP_PROJECT_ID=project-cloudrun-314707
+   GCP_PROJECT_ID="project-cloudrun-314707"
    ```
 
    NOTE: Substitute your own project ID in the appropriate place.
@@ -47,10 +47,21 @@ use a Docker [image](https://cloud.google.com/sdk/docs/downloads-docker) instead
 Set up an alias for the `gcloud` command that runs via Docker
 
 ```
-alias gcloud="docker run --workdir=/home/cloudsdk/work --user cloudsdk:cloudsdk \
---mount type=bind,source=$PWD,target=/home/cloudsdk/work \
---mount type=volume,source=gcloud_config,target=/home/cloudsdk/.config \
---rm -ti gcr.io/google.com/cloudsdktool/cloud-sdk:slim gcloud"
+alias gcloud='docker run --workdir=/tmp/work --user cloudsdk:cloudsdk \
+-e CLOUDSDK_CONFIG=/home/cloudsdk \
+--mount "type=volume,source=gcloud-config,target=/home/cloudsdk" \
+--mount "type=bind,source=$PWD,target=/tmp/work" \
+--rm -it gcr.io/google.com/cloudsdktool/cloud-sdk:slim gcloud'
+```
+
+In PowerShell use a function
+
+```
+Function gcloud {docker run --workdir=/tmp/work --user cloudsdk:cloudsdk `
+-e CLOUDSDK_CONFIG=/home/cloudsdk `
+--mount "type=volume,source=gcloud-config,target=/home/cloudsdk" `
+--mount "type=bind,source=$PWD,target=/tmp/work" `
+--rm -it gcr.io/google.com/cloudsdktool/cloud-sdk:slim gcloud $Args}
 ```
 
 ## Authenticate the SDK with your account credentials
@@ -73,7 +84,6 @@ gcloud services enable cloudapis.googleapis.com cloudbuild.googleapis.com
 ## Build your image on the Google Cloud
 
 ```
-
 gcloud builds submit FileSetA --tag gcr.io/${GCP_PROJECT_ID}/demo-server
 ```
 
@@ -85,7 +95,7 @@ NOTE: Substitute your own project ID in the appropriate place.
 Note.This also creates a new Cloud run service if required
 
 ```
-gcloud run deploy  --image=gcr.io/${GCP_PROJECT_ID}/demo-server --port 8000 --platform=managed --region=us-central1 --allow-unauthenticated demo-server
+gcloud run deploy --image=gcr.io/${GCP_PROJECT_ID}/demo-server --port 8000 --platform=managed --region=us-central1 --allow-unauthenticated demo-server
 ```
 
 This will print the service URL.
