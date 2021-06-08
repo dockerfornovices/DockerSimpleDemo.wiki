@@ -45,7 +45,7 @@ Keep user credentials in an external credentials store https://docs.docker.com/e
 
 Docker Volumes: https://docs.docker.com/storage/volumes/
 
-[5 Patterns for Success for Application Transformation](https://dockercon.docker.com/watch/w1gCK5PSt3JuGBLLELH9WG) Some good tips on running legacy applications in Docker
+[5 Patterns for Success for Application Transformation](https://www.conferencecast.tv/talk-14804) Some good tips on running legacy applications in Docker
 
 More Conceptual information
 
