@@ -13,7 +13,7 @@ A copy of this workbook is also available on Google Drive. Feel free to
 make a copy and add your own
 notes.
 
-https://docs.google.com/document/d/1ieqj0dVQIq-WZGjHD1O5dJLbvpmJtuICRLK1ux1OQ9s/edit?usp=sharing
+https://drive.google.com/file/d/1ghzMDb\_nb8WCBdPeGunTU2TYhDomVKXW/view?usp=sharing
 
 All of the Docker images used in this workbook have been designed to be
 as small as possible so that they will be useful on congested or slow
@@ -73,8 +73,8 @@ Notes:
   - The tag `latest` is not guaranteed to be the latest version. It’s
     just the default tag, and by convention it is usually the latest
     production version of a container image. But this is not a guarantee
-    and you should check that latest really is the correct version for
-    your purposes, or specify a different tag.
+    and you should check that the latest really is the correct version
+    for your purposes, or specify a different tag.
 
   - In order to save people typing effort when doing these tasks we will
     often omit the tag and assume the default latest. That also means
@@ -123,8 +123,8 @@ Type `exit` to stop the container and then type `docker container rm
 myAlpine` to remove the container.
 
 Note: Many Linux images for Docker, by default, do not contain the usual
-full featured shell program you a are probably used to (for example Bash
-or Zsh). Instead a smaller programs such as
+full featured shell program you are probably used to (for example Bash
+or Zsh). Instead a smaller program such as
 [Dash](https://wiki.archlinux.org/index.php/Dash) or
 [BusyBox](https://busybox.net/about.html) is installed. For many
 environments this should not be a problem, but be aware that your
@@ -190,6 +190,20 @@ It’s tedious to keep typing `docker container ...` and `docker image
 
     alias doci="docker image"
     alias docc="docker container"
+
+In PowerShell you can create functions
+
+    Function docc {&"docker.exe" container $Args}
+    Function doci {&"docker.exe" image $Args}
+
+**PowerShell Note**
+
+When using these functions it’s important to quote any docker arguments
+that contain commas “`,`”. This stops PowerShell from turning them into
+an array. For
+    example:
+
+    docc run --mount "type=bind,source=$PWD/FileSetB,destination=/code" --rm -it  ...
 
 ***The rest of these examples assume you have created these aliases.***
 
@@ -1069,7 +1083,7 @@ This example provides a local developer easy access to a simple
 [MongoDB](https://www.mongodb.com/) development environment. It uses
 three three images:
 
-![Three containers for development](./images/compose-example.png)
+![Three containers for development](../images/compose-example.png)
 
 1.  A MongoDB database server, created by the MongoDB team on Docker
     Hub, with persistent storage provided through a named volume.
