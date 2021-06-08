@@ -196,14 +196,17 @@ In PowerShell you can create functions
     Function docc {&"docker.exe" container $Args}
     Function doci {&"docker.exe" image $Args}
 
-**PowerShell Note**
+**PowerShell Notes**
 
-When using these functions it’s important to quote any docker arguments
-that contain commas “`,`”. This stops PowerShell from turning them into
-an array. For
-    example:
+1.  When using these functions it’s important to quote any docker
+    arguments that contain commas “`,`”. This stops PowerShell from
+    turning them into an array. For
+        example:
+    
+        docc run --mount "type=bind,source=$PWD\FileSetB,destination=/code" --rm -it  ...
 
-    docc run --mount "type=bind,source=$PWD/FileSetB,destination=/code" --rm -it  ...
+2.  These examples were rested using
+    [PowerShell 7.x](https://devblogs.microsoft.com/powershell/announcing-powershell-7-0/)
 
 ***The rest of these examples assume you have created these aliases.***
 
@@ -243,7 +246,7 @@ What is the state of the container?
         docc inspect --format '{{.State.Status}}' myAlpine
         docc ls
 
-In both cases the state should be `run`
+In both cases the state should be `running` or `up`
 
 ### Task 6. Exited state
 
@@ -251,7 +254,7 @@ In both cases the state should be `run`
     
         docc stop myAlpine
     
-    May take a few seconds…
+    This may take a few seconds…
 
   - What is the state? Run the two commands (`inspect` and `ls`) we ran
     previously. We get different results
@@ -541,20 +544,14 @@ execute that inside the SQLite command processor instead.
     
     <!-- end list -->
     
-        docc run --rm -it dockerfornovices/sqlite:0.1 $'create table t1  (c1 varchar(20));'
-    
-    **NOTE FOR POWERSHELL**. In these example commands omit the `$`
-    character.
-        e.g.
-    
-        docc run --rm -it dockerfornovices/sqlite:0.1 'create table t1  (c1 varchar(20));'
+        docc run --rm -it dockerfornovices/sqlite:0.1 "create table t1  (c1 varchar(20));"
     
     2.  Insert some
         data
     
     <!-- end list -->
     
-        docc run --rm -it dockerfornovices/sqlite:0.1 $'insert into t1 values (\'hello\');'
+        docc run --rm -it dockerfornovices/sqlite:0.1 "insert into t1 values ('hello');"
     
     **Oops**
     
@@ -580,14 +577,11 @@ execute that inside the SQLite command processor instead.
     access our database stored on a persistent
         volume.
     
-        docc run --rm -it --mount type=volume,source=db-demo,target=/data dockerfornovices/sqlite:0.1 $'create table t1  (c1 varchar(20));'
+        docc run --rm -it --mount "type=volume,source=db-demo,target=/data" dockerfornovices/sqlite:0.1 "create table t1  (c1 varchar(20));"
     
-        docc run --rm -it --mount type=volume,source=db-demo,target=/data dockerfornovices/sqlite:0.1 $'insert into t1 values (\'hello\');'
+        docc run --rm -it --mount "type=volume,source=db-demo,target=/data" dockerfornovices/sqlite:0.1 "insert into t1 values ('hello');"
     
-        docc run --rm -it --mount type=volume,source=db-demo,target=/data dockerfornovices/sqlite:0.1 $'select * from t1;'
-    
-    (Note: the `$'...'` is fancy Bash quoting so that the “`'`” single
-    quote character can be passed through to the SQL processor)
+        docc run --rm -it --mount "type=volume,source=db-demo,target=/data" dockerfornovices/sqlite:0.1 "select * from t1;"
 
 4.  And we can see our new volume `db-demo` with
     
