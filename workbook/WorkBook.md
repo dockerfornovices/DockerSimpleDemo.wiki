@@ -537,18 +537,17 @@ execute that inside the SQLite command processor instead.
 1.  First let’s just confirm what happens when we don’t use volumes
     
     1.  Create a
-            table
-        
-            docc run --rm -it dockerfornovices/sqlite:0.1 $'create table t1  (c1 varchar(20));'
+        table
+    
+    <!-- end list -->
+    
+        docc run --rm -it dockerfornovices/sqlite:0.1 $'create table t1  (c1 varchar(20));'
     
     **NOTE FOR POWERSHELL**. In these example commands omit the `$`
-    character. e.g.
+    character.
+        e.g.
     
-    ```` 
-     ```
-     docc run --rm -it dockerfornovices/sqlite:0.1 'create table t1  (c1 varchar(20));'
-     ```
-    ````
+        docc run --rm -it dockerfornovices/sqlite:0.1 'create table t1  (c1 varchar(20));'
     
     2.  Insert some
             data
