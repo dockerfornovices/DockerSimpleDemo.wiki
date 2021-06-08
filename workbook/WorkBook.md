@@ -13,7 +13,7 @@ A copy of this workbook is also available on Google Drive. Feel free to
 make a copy and add your own
 notes.
 
-https://drive.google.com/file/d/1ghzMDb\_nb8WCBdPeGunTU2TYhDomVKXW/view?usp=sharing
+https://docs.google.com/document/d/1XuFCz93ckeMsrcuiqxYZqMvr1O0OEC6qHyHCM8nwJu4/edit?usp=sharing
 
 All of the Docker images used in this workbook have been designed to be
 as small as possible so that they will be useful on congested or slow
