@@ -4,7 +4,7 @@
 
 # Docker Workbook
 
-Publication Date: 08-Jun-2021
+Publication Date: 09-Jun-2021
 
 You can find up to date versions of this workbook and supporting
 material at https://github.com/dockerfornovices/DockerSimpleDemo
@@ -240,7 +240,7 @@ What is the state of the container?
 
   - Run the commands
     
-        docc inspect --format {{.State.Status}} myAlpine
+        docc inspect --format '{{.State.Status}}' myAlpine
         docc ls
 
 In both cases the state should be `run`
@@ -540,6 +540,15 @@ execute that inside the SQLite command processor instead.
             table
         
             docc run --rm -it dockerfornovices/sqlite:0.1 $'create table t1  (c1 varchar(20));'
+    
+    **NOTE FOR POWERSHELL**. In these example commands omit the `$`
+    character. e.g.
+    
+    ```` 
+     ```
+     docc run --rm -it dockerfornovices/sqlite:0.1 'create table t1  (c1 varchar(20));'
+     ```
+    ````
     
     2.  Insert some
             data
