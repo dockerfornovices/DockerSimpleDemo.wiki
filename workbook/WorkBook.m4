@@ -13,7 +13,7 @@ at https://github.com/dockerfornovices/DockerSimpleDemo
 A copy of this workbook is also available on Google Drive.
 Feel free to make a copy and add your own notes.
 
-https://docs.google.com/document/d/1XuFCz93ckeMsrcuiqxYZqMvr1O0OEC6qHyHCM8nwJu4/edit?usp=sharing
+https://drive.google.com/file/d/1LzB3hn4OecuNX0cJWKQ0nxKwkSxWOdJL/view?usp=sharing
 
 All of the Docker images used in this workbook have been designed to be as small as possible
 so that they will be useful on congested or slow networks.
@@ -425,7 +425,7 @@ Note that the Dockerfile for this image uses the
 [[`EXPOSE`]](https://github.com/dockerfornovices/DockerSimpleDemo/blob/master/FileSetA/Dockerfile#L21)
 instruction for port 8000
 
-[####] m4_ExNumberNoBump.1. Check health of a container.
+[####] m4_ExNumberNoBump.1. Check the health of a container.
 
 Extra Bonus -- skip on 1st reading.
 
@@ -438,7 +438,7 @@ to substantially reduce the final image size
 
 2. A [[HEALTHCHECK]](https://docs.docker.com/engine/reference/builder/#healthcheck) command in the
 [[Dockerfile]](https://github.com/dockerfornovices/DockerSimpleDemo/blob/master/FileSetA/Dockerfile#L23)
-to create a container health check. You can see the current health
+to create a container healthcheck. You can see the current health
 of the container with the `inspect` command. For instance
 
 ```
