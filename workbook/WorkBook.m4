@@ -1076,7 +1076,7 @@ demonstration might be useful. For more details refer to the Docker docs linked 
 This example provides a local developer easy access to a simple [[MongoDB]](https://www.mongodb.com/) development
 environment. It uses three three images:
 
-![[Three containers for development]](../images/compose-example.png)
+![[Three containers for development]](wiki/images/compose-example.png)
 
 1. A MongoDB database server, created by the MongoDB team on Docker Hub, with persistent storage provided through a named volume.
 
