@@ -2,4 +2,5 @@ token.json
 credentials.json
 WorkBook.docx
 WorkBook.pmd
+node_modules/
 .~*
