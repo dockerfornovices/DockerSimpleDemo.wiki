@@ -35,18 +35,17 @@ endif
 
 THISMAKEFILE := $(lastword $(MAKEFILE_LIST))
 
-all: pdf html md
+all: pdf html md docx
 
 word: workbook/$(PROJECT).docx  $(THISMAKEFILE)
 wiki: workbook/$(PROJECT).md workbook/_Sidebar.md
-publish: wiki
+publish: wiki docx
+	git commit -m "About to publish"
+	git push
+	cp workbook/$(PROJECT).docx $(HOME)/windows-home/personal/G-Drive/DockerSimpleDemo/
 
 workbook/WorkBook.md: workbook/WorkBook.pmd
 workbook/WorkBook.pmd: workbook/WorkBook.m4
-
-publish:
-	git commit -m "About to publish"
-	git push
 
 clean:
 	@-rm -vf workbook/PROJECT).{pdf,html,pmd,docx} article/$(PROJECT).md images/toolsInUse2PDF.png images/toolsInUse2GitHub.png
