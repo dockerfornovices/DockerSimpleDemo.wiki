@@ -13,8 +13,8 @@ PANDOC_FLAGS := --number-sections --standalone -f markdown+startnum+smart+yaml_m
 PANDOC_MD_FLAGS := $(PANDOC_FLAGS) -t gfm --template=_template.markdown
 DOCUMENTCLASS := article
 PANDOC_PDF_FLAGS := $(PANDOC_FLAGS) -V documentclass=$(DOCUMENTCLASS) --toc --resource-path=$(IMAGE_DIR)
-PANDOC_WORD_FLAGS := $(PANDOC_FLAGS) -V documentclass=$(DOCUMENTCLASS) --resource-path=$(IMAGE_DIR)  --reference-doc=custom-reference.docx --toc
-PANDOC_WORD_FLAGS := $(PANDOC_FLAGS) -V documentclass=$(DOCUMENTCLASS) --resource-path=$(IMAGE_DIR) --toc
+# PANDOC_WORD_FLAGS := $(PANDOC_FLAGS) -V documentclass=$(DOCUMENTCLASS) --resource-path=$(IMAGE_DIR)  --reference-doc=custom-reference.docx --toc
+PANDOC_WORD_FLAGS := $(PANDOC_FLAGS) -V documentclass=$(DOCUMENTCLASS) --resource-path=.:$(IMAGE_DIR) --toc
 
 
 .SUFFIXES:
@@ -82,7 +82,6 @@ workbook/$(PROJECT).pdf: workbook/$(PROJECT).pmd $(THISMAKEFILE)
 
 # Create a GitHub markdown file by running Pandoc
 workbook/$(PROJECT).md: workbook/$(PROJECT).pmd $(THISMAKEFILE)
-	# Fix the image links
 	pandoc $(PANDOC_MD_FLAGS) -o $@ $<
 	git add $@
 
