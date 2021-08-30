@@ -4,7 +4,7 @@
 
 # Docker Workbook
 
-Publication Date: 09-Jun-2021
+Publication Date: 30-Aug-2021
 
 You can find up to date versions of this workbook and supporting
 material at https://github.com/dockerfornovices/DockerSimpleDemo
@@ -289,7 +289,7 @@ again. This leads to a couple of observations
 
 Now switch to second terminal and see the state of the container now
 
-    docc inspect --format {{.State.Status}} myAlpine
+    docc inspect --format "{{.State.Status}}" myAlpine
 
 NOTE: Don’t confuse the `start` command and the `restart` command
 
