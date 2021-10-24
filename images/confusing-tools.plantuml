@@ -1,0 +1,35 @@
+@startuml
+
+file textContent
+file diagramDescriptions
+file codeExamples
+file APISpecifications
+file spellingDictionary
+file images
+file buildScripts
+file toolConfig
+
+node  projectTools [
+    static site generators
+    image rederers
+    text proccessors
+    API Spec render engine
+    build tool
+    spell checker
+    <b>...
+]
+
+collections rendoredOutput
+
+toolConfig --> projectTools
+textContent  --> projectTools
+diagramDescriptions  --> projectTools
+APISpecifications --> projectTools
+codeExamples  --> projectTools
+spellingDictionary  --> projectTools
+images  --> projectTools
+buildScripts  --> projectTools
+
+projectTools --> rendoredOutput
+
+@enduml
