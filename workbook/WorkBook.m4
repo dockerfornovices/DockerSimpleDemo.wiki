@@ -143,7 +143,7 @@ your needs and you want to use Debian (for example) then consider using a `*slim
     docker image rm -f alpine:latest
     ```
     
-   (the `-f` forces the image to be removed, which means any related containers are shut down first if needed,
+   (the `-f` **f**orces the image to be removed, which means any related containers are shut down first if needed,
    use with care)
 
 * Now try and run the image again
@@ -214,7 +214,7 @@ Function doci {&"docker.exe" image $Args}
    docc run --mount "type=bind,source=$PWD\FileSetB,destination=/code" --rm -it  ...
    ```
 
-2. These examples were rested using [[PowerShell 7.x]](https://devblogs.microsoft.com/powershell/announcing-powershell-7-0/)
+2. These examples were tested using [[PowerShell 7.x]](https://devblogs.microsoft.com/powershell/announcing-powershell-7-0/)
 
 
 *__The rest of these examples assume you have created these aliases.__*
@@ -230,7 +230,7 @@ Function doci {&"docker.exe" image $Args}
     docc rm -f myApline
     ```
 
-    Note: Use the `-f` option with care.
+    Note: Use the `-f` (force) option with care because it also shuts down any related containers that might be running (or stopped).
 
 * Let's see what's running
 
@@ -245,6 +245,7 @@ Function doci {&"docker.exe" image $Args}
    ```
    docc run -d --name myAlpine alpine /bin/sh -c 'while echo $(( i += 1)) ; do sleep 5 ; done'
    ```
+   
    This image will keep running in detached mode, printing out integers to stdout every five seconds.
    You can verify this by looking at the container log with the command
 
