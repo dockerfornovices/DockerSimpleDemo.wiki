@@ -1,40 +1,99 @@
-TIP: If you can't follow the workstation instructions you can run Docker on the Google Cloud Platform (GCP),
-see below.
+# Workstation Install
 
-## Workstation install
+You can either use Rancher Desktop or Docker Desktop as you prefer, but install only one to avoid confusion.
+You should review the licensing requirements for Docker Desktop first.
+If you are not sure then I recommend using Rancher Desktop.
+### macOS
 
-Install Docker Community Edition on your workstation by following the following guides for your operating system:
+*Note*: Works on both Intel and Apple silicon
+#### Rancher Desktop
 
-* Linux: Install Docker CE for your Linux distribution by either
-    * Using the
-[convenience script](https://docs.docker.com/install/linux/docker-ce/debian/#install-using-the-convenience-script)
+* Use [Homebrew](https://brew.sh/) -- `brew install --cask rancher && brew install docker-completion`.
 
-    or
+    OR
 
-    * Grab a package from https://store.docker.com/search?offering=community&operating_system=linux&q=&type=edition (NOTE: don't use default Docker packages from your Linux package repository)
+* Follow the instructions on the [website](https://docs.rancherdesktop.io/getting-started/installation#macos)
 
-* macOS: Install Docker for Mac from https://store.docker.com/editions/community/docker-ce-desktop-mac or use `brew cask install docker && brew install docker-completion`.
+    Once Rancher is installed (you may need to log out and back in), run the following commands
 
-    Special note for Homebrew users: after brew has finished open the application
+    ```sh
+    rdctl set --container-engine.name=moby  # Set Moby as the default
+    rdctl set --kubernetes.enabled=false    # Reduce resource use by disabling K8
+    rdctl set --application.admin-access=true # Stop the prompt admin access
+    ```
+
+#### Docker Desktop
+
+* Use [Homebrew](https://brew.sh/) -- `brew install --cask docker && brew install docker-completion`.  
+  *Note*: after `brew`  has finished open the application
     `/Applications/Docker.app` to start the Docker deamon
     (creating a Docker account is optional).
 
-* Windows 10 Pro/Enterprise (64 bit)  or Windows 10 (64 bit) Home edition with WSL 2 installed: Install Docker for Windows from https://store.docker.com/editions/community/docker-ce-desktop-windows
+  OR
 
-    Note for Windows users: Set to "Linux Containers" in system tray icon
+* Follow the instructions on the [website](https://docs.docker.com/desktop/install/mac-install/)
 
-Helpful videos here https://www.bretfisher.com/installdocker/
+### Modern MS Windows
 
-If you have problems before the workshop ping me on twitter as @alecthegeek, at least one day before the workshop please.
+#### Rancher Desktop
 
-These setup instruction adapted from https://velocityconf18.bretfisher.com/intro-fullday.yml.html#2. More details from https://velocityconf18.bretfisher.com/intro-fullday.yml.html#18.
+For supported Windows versions and requirements see [here](https://docs.rancherdesktop.io/getting-started/installation/#requirements-1)
+
+* Install via [Winget](https://learn.microsoft.com/en-us/windows/package-manager/winget/) at the Powershell prompt -- `winget install -e --id suse.RancherDesktop` (recommended)
+
+  OR
+
+* Install via [Chocolaty](https://chocolatey.org/) at the PowerShell prompt -- `choco install rancher-desktop`
+
+  OR
+
+* Follow the instructions on the [website](https://docs.rancherdesktop.io/getting-started/installation#windows)
+
+Once Rancher is installed (you may need to log out and back in), run the following commands
+
+```sh
+rdctl set --container-engine.name=moby  # Set Moby as the default
+rdctl set --kubernetes.enabled=false    # Reduce resource use by disabling K8
+rdctl set --application.admin-access=true # Stop the prompt admin access
+```
+
+#### Docker Desktop
+
+For supported Windows versions and requirements see [here](https://docs.docker.com/desktop/install/windows-install/#system-requirements))
+
+* Install via [Winget](https://learn.microsoft.com/en-us/windows/package-manager/winget/) at the Powershell prompt -- `winget install -e --id Docker.DockerDesktop` (recommended)
+
+  OR
+
+* Install via [Chocolaty](https://chocolatey.org/) at the PowerShell prompt -- `choco install docker-desktop`
+
+  OR
+
+* Follow the instructions on the [website](https://docs.docker.com/desktop/install/windows-install/)
+  
+### Linux
+
+Linux does not require the full Desktop product to be installed. For this reason is is recommended ti install Docker Engine Using the
+[convenience script](https://docs.docker.com/install/linux/docker-ce/debian/#install-using-the-convenience-script).
+
+*Notes*:
+
+1. Docker Engine does not have the same licensing restrictions as Docker Desktop.
+2. Remember to set up the [correct group membership](https://docs.docker.com/engine/install/linux-postinstall/) to avoid using `sudo`.
+
+
 
 Thanks to @bretfisher and @jpetazzo for writing these setup instructions and saving me a lot of time.
 
 ## Google Cloud Platform
 
-Docker and Git are supplied be default in the GCP Cloud Shell,
-no need to run a dedicated cloud virtual machine for this workshop.
+If you do not have access to a shell prompt on your machine (for example because you are using a tablet)
+then it's possible to run the workshop exercices in a cloud shell.
+
+For example
+Docker Engine and Git are supplied be default in the GCP Cloud Shell,
+and no need to run a dedicated cloud virtual machine for this workshop.
+
 You will need to login to the GCP Console at https://console.cloud.google.com and then follow the instructions
 at https://cloud.google.com/shell/docs/starting-cloud-shell
 
@@ -44,7 +103,7 @@ From the command prompt run the following commands
 
 * `docker version`
 
-__Note: This command need to an active network connection to connect to the Docker registry__
+__Note: The following command need to an active network connection to connect to the Docker registry__
 
 * `docker run hello-world`
 
@@ -52,6 +111,12 @@ If you get errors ask your partner or the workshop facilitators for help
 
 # Get the Workshop files
 
-```
-git clone https://github.com/dockerfornovices/DockerSimpleDemo
-```
+* If you have git installed then you can run the command
+
+    ```sh
+    git clone https://github.com/dockerfornovices/DockerSimpleDemo
+    ```
+
+    OR
+
+* Download a file archive from the GitHub web interface at https://github.com/dockerfornovices/DockerSimpleDemo/archive/refs/heads/main.zip
