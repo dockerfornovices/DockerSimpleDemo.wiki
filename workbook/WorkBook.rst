@@ -1,5 +1,3 @@
-[WARNING] Could not deduce format from file extension .pmd
-  Defaulting to markdown
 Docker Workbook
 ===============
 
