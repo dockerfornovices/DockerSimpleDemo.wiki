@@ -49,8 +49,6 @@ version <https://codeload.github.com/dockerfornovices/DockerSimpleDemo/zip/refs/
 Basic operations
 ----------------
 
-.. sectnum::
-
 Task 1. Pull from Docker Hub
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
