@@ -4,6 +4,9 @@ The workshop is based on the Moby container engine and CLI and you will need to 
 in your environment. You can install this via either [Rancher Desktop](https://docs.rancherdesktop.io/) or
 [Docker Desktop](https://www.docker.com/products/docker-desktop/).
 
+Note that [Finch](https://runfinch.com/) should also work on MacOS or Windows, but has not been fully tested.
+Just use the command `finch` wherever you see `docker`.
+
 You can either use Rancher Desktop or Docker Desktop as you prefer, but install only one to avoid confusion.
 You should review the
 [licensing requirements](https://www.docker.com/pricing/faq/#subscriptionandlicensing)
